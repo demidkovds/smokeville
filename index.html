@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smokeville — тютюн, вугілля, поди. Опт і роздріб</title>
+<meta name="description" content="Тютюн для кальяну, вугілля, поди, картриджі та рідини. Живі залишки по кожному смаку, відправка Новою Поштою щодня.">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c0f;
+  --bg-2: #0f1216;
+  --card: #13171c;
+  --card-2: #1a1f26;
+  --card-3: #222832;
+  --line: #232a33;
+  --text: #eef2f6;
+  --muted: #8b95a3;
+  --accent: #e9ecf0;
+  --accent-ink: #0b0d10;
+  --accent-text: #b4bcc7;
+  --accent-soft: rgba(255,255,255,.08);
+  --info: #7d8794;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --off: #5b6470;
+  --danger: #ff5d6c;
+  --r: 18px;
+  --shadow: 0 20px 50px rgba(0,0,0,.45);
+  --head: "Unbounded", "Onest", system-ui, sans-serif;
+}
+[data-theme="light"] {
+  --bg: #f3f5f8;
+  --bg-2: #eaeef2;
+  --card: #ffffff;
+  --card-2: #f2f5f8;
+  --card-3: #e6ebf0;
+  --line: #dbe2ea;
+  --text: #0d1117;
+  --muted: #5b6672;
+  --accent: #16191e;  --accent-ink: #f5f7f9;
+  --accent-text: #4a525d;
+  --accent-soft: rgba(13,17,23,.07);
+  --shadow: 0 20px 50px rgba(20,30,50,.12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+body.lock { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+input, select, textarea { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(1240px, 100% - 32px); margin: 0 auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.02em; }
+
+/* ticker */
+.ticker { background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; overflow: hidden; white-space: nowrap; }
+.ticker-track { display: inline-flex; gap: 48px; padding: 8px 0; animation: tick 38s linear infinite; }
+.ticker-track span { display: inline-flex; align-items: center; gap: 10px; }
+.ticker-track span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-ink); opacity: .5; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 14px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 700; font-size: 18px; }
+.mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--head); font-weight: 700; transform: rotate(-6deg); }
+.nav { display: flex; gap: 22px; margin-left: 14px; color: var(--muted); font-weight: 600; font-size: 15px; }
+.nav a:hover { color: var(--text); }
+.search { flex: 1; max-width: 440px; margin-left: auto; display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; height: 42px; }
+.search:focus-within { border-color: var(--accent-text); }
+.search input { flex: 1; background: none; border: 0; outline: none; min-width: 0; }
+.search svg { flex: none; opacity: .55; }
+.kbd { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+.icon-btn { position: relative; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); flex: none; }
+.icon-btn:hover { border-color: var(--accent-text); }
+.badge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.badge[data-n="0"] { display: none; }
+
+/* hero */
+.hero { padding: 40px 0 16px; }
+.hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+.hero-main {
+  position: relative; overflow: hidden; border-radius: 28px; padding: 40px; border: 1px solid var(--line);
+  background:
+    
+    
+    var(--card);
+}
+.hero-main::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 44px 44px; opacity: .25; mask-image: radial-gradient(70% 70% at 70% 30%, #000, transparent); pointer-events: none; }
+.hero-main > * { position: relative; z-index: 1; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-weight: 700; font-size: 13px; }
+.live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(74,222,128,.2); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } }
+.hero h1 { font-size: clamp(30px, 4vw, 52px); line-height: 1.05; margin: 18px 0 14px; }
+.hero h1 em { font-style: normal; color: var(--accent-text); }
+.hero p.lead { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 540px; margin: 0 0 24px; }
+.hero-search { display: flex; gap: 8px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 6px; max-width: 560px; }
+.hero-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0 12px; font-size: 16px; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.quick button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); font-size: 13px; font-weight: 600; color: var(--muted); }
+.quick button:hover { color: var(--text); border-color: var(--accent-text); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+.stat { background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.stat b { display: block; font-family: var(--head); font-size: 22px; font-weight: 600; }
+.stat span { color: var(--muted); font-size: 13px; }
+.hero-side { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
+.promo { position: relative; overflow: hidden; border-radius: 28px; padding: 26px; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; }
+.promo h3 { margin: 12px 0 6px; font-size: 20px; }
+.promo > div { position: relative; z-index: 1; max-width: 58%; }
+.promo p { margin: 0; color: var(--muted); }
+.promo .art.promo-art { inset: auto -8px -8px auto; width: 44%; aspect-ratio: 1 / 1; border-radius: 18px; transform: rotate(-5deg); box-shadow: var(--shadow); border: 1px solid var(--line); padding: 10px; }
+.promo .art.promo-art b { font-size: 15px; }
+.promo .art.promo-art span { font-size: 10px; }
+.promo .go { position: relative; z-index: 1; margin-top: 14px; color: var(--accent-text); font-weight: 700; }
+.promo.alt { background: radial-gradient(120% 120% at 100% 100%, rgba(255,255,255,.05), transparent 60%), var(--card); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 14px; font-weight: 700; white-space: nowrap; transition: transform .15s, background .15s, border-color .15s, opacity .15s; }
+.btn:active { transform: scale(.98); }
+.btn-main { background: var(--accent); color: var(--accent-ink); }
+.btn-main:hover { filter: brightness(1.06); }
+.btn-main:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ghost { background: var(--card-2); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--accent-text); }
+.btn-sm { height: 36px; padding: 0 12px; border-radius: 10px; font-size: 13px; }
+.btn-block { width: 100%; }
+
+/* catalog */
+.section { padding: 28px 0; }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.head h2 { margin: 0; font-size: 28px; }
+.head p { margin: 6px 0 0; color: var(--muted); }
+.cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.cats::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.chip small { color: var(--muted); font-weight: 600; }
+.chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.chip.on small { color: inherit; opacity: .6; }
+.toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 14px 0 18px; flex-wrap: wrap; }
+.toolbar .info { color: var(--muted); font-size: 14px; }
+.toolbar .info b { color: var(--text); }
+.toolbar .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.ctl { height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.ctl select { background: none; border: 0; outline: none; font-weight: 700; }
+.ctl select option { background: var(--card); color: var(--text); }
+.ctl input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent-text) 45%, var(--line)); }
+.card.dim { opacity: .6; }
+.thumb { position: relative; aspect-ratio: 1 / 1; background: var(--card-2); overflow: hidden; cursor: pointer; }
+.thumb img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.card:hover .thumb img { transform: scale(1.04); }
+.fb { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px; font-family: var(--head); font-weight: 600; font-size: 20px; background: radial-gradient(110% 110% at 0% 0%, var(--accent-soft), transparent 60%), radial-gradient(110% 110% at 100% 100%, rgba(255,255,255,.04), transparent 60%), var(--card-2); }
+.art { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px; text-align: center; color: var(--text);
+  background: radial-gradient(80% 65% at var(--ax) var(--ay), color-mix(in srgb, var(--text) 10%, transparent), transparent 70%), radial-gradient(120% 120% at 100% 100%, var(--accent-soft), transparent 60%), var(--card-2); }
+.art svg { position: absolute; right: -4%; bottom: 0; width: 64%; height: 64%; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .12; transform: rotate(var(--ar)); transition: transform .5s; }
+.card:hover .art svg { transform: rotate(var(--ar)) scale(1.06); }
+.art b { position: relative; font-family: var(--head); font-weight: 800; font-size: 23px; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; overflow-wrap: anywhere; }
+.art span { position: relative; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.art.mini { position: relative; inset: auto; padding: 0; display: grid; place-items: center; }
+.art.mini svg { position: static; width: 58%; height: 58%; opacity: .8; stroke-width: 2.4; transform: none; }
+.tags { position: absolute; z-index: 2; top: 10px; left: 10px; display: flex; gap: 6px; }
+.tag { padding: 4px 9px; border-radius: 8px; font-size: 12px; font-weight: 800; background: var(--accent); color: var(--accent-ink); }
+.tag.info { background: var(--info); }
+.tag.off { background: var(--card-3); color: var(--muted); }
+.fav { position: absolute; z-index: 2; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--bg) 70%, transparent); display: grid; place-items: center; }
+.fav.on svg { fill: var(--accent); stroke: var(--accent); }
+.incart { position: absolute; z-index: 2; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 9px; background: var(--text); color: var(--bg); font-size: 12px; font-weight: 800; }
+.body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.meta { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.bname { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.avail { font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; color: var(--ok); }
+.avail i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.avail.low { color: var(--warn); }
+.avail.off { color: var(--off); }
+.title { font-weight: 800; font-size: 17px; margin: 0; font-family: "Onest", sans-serif; letter-spacing: -.01em; }
+.sizes { display: flex; gap: 6px; flex-wrap: wrap; }
+.size { height: 30px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--card-2); font-size: 13px; font-weight: 700; }
+.size.on { border-color: var(--accent-text); color: var(--accent-text); background: var(--accent-soft); }
+.size.none { text-decoration: line-through; color: var(--off); }
+.preview { display: flex; flex-wrap: wrap; gap: 4px; min-height: 24px; }
+.preview span { font-size: 12px; padding: 3px 8px; border-radius: 7px; background: var(--card-2); color: var(--muted); }
+.preview span.hit { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; }
+.buy { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.price { font-family: var(--head); font-size: 19px; font-weight: 600; }
+.price small { font-family: "Onest", sans-serif; color: var(--muted); font-size: 12px; font-weight: 600; }
+.pick { height: 40px; padding: 0 14px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 14px; }
+.pick:disabled { background: var(--card-2); color: var(--off); cursor: not-allowed; }
+.empty { text-align: center; padding: 56px 20px; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--r); }
+
+/* info */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+.step b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-family: var(--head); margin-bottom: 14px; }
+.step h3 { margin: 0 0 6px; font-size: 16px; }
+.step p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 14px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; }
+.panel h3 { margin: 0 0 16px; font-size: 18px; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.list li { display: flex; gap: 12px; color: var(--muted); line-height: 1.45; }
+.list li strong { color: var(--text); display: block; }
+.list .ic { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--card-2); }
+.opt { border-radius: 28px; padding: 36px; border: 1px solid var(--line); background: radial-gradient(90% 160% at 100% 50%, rgba(255,255,255,.06), transparent 60%), radial-gradient(60% 120% at 0% 100%, var(--accent-soft), transparent 60%), var(--card); display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; }
+.opt h2 { margin: 0 0 10px; font-size: 28px; }
+.opt p { margin: 0 0 18px; color: var(--muted); line-height: 1.55; }
+.perks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.perk { background: color-mix(in srgb, var(--bg) 55%, transparent); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 14px; color: var(--muted); }
+.perk b { display: block; color: var(--text); margin-bottom: 2px; }
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; }
+.faq summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent-text); font-size: 22px; line-height: 1; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 18px; color: var(--muted); line-height: 1.55; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 110px; color: var(--muted); }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
+.foot h4 { color: var(--text); margin: 0 0 12px; }
+.foot a { display: block; margin: 6px 0; }
+.foot a:hover { color: var(--accent-text); }
+.legal { margin-top: 26px; font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* overlays */
+.veil { position: fixed; inset: 0; background: rgba(3,5,8,.6); backdrop-filter: blur(5px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.veil.on { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100%); z-index: 70; background: var(--bg-2); border-left: 1px solid var(--line); display: flex; flex-direction: column; transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.drawer.on { transform: none; }
+.d-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.d-head h3 { margin: 0; font-size: 20px; }
+.d-body { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.grp { flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.grp-top { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 12px; }
+.grp-top img, .grp-top .mfb { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--card-2); }
+.grp-top .mfb { display: grid; place-items: center; font-weight: 800; font-size: 12px; text-align: center; }
+.grp-top h4 { margin: 0 0 3px; font-size: 15px; }
+.grp-top p { margin: 0; color: var(--muted); font-size: 13px; }
+.grp-top .acts { display: grid; gap: 4px; justify-items: end; }
+.lnk { font-size: 12px; font-weight: 700; color: var(--accent-text); }
+.lnk.muted { color: var(--muted); }
+.lnk:hover { text-decoration: underline; }
+.grp-items { border-top: 1px solid var(--line); padding: 6px 12px; display: grid; }
+.gi { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 14px; }
+.gi + .gi { border-top: 1px dashed var(--line); }
+.gi span { color: var(--muted); }
+.mini { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 9px; height: 30px; overflow: hidden; flex: none; }
+.mini button { width: 28px; height: 100%; font-weight: 800; }
+.mini button:hover { background: var(--card-2); }
+.mini b { min-width: 26px; text-align: center; font-size: 13px; }
+.d-foot { padding: 16px 20px 22px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.sum { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+.sum.total { color: var(--text); font-size: 20px; font-weight: 800; font-family: var(--head); }
+
+/* picker */
+.picker { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.picker.on { opacity: 1; pointer-events: auto; }
+.pk { width: min(760px, 100%); height: min(820px, calc(100vh - 32px)); background: var(--bg-2); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); display: grid; grid-template-rows: auto auto 1fr auto; overflow: hidden; transform: translateY(14px); transition: transform .25s; }
+.picker.on .pk { transform: none; }
+.pk-head { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.pk-head img, .pk-head .mfb { width: 84px; height: 84px; border-radius: 16px; object-fit: cover; background: var(--card-2); }
+.pk-head .mfb { display: grid; place-items: center; font-weight: 800; text-align: center; font-size: 13px; }
+.pk-head h3 { margin: 4px 0 6px; font-size: 22px; }
+.pk-head p { margin: 0; color: var(--muted); font-size: 14px; }
+.pk-tools { padding: 14px 20px; display: grid; gap: 12px; border-bottom: 1px solid var(--line); }
+.pk-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pk-search { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.pk-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; }
+.pk-list { overflow-y: auto; padding: 8px 20px; }
+.fl { display: grid; grid-template-columns: 12px 1fr auto auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.fl:last-child { border-bottom: 0; }
+.fl.sel .fl-name { color: var(--accent-text); }
+.fl.zero > :not(.watch) { opacity: .45; }
+.fl-name { font-weight: 700; }
+.fl-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.fl-st { font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; min-width: 64px; }
+.fl-st.low { color: var(--warn); }
+.step-in { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 11px; height: 38px; overflow: hidden; background: var(--card); }
+.step-in button { width: 36px; height: 100%; font-size: 18px; font-weight: 700; }
+.step-in button:hover { background: var(--card-2); }
+.step-in button:disabled { opacity: .3; cursor: not-allowed; }
+.step-in input { width: 44px; height: 100%; text-align: center; border: 0; background: none; outline: none; font-weight: 800; -moz-appearance: textfield; }
+.step-in input::-webkit-outer-spin-button, .step-in input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pk-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 20px 18px; border-top: 1px solid var(--line); background: var(--bg-2); }
+.pk-foot .tot b { font-family: var(--head); font-size: 20px; font-weight: 600; display: block; }
+.pk-foot .tot span { color: var(--muted); font-size: 13px; }
+
+/* modal */
+.modal { position: fixed; inset: 0; z-index: 85; display: grid; place-items: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.modal.on { opacity: 1; pointer-events: auto; }
+.sheet { width: min(580px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--bg-2); border: 1px solid var(--line); border-radius: 24px; padding: 26px; box-shadow: var(--shadow); transform: translateY(12px); transition: transform .25s; }
+.modal.on .sheet { transform: none; }
+.sheet h3 { margin: 0 0 4px; font-size: 22px; }
+.sheet .sub { color: var(--muted); margin: 0 0 18px; }
+.form { display: grid; gap: 12px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: grid; gap: 6px; }
+.field > label, .field > .lbl { font-size: 13px; font-weight: 700; color: var(--muted); }
+.field input, .field textarea { height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 0 14px; outline: none; }
+.field textarea { height: 84px; padding: 12px 14px; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--accent-text); }
+.field.bad input { border-color: var(--danger); }
+.field .err { display: none; color: var(--danger); font-size: 12px; }
+.field.bad .err { display: block; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.seg.two { grid-template-columns: 1fr 1fr; }
+.seg label { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 11px 12px; display: flex; gap: 8px; align-items: center; cursor: pointer; font-weight: 700; font-size: 14px; }
+.seg input { accent-color: var(--accent); }
+.seg label:has(input:checked) { border-color: var(--accent-text); background: var(--accent-soft); }
+.check { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+.check input { accent-color: var(--accent); width: 18px; height: 18px; }
+.summary { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; font-size: 14px; }
+.summary div { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); }
+.summary div b { color: var(--text); }
+.pre { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; white-space: pre-wrap; line-height: 1.5; margin: 14px 0; max-height: 300px; overflow: auto; }
+.ok-ic { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; background: rgba(74,222,128,.15); color: var(--ok); margin-bottom: 14px; }
+.age { background: rgba(3,5,8,.82); backdrop-filter: blur(10px); z-index: 95; }
+.age .sheet { text-align: center; }
+.age .big { font-family: var(--head); font-size: 64px; color: var(--accent-text); line-height: 1; margin-bottom: 10px; }
+.toast { position: fixed; left: 50%; bottom: 96px; z-index: 99; transform: translate(-50%, 20px); background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .25s; max-width: calc(100% - 32px); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.mbar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; background: var(--text); color: var(--bg); border-radius: 16px; padding: 10px 10px 10px 18px; align-items: center; justify-content: space-between; box-shadow: var(--shadow); }
+.mbar b { font-size: 17px; }
+.mbar small { display: block; opacity: .6; font-size: 12px; }
+.mbar .btn { height: 42px; }
+.totop { position: fixed; right: 20px; bottom: 20px; z-index: 45; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.totop.on { opacity: 1; pointer-events: auto; }
+
+/* logo + smoke */
+.mark svg { width: 24px; height: 24px; overflow: visible; }
+.top .brand { position: relative; }
+.brand-smoke { position: absolute; left: -70px; bottom: -14px; width: 400px; height: 240px; pointer-events: none; z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse 50% 62% at 50% 72%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 62% at 50% 72%, #000 55%, transparent 100%); }
+.top .brand > .mark, .top .brand > .txt { position: relative; z-index: 1; }
+.mark .puff { animation: puff 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.mark .puff.p2 { animation-delay: .8s; }
+@keyframes puff { 0%, 100% { opacity: .25; transform: translateY(1px) scale(.8); } 50% { opacity: .7; transform: translateY(-1px) scale(1.1); } }
+#bgSmoke, #fgSmoke { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transition: opacity .6s; }
+#fgSmoke { z-index: 39; }
+.ticker, main, footer { position: relative; z-index: 1; }
+.hero-main, .opt { background-color: transparent !important; }
+.hero-main::after { display: none; }
+.hero-main h1, .hero-main p { text-shadow: 0 0 3px var(--bg), 0 0 10px var(--bg), 0 0 22px var(--bg), 0 0 36px var(--bg); }
+.hero-main p { color: color-mix(in srgb, var(--text) 82%, var(--bg)); }
+.hero-cta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.hero-cta .btn { height: 40px; font-size: 14px; padding: 0 14px; border-radius: 12px; }
+.notice { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding: 14px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--info) 45%, var(--line)); background: color-mix(in srgb, var(--info) 10%, var(--card)); }
+.notice[hidden] { display: none; }
+.notice p { margin: 0; flex: 1; min-width: 220px; line-height: 1.45; }
+.notice p b { color: var(--info); }
+
+/* flavor profiles + statuses */
+.prof-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--pc, var(--off)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc, var(--off)) 22%, transparent); }
+.preview span.pf { display: inline-flex; align-items: center; gap: 6px; }
+.preview span.pf i { width: 7px; height: 7px; border-radius: 50%; background: var(--pc); flex: none; }
+.pchips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.pchips::-webkit-scrollbar { display: none; }
+.pchip { flex: none; height: 32px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+.pchip i { width: 8px; height: 8px; border-radius: 50%; background: var(--pc, var(--muted)); }
+.pchip small { color: var(--muted); font-weight: 600; }
+.pchip.on { border-color: var(--pc, var(--accent-text)); background: color-mix(in srgb, var(--pc, var(--accent)) 16%, var(--card)); }
+.fl-sub .pl { color: var(--pc); font-weight: 700; }
+.fbadge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; text-transform: uppercase; letter-spacing: .04em; }
+.fbadge.new { background: var(--info); color: #04121a; }
+.fbadge.back { background: var(--ok); color: #03140a; }
+.fbadge.low { background: rgba(251,191,36,.16); color: var(--warn); }
+.watch { height: 38px; padding: 0 12px; border-radius: 11px; border: 1px dashed var(--line); font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.watch:hover { color: var(--text); }
+.watch.on { border-style: solid; border-color: var(--info); color: var(--info); }
+.price s { font-family: "Onest", sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+.who { height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; flex: none; white-space: nowrap; }
+.who:hover { border-color: var(--accent-text); }
+.who.on { border-color: var(--accent-text); color: var(--accent-text); background: var(--accent-soft); }
+
+/* table mode */
+.viewsw { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; height: 40px; background: var(--card); }
+.viewsw button { padding: 0 12px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.viewsw button.on { background: var(--accent); color: var(--accent-ink); }
+.tbl-bar { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+.tbl { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--card); }
+.tg + .tg { border-top: 1px solid var(--line); }
+.tg-h { display: grid; grid-template-columns: 18px 1fr auto 70px; gap: 12px; align-items: center; padding: 13px 16px; width: 100%; text-align: left; }
+.tg-h:hover { background: var(--card-2); }
+.tg-h .chev { color: var(--muted); font-size: 20px; line-height: 1; transition: transform .2s; }
+.tg.open .tg-h .chev { transform: rotate(90deg); }
+.tg-h b { font-weight: 800; }
+.tg-h .cnt { color: var(--muted); font-size: 13px; font-weight: 600; }
+.tg-h .pr { font-weight: 700; }
+.tg-h .sel { color: var(--accent-text); font-weight: 800; text-align: right; }
+.tr { display: grid; grid-template-columns: 12px 1fr 74px 84px 76px; gap: 12px; align-items: center; padding: 6px 16px; border-top: 1px dashed var(--line); font-size: 14px; }
+.tr .st { color: var(--muted); text-align: right; font-size: 13px; }
+.tr .pr { text-align: right; font-weight: 700; }
+.tr input { width: 76px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-2); text-align: center; font-weight: 800; outline: none; }
+.tr input:focus { border-color: var(--accent-text); background: var(--accent-soft); }
+.tr.has input { border-color: var(--accent-text); color: var(--accent-text); }
+.tr.has .nm { color: var(--accent-text); font-weight: 700; }
+.tr.zero { opacity: .4; }
+
+/* mix */
+.mix { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+.bowl { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: start; }
+.donut { width: 210px; aspect-ratio: 1; border-radius: 50%; position: relative; display: grid; place-items: center; background: var(--card-3); transition: background .35s; }
+.donut::after { content: ""; position: absolute; inset: 20%; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.donut b { position: relative; z-index: 1; font-family: var(--head); font-weight: 600; text-align: center; font-size: 14px; line-height: 1.25; padding: 0 48px; }
+.donut.sm { width: 54px; flex: none; }
+.donut.sm::after { inset: 26%; }
+.mix-add { position: relative; }
+.sugg { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 6; background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); max-height: 300px; overflow: auto; display: none; }
+.sugg.on { display: block; }
+.sugg button { display: flex; width: 100%; gap: 10px; align-items: center; padding: 10px 14px; text-align: left; }
+.sugg button:hover, .sugg button.act { background: var(--card-2); }
+.sugg small { color: var(--muted); margin-left: auto; white-space: nowrap; font-size: 12px; }
+.ing { display: grid; grid-template-columns: 12px 1fr auto; gap: 6px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ing-name { font-weight: 700; }
+.ing-sub { color: var(--muted); font-size: 12px; }
+.ing input[type=range] { grid-column: 2 / 4; width: 100%; accent-color: var(--pc); }
+.ing .pct { font-family: var(--head); font-weight: 600; }
+.mix-hint { color: var(--muted); font-size: 14px; line-height: 1.5; padding: 14px 0; }
+.mix-foot { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.mix-foot .recipe { flex: 1 1 100%; color: var(--muted); font-size: 14px; }
+.mixes { display: grid; gap: 10px; }
+.mixc { display: flex; gap: 14px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card-2); }
+.mixc > div { flex: 1; min-width: 0; }
+.mixc h4 { margin: 0 0 3px; font-size: 15px; }
+.mixc p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+
+/* dialogs: quiz, paste, orders, client */
+.qsteps { display: flex; gap: 6px; margin-bottom: 18px; }
+.qsteps i { flex: 1; height: 4px; border-radius: 4px; background: var(--card-3); }
+.qsteps i.on { background: var(--accent); }
+.qopts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qopt { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 16px; text-align: left; font-weight: 800; transition: border-color .15s, transform .15s; }
+.qopt:hover { border-color: var(--accent-text); transform: translateY(-2px); }
+.qopt .em { display: block; font-size: 26px; margin-bottom: 8px; }
+.qopt small { display: block; color: var(--muted); font-weight: 500; margin-top: 4px; font-size: 13px; }
+.res { display: grid; grid-template-columns: 12px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.res b { display: block; }
+.res span { color: var(--muted); font-size: 13px; }
+.res .acts { display: flex; gap: 6px; }
+.paste { width: 100%; min-height: 190px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); padding: 12px 14px; outline: none; resize: vertical; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; line-height: 1.5; }
+.paste:focus { border-color: var(--accent-text); }
+.pr-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 14px; align-items: start; }
+.pr-row .ic { font-weight: 800; color: var(--ok); }
+.pr-row.bad .ic { color: var(--danger); }
+.pr-row.skip { opacity: .5; }
+.pr-row span { color: var(--muted); font-size: 12.5px; display: block; }
+.ord { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 14px; display: grid; gap: 8px; }
+.ord + .ord { margin-top: 10px; }
+.ord-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ord-top b { font-family: var(--head); font-weight: 600; }
+.ord p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.ord .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* goal progress + fly */
+.goal { flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 9px; font-size: 13px; color: var(--muted); }
+.goal b { color: var(--text); }
+.goal-bar { position: relative; height: 8px; border-radius: 99px; background: var(--card-3); margin: 4px 0; }
+.goal-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, var(--info), var(--accent)); transition: width .45s; }
+.goal-bar s { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--card-3); border: 2px solid var(--card); }
+.goal-bar s.done { background: var(--accent); }
+.goal-marks { position: relative; height: 14px; font-size: 11px; }
+.goal-marks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.goal-marks span:last-child { transform: translateX(-100%); }
+.mbar { position: fixed; overflow: hidden; }
+.mbar-goal { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(127,127,127,.25); }
+.mbar-goal i { display: block; height: 100%; background: var(--accent); transition: width .45s; }
+.fly { position: fixed; z-index: 120; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft), 0 0 26px var(--accent); pointer-events: none; }
+@keyframes bump { 35% { transform: scale(1.22); } }
+.bump { animation: bump .45s; }
+
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } .nav { display: none; } .steps { grid-template-columns: 1fr 1fr; } .foot { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .hero-grid, .split, .opt { grid-template-columns: 1fr; }
+  .hero-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .kbd { display: none; }
+  .mix { grid-template-columns: 1fr; }
+  .who .t { display: none; }
+}
+@media (max-width: 560px) {
+  .bowl { grid-template-columns: 1fr; justify-items: center; }
+  .bowl > div:last-child { width: 100%; }
+  .tr { grid-template-columns: 10px 1fr 52px 64px; gap: 8px; padding: 6px 12px; }
+  .tr .pr { display: none; }
+  .tr input { width: 64px; }
+  .tg-h { grid-template-columns: 14px 1fr 56px; padding: 12px; }
+  .tg-h .pr { display: none; }
+  .qopts { grid-template-columns: 1fr; }
+  .top-in { gap: 8px; }
+  .who { padding: 0 10px; }
+}
+@media (max-width: 620px) {
+  .brand .txt { display: none; }
+  .search { display: none; }
+  .top-in { justify-content: space-between; }
+  .hero { padding-top: 16px; }
+  .hero-main { padding: 24px; border-radius: 22px; }
+  .hero-side { grid-template-columns: 1fr; }
+  .stat b { font-size: 17px; }
+  .steps, .perks, .foot { grid-template-columns: 1fr; }
+  .row2, .seg, .seg.two { grid-template-columns: 1fr; }
+  .body { padding: 12px; }
+  .title { font-size: 15px; }
+  .price { font-size: 16px; }
+  .pick { padding: 0 10px; font-size: 13px; }
+  .picker { padding: 0; place-items: end stretch; }
+  .pk { width: 100%; height: 92vh; border-radius: 22px 22px 0 0; }
+  .pk-head { grid-template-columns: 56px 1fr auto; }
+  .pk-head img, .pk-head .mfb { width: 56px; height: 56px; }
+  .pk-head h3 { font-size: 18px; }
+  .mbar.has { display: flex; }
+  .totop { display: none; }
+  .opt { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M21.6 10.2c-1.5-1.7-3.5-2.5-5.8-2.5-3.3 0-5.7 1.8-5.7 4.4 0 5.7 12 3.2 12 9.3 0 2.8-2.6 4.8-6.2 4.8-2.5 0-4.6-.9-6.1-2.6" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><circle class="puff" cx="24.6" cy="6.2" r="2.1" fill="currentColor"/><circle class="puff p2" cx="27.6" cy="2.6" r="1.3" fill="currentColor"/></svg></span><span class="txt">Smokeville</span></a>
+    <nav class="nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#mix">Мікси</a>
+      <a href="#how">Як замовити</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#opt">Опт</a>
+      <a href="#faq">Питання</a>
+    </nav>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sr">Пошук товару або смаку</span>
+      <input id="q" type="search" placeholder="Товар або смак: Heven, Banana, Caliber" autocomplete="off">
+      <span class="kbd">/</span>
+    </label>
+    <button class="who" id="whoBtn" aria-label="Вхід для оптових клієнтів">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <span class="t" id="whoText">Опт: вхід</span>
+    </button>
+    <button class="icon-btn" id="ordersBtn" aria-label="Мої замовлення">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="Змінити тему">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="icon-btn" id="favBtn" aria-label="Обране">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      <span class="badge" id="favCount" data-n="0">0</span>
+    </button>
+    <button class="icon-btn" id="cartBtn" aria-label="Кошик">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="badge" id="cartCount" data-n="0">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap"><div class="notice" id="notice" hidden></div></div>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        <span class="pill"><span class="live"></span>Залишки оновлено <span id="stockAt"></span></span>
+        <h1>Кожен смак — <em>з живим залишком</em> на складі</h1>
+        <p class="lead">Тютюн, вугілля, поди та рідини оптом і в роздріб. Обираєте смаки й кількість — бачите, скільки лишилось. Відправка Новою Поштою щодня.</p>
+        <form class="hero-search" id="heroSearch">
+          <label class="sr" for="hq">Пошук</label>
+          <input id="hq" placeholder="Знайти товар або смак…" autocomplete="off">
+          <button class="btn btn-main" type="submit">Знайти</button>
+        </form>
+        <div class="quick" id="quick"></div>
+        <div class="hero-cta">
+          <button class="btn btn-ghost" data-quiz>Підібрати смак за 30 сек</button>
+          <a class="btn btn-ghost" href="#mix">Зібрати чашу</a>
+          <button class="btn btn-ghost" data-paste>Вставити замовлення текстом</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statFlavors">0</b><span>смаків у наявності</span></div>
+          <div class="stat"><b id="statLines">0</b><span>лінійок</span></div>
+          <div class="stat"><b>до 17:00</b><span>відправка сьогодні</span></div>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="promo">
+          <div>
+            <span class="pill">Новинка</span>
+            <h3>Arawak Light 100</h3>
+            <p id="promoArli">Вже на складі</p>
+          </div>
+          <button class="go" data-open="arli" style="text-align:left">Обрати смаки &rarr;</button>
+          <i data-art="arli"></i>
+        </div>
+        <div class="promo alt">
+          <div>
+            <span class="pill">Вугілля</span>
+            <h3>Caliber і Khmara</h3>
+            <p>25 і 26 мм, целофан і картон</p>
+          </div>
+          <button class="go" data-cat="coal" style="text-align:left">До вугілля &rarr;</button>
+          <i data-art="cal"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Каталог</h2>
+          <p>Оберіть фасовку, потім смаки й кількість. Ціна за одиницю.</p>
+        </div>
+      </div>
+      <div class="cats" id="cats"></div>
+      <div class="toolbar">
+        <div class="info" id="found"></div>
+        <div class="tools">
+          <div class="viewsw" id="viewSw"><button data-view="cards">Картки</button><button data-view="table">Таблиця (опт)</button></div>
+          <label class="ctl"><span class="sr">Бренд</span><select id="brand"></select></label>
+          <label class="ctl"><input type="checkbox" id="onlyIn" checked> В наявності</label>
+          <label class="ctl"><span class="sr">Сортування</span>
+            <select id="sort">
+              <option value="pop">Популярні</option>
+              <option value="asc">Дешевші</option>
+              <option value="desc">Дорожчі</option>
+              <option value="many">Більше смаків</option>
+              <option value="az">За назвою</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div id="tbl" hidden></div>
+    </div>
+  </section>
+
+  <section class="section" id="mix">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Збери чашу</h2>
+          <p>До трьох смаків, свої пропорції — і весь мікс одним кліком у кошику. Лише те, що є на складі.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-quiz>Не знаю, що обрати</button>
+      </div>
+      <div class="mix">
+        <div class="panel">
+          <div class="bowl">
+            <div class="donut" id="donut"><b id="mixName">Додайте смаки</b></div>
+            <div>
+              <div class="mix-add">
+                <label class="pk-search">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <span class="sr">Додати смак у мікс</span>
+                  <input id="mixQ" placeholder="Додати смак: Banana, Mint, Cola…" autocomplete="off">
+                </label>
+                <div class="sugg" id="mixSugg"></div>
+              </div>
+              <div id="mixIngs"></div>
+            </div>
+          </div>
+          <div class="mix-foot" id="mixFoot"></div>
+        </div>
+        <div class="panel">
+          <h3>Мікси від Smokeville</h3>
+          <div class="mixes" id="mixes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="head"><div><h2>Як замовити</h2><p>Без дзвінків і переписок</p></div></div>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Оберіть лінійку</h3><p>Тютюн, вугілля, поди, картриджі чи рідини, потрібна фасовка.</p></div>
+        <div class="step"><b>2</b><h3>Набийте смаки</h3><p>Біля кожного смаку видно залишок. Більше, ніж є на складі, не додасться.</p></div>
+        <div class="step"><b>3</b><h3>Вкажіть доставку</h3><p>Ім'я, телефон, місто й відділення, поштомат або адреса кур'єра.</p></div>
+        <div class="step"><b>4</b><h3>Отримайте ТТН</h3><p>Замовлення збирають того ж дня, номер накладної надсилаємо в Telegram.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="delivery">
+    <div class="wrap split">
+      <div class="panel">
+        <h3>Доставка</h3>
+        <ul class="list">
+          <li><span class="ic">&#128666;</span><div><strong>Нова Пошта по всій Україні</strong>Відділення, поштомат або кур'єр, за тарифами перевізника.</div></li>
+          <li><span class="ic">&#9201;</span><div><strong>Відправка в день замовлення</strong>Що оформили до 17:00, відправляємо сьогодні.</div></li>
+          <li><span class="ic">&#128230;</span><div><strong>Пакуємо щільно</strong>Банки не мнуться, вугілля не кришиться, поди в заводських коробках.</div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Оплата</h3>
+        <ul class="list">
+          <li><span class="ic">&#128179;</span><div><strong>Переказ на рахунок ФОП</strong>Реквізити приходять після підтвердження замовлення.</div></li>
+          <li><span class="ic">&#128181;</span><div><strong>Накладений платіж</strong>Оплата при отриманні у відділенні.</div></li>
+          <li><span class="ic">&#129534;</span><div><strong>Накладна до кожного замовлення</strong>Позиції, смаки, кількість і сума.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="opt">
+    <div class="wrap">
+      <div class="opt">
+        <div>
+          <h2>Кальянна, магазин чи точка?</h2>
+          <p>Підключимо персональний прайс: ваші ціни підставлятимуться автоматично в кожне замовлення. Плюс закріплений менеджер і пріоритетна збірка.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-main" href="https://t.me/smokeville" target="_blank" rel="noopener">Стати оптовим клієнтом</a>
+            <button class="btn btn-ghost" onclick="openClient()">Увійти за кодом</button>
+          </div>
+        </div>
+        <div class="perks">
+          <div class="perk"><b>Свій прайс</b>Ціни під ваш обсяг</div>
+          <div class="perk"><b>Кілька точок</b>Різні отримувачі, один прайс</div>
+          <div class="perk"><b>Звірка залишків</b>Бачите склад у реальному часі</div>
+          <div class="perk"><b>Накладні</b>Історія всіх замовлень</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="head"><div><h2>Часті питання</h2></div></div>
+      <div class="faq">
+        <details><summary>Наскільки точні залишки по смаках?</summary><p>Залишки підтягуються зі складської таблиці автоматично. Якщо смак закінчився, його не вийде додати в кошик.</p></details>
+        <details><summary>Можна змішати смаки в одному замовленні?</summary><p>Так. Обирайте скільки завгодно смаків з будь-яких лінійок, ціна рахується за одиницю.</p></details>
+        <details><summary>Як змінити замовлення після оформлення?</summary><p>Поки його не зібрали, напишіть менеджеру в Telegram з номером замовлення.</p></details>
+        <details><summary>Як швидко зробити велике замовлення?</summary><p>Увімкніть у каталозі режим «Таблиця (опт)» і вводьте кількість прямо біля смаків. Або натисніть «Вставити замовлення текстом» і вставте список, як пишете в Telegram — сайт сам розкладе його по лінійках.</p></details>
+        <details><summary>Смаку немає — коли буде?</summary><p>Натисніть «Повідомити» біля смаку. Щойно він з'явиться на складі, ми підсвітимо його на сайті й напишемо вам.</p></details>
+        <details><summary>Є мінімальна сума?</summary><p>Для роздрібу немає. Оптові умови обговорюємо окремо.</p></details>
+        <details><summary>Коли прийде номер ТТН?</summary><p>Після збірки, зазвичай того ж дня. Надсилаємо в Telegram або SMS.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M21.6 10.2c-1.5-1.7-3.5-2.5-5.8-2.5-3.3 0-5.7 1.8-5.7 4.4 0 5.7 12 3.2 12 9.3 0 2.8-2.6 4.8-6.2 4.8-2.5 0-4.6-.9-6.1-2.6" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/><circle class="puff" cx="24.6" cy="6.2" r="2.1" fill="currentColor"/><circle class="puff p2" cx="27.6" cy="2.6" r="1.3" fill="currentColor"/></svg></span>Smokeville</a>
+        <p style="max-width:340px;line-height:1.55">Тютюн для кальяну, вугілля, поди, картриджі та рідини. Продаж лише особам від 18 років.</p>
+      </div>
+      <div><h4>Каталог</h4><a href="#catalog" data-cat="tobacco">Тютюн</a><a href="#catalog" data-cat="coal">Вугілля</a><a href="#catalog" data-cat="pods">Поди</a><a href="#catalog" data-cat="liquid">Рідини</a></div>
+      <div><h4>Покупцям</h4><a href="#how">Як замовити</a><a href="#delivery">Доставка й оплата</a><a href="#opt">Опт</a><a href="#faq">Питання</a></div>
+      <div><h4>Контакти</h4><a href="https://t.me/smokeville" target="_blank" rel="noopener">Telegram</a><a href="tel:+380000000000">+38 (000) 000-00-00</a><a>Пн–Сб, 9:00–19:00</a></div>
+    </div>
+    <div class="legal"><span>&copy; <span id="year"></span> Smokeville. Демо-версія.</span><span><button class="lnk muted" id="smokeBtn" type="button"></button> &middot; Куріння шкодить вашому здоров'ю.</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><div><small id="mbarCount"></small><b id="mbarSum"></b></div><button class="btn btn-main" id="mbarBtn">Кошик</button><span class="mbar-goal"><i id="mbarGoal"></i></span></div>
+<button class="icon-btn totop" id="toTop" aria-label="Нагору"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<div class="veil" id="veil"></div>
+
+<aside class="drawer" id="drawer" aria-label="Кошик">
+  <div class="d-head"><h3>Кошик</h3><button class="icon-btn" data-close aria-label="Закрити">&#10005;</button></div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot" id="dFoot">
+    <div class="sum"><span>Одиниць</span><span id="sumQty"></span></div>
+    <div class="sum"><span>Доставка</span><span id="sumShip">за тарифом НП</span></div>
+    <div class="sum total"><span>Разом</span><span id="sumTotal"></span></div>
+    <button class="btn btn-main btn-block" id="checkoutBtn">Оформити замовлення</button>
+    <button class="btn btn-ghost btn-block btn-sm" id="clearCart">Очистити кошик</button>
+  </div>
+</aside>
+
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+  <div class="pk">
+    <div class="pk-head" id="pkHead"></div>
+    <div class="pk-tools">
+      <div class="sizes" id="pkSizes"></div>
+      <div class="pk-row">
+        <label class="pk-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr">Пошук смаку</span>
+          <input id="pkQ" placeholder="Пошук смаку" autocomplete="off">
+        </label>
+        <label class="ctl"><span class="sr">Порядок</span>
+          <select id="pkSort"><option value="src">Як на складі</option><option value="az">А–Я</option><option value="most">Більше залишок</option><option value="sel">Обрані зверху</option></select>
+        </label>
+        <button class="btn btn-ghost btn-sm" id="pkEach">+1 кожного</button>
+        <button class="btn btn-ghost btn-sm" id="pkReset">Скинути</button>
+      </div>
+      <div class="pchips" id="pkProf"></div>
+    </div>
+    <div class="pk-list" id="pkList"></div>
+    <div class="pk-foot">
+      <div class="tot"><b id="pkSum"></b><span id="pkQty"></span></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" data-close>Скасувати</button>
+        <button class="btn btn-main" id="pkSave">Додати в кошик</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="checkout" role="dialog" aria-modal="true"><div class="sheet" id="coSheet"></div></div>
+<div class="modal" id="dlg" role="dialog" aria-modal="true"><div class="sheet" id="dlgSheet"></div></div>
+
+<div class="modal age" id="age" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="big">18+</div>
+    <h3>Вам уже є 18 років?</h3>
+    <p class="sub">Сайт містить тютюнову продукцію. Вхід лише для повнолітніх.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-main" id="ageYes">Так, мені є 18</button>
+      <a class="btn btn-ghost" href="https://www.google.com">Ні</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STOCK = {"elf 1500":[["Banana Milk",12],["Blue Razz Lemonade",23],["Blueberry",13],["Blueberry Bubble Gum",7],["Cherry Lemon Peach",0],["Cola",11],["Grape",58],["Green Apple",0],["Kiwi Passion Fruit Guava",10],["Latte Ice",42],["Mixed Berries",37],["Neon Rain",49],["Pink Lemonade",34],["Sour Apple",24],["Spearmint",41],["Strawberry Banana",56],["Strawberry Grape",26],["Strawberry Kiwi",38],["Strawberry Raspberry Cherry Ice",6],["Vanilla Tobacco",51],["Watermelon",16],["Watermelon Lemon",0]],"elfliq 30":[["Apple Peach",30],["Apple Pear",16],["Blackcurrant Menthol",54],["Blue Razz Cherry",37],["Blue Razz ice",0],["Blue Razz Lemonade",43],["Blueberry",26],["Blueberry Cherry Cranberry",38],["Blueberry Raspberry Pomegranate",39],["Blueberry Rose Mint",0],["Blueberry Sour Raspberry",19],["Cherry Cola",24],["Cola",30],["Cool Mint",9],["Elf Jack",25],["Elfbull Ice",24],["Fizzy Cherry",45],["Grape",19],["Grape Cherry",0],["Green Grape Rose",39],["Jasmine Raspberry",4],["Kiwi Passion Fruit Guava",13],["Lemon Lime",6],["Lemon Sherbet",0],["Mango Peach",12],["Mr.Blue",55],["Peach Ice",40],["Pineapple Colada",27],["Pineapple Ice",52],["Pink Grapefruit",31],["Raspberry Lychee",7],["Snoow Tobacco",54],["Sour Apple",8],["Sour Watermelon Gummy",54],["Spearmint",42],["Strawberry Banana",14],["Strawberry Ice",3],["Strawberry Kiwi",0],["Strawberry Raspberry Cherry Ice",37],["Strawberry Razz Lemonade",0],["Strawberry Watermelon",38],["Very Menthol",22],["Watermelon",14],["Watermelon Cherry",51]],"nb 15":[["♒️Aquarius(Малиновий Лимонад)",56],["♈️Aries(Чорничний Мікс)",17],["♋️Cancer(Кисла Суниця)",4],["♑️Capricorn(Смородиновий Лимонад)",0],["♊️Gemini(Ківі Лайм Маракуйя)",26],["♌️Leo(Тропічний Смузі)",34],["♎️Libra(Полунична Цукерка)",47],["♓️Pisces(Виноградний Енергетик)",3],["♐️Sagittarius(Грейпфрут Лимон)",11],["♏️Scorpio(Черешня)",37],["♉️Taurus(Лимонний Попкорн)",18],["♍️Virgo(Кисле Яблуко)",26],["🌌 Andromeda(Гірські Ягоди)",52],["🌌 Cassiopea(Солодка М'ята)",34],["🌌 Cepheus(Апельсиновий Тік-Так)",50],["🌌 Hydra(Вишневий Екліпс)",58],["🌌 Orion(Кавуновий Лід)",13],["🌌 Ice-cream(Полуничне морозиво)",14],["🌌 Kiwi and strawberries(Мікс полуниці та ківі)",37],["🌌 Cola vanilla",33],["🌌 Fruit mix",27],["🌌 Limone and mint",19]],"nb 30":[["♒️Aquarius(Малиновий Лимонад)",6],["♈️Aries(Чорничний Мікс)",3],["♋️Cancer(Кисла Суниця)",21],["♑️Capricorn(Смородиновий Лимонад)",8],["♊️Gemini(Ківі Лайм Маракуйя)",0],["♌️Leo(Тропічний Смузі)",58],["♎️Libra(Полунична Цукерка)",0],["♓️Pisces(Виноградний Енергетик)",12],["♐️Sagittarius(Грейпфрут Лимон)",46],["♏️Scorpio(Черешня)",58],["♉️Taurus(Лимонний Попкорн)",28],["♍️Virgo(Кисле Яблуко)",27],["🌌 Andromeda(Гірські Ягоди)",27],["🌌 Cassiopea(Солодка М'ята)",0],["🌌 Cepheus(Апельсиновий Тік-Так)",58],["🌌 Hydra(Вишневий Екліпс)",25],["🌌 Orion(Кавуновий Лід)",4],["🌌Ice-cream(Полуничне морозиво)",29],["🌌Kiwi and strawberries(Мікс полуниці та ківі)",34],["🌌Cola vanilla",30],["🌌Fruit mix",0],["🌌Limone and mint",55]],"н-р nb 15":[["♒️Aquarius(Малиновий Лимонад)",6],["♈️Aries(Чорничний Мікс)",5],["♋️Cancer(Кисла Суниця)",45],["♑️Capricorn(Смородиновий Лимонад)",21],["♊️Gemini(Ківі Лайм Маракуйя)",57],["♌️Leo(Тропічний Смузі)",11],["♎️Libra(Полунична Цукерка)",37],["♓️Pisces(Виноградний Енергетик)",26],["♐️Sagittarius(Грейпфрут Лимон)",46],["♏️Scorpio(Черешня)",46],["♉️Taurus(Лимонний Попкорн)",36],["♍️Virgo(Кисле Яблуко)",58],["🌌 Andromeda(Гірські Ягоди)",14],["🌌 Cassiopea(Солодка М'ята)",34],["🌌 Cepheus(Апельсиновий Тік-Так)",37],["🌌 Hydra(Вишневий Екліпс)",37],["🌌 Orion(Кавуновий Лід)",0]],"н-р nb 30":[["♒️Aquarius(Малиновий Лимонад)",49],["♈️Aries(Чорничний Мікс)",22],["♋️Cancer(Кисла Суниця)",10],["♑️Capricorn(Смородиновий Лимонад)",46],["♊️Gemini(Ківі Лайм Маракуйя)",2],["♌️Leo(Тропічний Смузі)",39],["♎️Libra(Полунична Цукерка)",8],["♓️Pisces(Виноградний Енергетик)",11],["♐️Sagittarius(Грейпфрут Лимон)",52],["♏️Scorpio(Черешня)",0],["♉️Taurus(Лимонний Попкорн)",58],["♍️Virgo(Кисле Яблуко)",32],["🌌 Andromeda(Гірські Ягоди)",0],["🌌 Cassiopea(Солодка М'ята)",0],["🌌 Cepheus(Апельсиновий Тік-Так)",39],["🌌 Hydra(Вишневий Екліпс)",36],["🌌 Orion(Кавуновий Лід)",11]],"420 жижа 10ml":[["Айс Малина Лимон",9],["Кавун Лимон",24],["Кавуново-Динний Сорбет",15],["Кисле Яблуко",0],["Класична Кола",21],["Кокос Диня",6],["Лав 66",55],["Лимон Лайм",21],["М'ята",11],["Полуничне Морозиво",16],["Полуничний Мохіто",32],["Пончик",12],["Рожевий Лимонад",3],["Скіттлс",45],["Тропічний Сік",42],["Фрозен Форест",28],["Ягідний Морс",0],["Блакитна Малина Лід",18],["Вишня Лимон Персик",5],["Ківі Манго Пітайя",0],["Лохина Ментол",36],["Полуниця Вишня Малина",3]],"420 жижа 30ml":[["Айс Малина Лимон",49],["Кавун Лимон",12],["Кавуново-Динний Сорбет",14],["Кисле Яблуко",21],["Класична Кола",8],["Кокос Диня",12],["Лав 66",32],["Лимон Лайм",46],["М'ята",10],["Полуничне Морозиво",0],["Полуничний Мохіто",57],["Пончик",40],["Рожевий Лимонад",54],["Скіттлс",16],["Тропічний Сік",2],["Фрозен Форест",48],["Ягідний Морс",0],["Блакитна Малина Лід",28],["Вишня Лимон Персик",37],["Ківі Манго Пітайя",33],["Лохина Ментол",21],["Полуниця Вишня Малина",21]],"mint 50":[["Айс Персик",0],["Ананас Манго Маракуя",33],["Вишня Малина",30],["Гранат Барбарис",0],["Груша Яблуко",17],["Квітковий Мікс",51],["Лимон",17],["Лічі Малина",44],["Мохіто",4],["Смородина Персик Лайм",40],["Ягоди М'ята",10]],"mint 100":[["Айс Персик",3],["Ананас Манго Маракуя",46],["Вишня Малина",39],["Гранат Барбарис",12],["Груша Яблуко",0],["Квітковий Мікс",13],["Лимон",3],["Лічі Малина",21],["Мохіто",28],["Смородина Персик Лайм",14],["Ягоди М'ята",3]],"mint 200":[["Айс Персик",48],["Ананас Манго Маракуя",30],["Вишня Малина",4],["Гранат Барбарис",51],["Груша Яблуко",0],["Квітковий Мікс",0],["Лимон",12],["Лічі Малина",0],["Мохіто",9],["Смородина Персик Лайм",58],["Ягоди М'ята",8]],"spam 100":[["Абрикос",22],["Ананас Лимон",0],["Апельсин Мандарин",16],["Банан",47],["Бергамот Ківі",44],["Виноград Ягоди",31],["Вишневий Екліпс",40],["Вишня",31],["Вишня Папая",9],["Грейфрут",43],["Екзотичні Фрукти",0],["Енергетик",45],["Желейні Ведмедики",39],["Зелений Мікс",8],["Кавун Диня",0],["Кавуновий Лимонад",47],["Кокос Ананас Диня",42],["Кола",42],["Лайм",37],["Лайм Персик",44],["Лимон",28],["Лісові Ягоди",14],["Лічі Лайм Лохина",12],["Льодяники",14],["Малина",9],["Подвійне Яблуко",50],["Полуниця Кавун",52],["Суниця",10],["Червоні Ягоди",19],["Чорна Смородина",45],["Чорниця",33],["Яблучна Цукерка",48],["Ягідний Кекс",23],["Полуниця",0],["Груша",21]],"spam 200":[["Ананас Лимон",53],["Апельсин Мандарин",54],["Банан",34],["Бергамот Ківі",48],["Виноград Ягоди",3],["Вишневий Екліпс",54],["Вишня",0],["Вишня Папая",12],["Грейпфрут",52],["Екзотичні Фрукти",26],["Енергетик",30],["Желейні Ведмедики",52],["Зелений Мікс",37],["Кавун Диня",58],["Кавуновий Лимонад",21],["Кокос Ананас Диня",50],["Кола",46],["Лайм",46],["Лайм Персик",58],["Лимон",27],["Лісові Ягоди",25],["Лічі Лайм Лохина",0],["Льодяники",38],["Малина",12],["Подвійне Яблуко",39],["Полуниця Кавун",19],["Суниця",52],["Червоні Ягоди",22],["Чорна Смородина",0],["Чорниця",42],["Яблучна Цукерка",48],["Ягідний Кекс",56],["Полуниця",39],["Груша",0]],"cust 100":[["Айс Кенді",16],["Барбарисова Цукерка",30],["Вишнева Цукерка",16],["Груша Джем",32],["Зелений Лайм",5],["Йошта Агрус",4],["Кавун Морозиво",45],["Кислюча Малина",45],["Логан Фрукт",13],["Помело Лимон",32],["Рожевий Бабл Гам",8],["Сидр Яблуко",13],["Тархун Трав’яний",34],["Червона Смородина",54],["Шовковиця Смузі",39],["Тропічна База",22],["Ягідна База",41]],"cust 200":[["Айс Кенді",0],["Барбарисова Цукерка",14],["Груша Джем",47],["Зелений Лайм",0],["Йошта Агрус",25],["Кавун Морозиво",0],["Кислюча Малина",52],["Лічі Полуниця",2],["Логан Фрукт",31],["Мед",30],["Помело Лимон",8],["Рожевий Бабл Гам",56],["Сидр Яблуко",28],["Тархун Трав’яний",33],["Червона Смородина",44],["Шовковиця Смузі",5],["Тропічна База",41],["Ягідна База",37]],"hev 50":[["Banana",7],["Black Currant",35],["Black Grape",7],["Chef Cake",49],["Colder",28],["Dark Cherry",13],["Double Mix",36],["Energy",18],["Espresso Shot",20],["Evergreen",6],["Granate",54],["Grapefruit",27],["Juice Orange",12],["Kiwis",7],["Lemon",57],["Mango",30],["Maracuja",0],["Melon",9],["Pine Shock",56],["Raspberry",34],["Red Cot",25],["Sour Citrus",22],["Strawberries",30],["Tropical",9],["Twin Berry",13],["Watermelon",36],["Acai",0],["Barberry",0],["Fruit Gum",0],["Kumquat",48]],"hev 100":[["Banana",48],["Black Currant",22],["Black Grape",12],["Blend Berry",10],["Bounty",34],["Chef Cake",21],["Colder",13],["Dark Cherry",24],["Double Mix",33],["Energy",0],["Espresso Shot",38],["Evergreen",45],["Flame",42],["Granate",40],["Grapefruit",36],["Jelly Cola",2],["Juice Orange",15],["Kiwis",0],["Lemon",7],["Mango",40],["Maracuja",0],["Melon",23],["One Pear",45],["Pine Shock",24],["Raspberry",33],["Red Cot",18],["Sour Citrus",46],["Strawberries",27],["Tropical",50],["Twin Berry",52],["Watermelon",46],["Acai",36],["Barberry",13],["Fruit Gum",7],["Kumquat",46]],"hev 200":[["Banana",31],["Black Currant",16],["Black Grape",38],["Blend Berry",10],["Bounty",10],["Chef Cake",28],["Colder",0],["Daiquiri Night",52],["Dark Cherry",57],["Double Mix",0],["Energy",37],["Espresso Shot",22],["Evergreen",30],["Flame",22],["Granate",26],["Grapefruit",13],["Jelly Cola",38],["Juice Orange",31],["Kiwis",22],["Mango",0],["Maracuja",10],["Melon",57],["One Pear",5],["Pine Shock",46],["Raspberry",9],["Red Cot",3],["Sour Citrus",3],["Strawberries",39],["Tropical",0],["Twin Berry",0],["Watermelon",0],["Acai",0],["Barberry",22],["Fruit Gum",6],["Kumquat",28]],"420li 100":[["Айс Груша",0],["Айс Лимон Малина",11],["Айс Лимон Мʼята",42],["Айс Яблуко",19],["Ананасовий Смузі",19],["Апельсин Манго",28],["Апельсин Полуниця",0],["Бананово-Полуничне Морозиво",30],["Виноград Мʼята",15],["Вишня Барабарис",28],["Грейпфрут Малина",48],["Грін Мікс",41],["Енергетичний Напій",51],["Кавун Лимон",10],["Кавуново-Динний Сорбет",21],["Каламансі",52],["Лав 66",49],["Лайм Персик",33],["Леді Кілер",25],["Лімончело",58],["Літній Вайб",31],["Манго Персик Диня",3],["Молочне Печиво",34],["Полуниця Базилік",10],["Полуничний Мільфей",0],["Рафаелло",28],["Ред Мікс",34],["Рожевий Лимонад",54],["Саммер Тайм",47],["Свіжі Ягоди",33],["Синій Лимонад",6],["Скіттлс",30],["Тропічний Сік",57],["Фруктова Жуйка",0],["Цитрусовий Лимонад",38],["Чорниця Мʼята",10],["Чорничний Мафін",13],["Яблучні Ведмедики",0],["Ягідна Жуйка",2],["Ягідне Морозиво",9],["Ягідний Морс",0],["Грушевий Лимонад",5],["Огірковий Лимонад",34]],"420li 250":[["Айс Груша",47],["Айс Лимон Малина",0],["Айс Лимон Мʼята",43],["Айс Яблуко",0],["Ананасовий Смузі",0],["Апельсин Манго",16],["Апельсин Полуниця",0],["Бананово-Полуничне Морозиво",52],["Виноград Мʼята",27],["Вишня Барабарис",17],["Грейпфрут Малина",48],["Грін Мікс",3],["Енергетичний Напій",25],["Кавун Лимон",18],["Кавуново-Динний Сорбет",22],["Каламансі",57],["Лав 66",48],["Лайм Персик",58],["Леді Кілер",35],["Лімончело",19],["Літній Вайб",32],["Манго Персик Диня",0],["Молочне Печиво",16],["Полуниця Базилік",43],["Полуничний Мільфей",0],["Рафаелло",58],["Ред Мікс",43],["Рожевий Лимонад",57],["Саммер Тайм",48],["Свіжі Ягоди",37],["Синій Лимонад",49],["Скіттлс",38],["Тропічний Сік",57],["Фруктова Жуйка",38],["Цитрусовий Лимонад",0],["Чорниця Мʼята",34],["Чорничний Мафін",57],["Яблучні Ведмедики",49],["Ягідна Жуйка",57],["Ягідне Морозиво",22],["Ягідний Морс",35],["Грушевий Лимонад",44],["Огірковий Лимонад",40]],"420cl 40":[["Apple Squirt",53],["Bananaway",37],["Barberry Candy",25],["Berry Blast",0],["Black Currant",4],["Blueberry",57],["Blueberry Melon",39],["Candy Mint",34],["Captain Baldezh",43],["Citrus Mint",57],["Citrus Tea",37],["Coconut Cookies",36],["Colafornication",18],["Dragonfruit",57],["Frostbite",26],["Grape Soda",39],["Grapefruit",34],["Ice Grape Berry",0],["Jungle Fruit",14],["Kiwi Smoothie",36],["Lemon Cake",3],["Lemon Squirt",0],["Lime",19],["Malvina",0],["Mandarin Lemonade",0],["Mango Bloom",0],["Melon Sorbet",0],["Neasty Peach",27],["Northern Berries",58],["Orange Zest",3],["Pineapple",17],["Pomegranate Mors",2],["Pomelo",52],["Punk Cherry",34],["Red Currant",15],["Strawberry Jam",15],["Tropical Splash",36],["Watermelon Juice",10],["Wildberry",51]],"420cl 100":[["Apple Squirt",0],["Bananaway",0],["Barberry Candy",43],["Black Currant",11],["Berry Blast",0],["Blueberry",32],["Blueberry Melon",16],["Candy Mint",13],["Captain Baldezh",54],["Citrus Mint",37],["Citrus Tea",11],["Coconut Cookies",0],["Colafornication",5],["Dragonfruit",50],["Frostbite",5],["Grape Soda",7],["Grapefruit",20],["Ice Grape Berry",54],["Jungle Fruit",29],["Kiwi Smoothie",17],["Lemon Cake",40],["Lemon Squirt",48],["Lime",25],["Malvina",0],["Mandarin Lemonade",55],["Mango Bloom",30],["Melon Sorbet",48],["Neasty Peach",42],["Northern Berries",0],["Orange Zest",46],["Pineapple",0],["Pomegranate Mors",21],["Pomelo",42],["Punk Cherry",39],["Red Currant",0],["Strawberry Jam",28],["Tropical Splash",26],["Watermelon Juice",31],["Wildberry",0],["xPeach Gelatto",28],["xOverlord Watermelon Margarita",40],["xOverlord Porn Star Martini",38],["Toxic Сandy",47],["Banana Strawberry",15],["Berry Citrus",53],["Berry Zen",0],["Cherry Lemonade",38],["Double Melon",16],["Freeze Pop",57],["Grape Beat",51],["Grapefruit Melons",28],["Love Is",6],["Malibu Vibes",25],["Peach Ice Pear",58],["Pear Soda",3],["Pink Berry’s",14],["Red Kiwi",7],["Space Jam",16],["Thailand Shot",37],["Toxic Cactus",52],["Waterberry Shot",9]],"420cl 250":[["Apple Squirt",0],["Bananaway",0],["Barberry Candy",40],["Berry Blast",57],["Black Currant",0],["Blueberry",56],["Blueberry Melon",13],["Candy Mint",0],["Citrus Mint",7],["Citrus Tea",55],["Coconut Cookies",25],["Colafornication",45],["Dragonfruit",19],["Frostbite",15],["Grape Soda",27],["Grapefruit",45],["Ice Grape Berry",32],["Jungle Fruit",4],["Kiwi Smoothie",0],["Lemon Cake",56],["Lemon Squirt",14],["Lime",13],["Malvina",15],["Mandarin Lemonade",8],["Mango Bloom",0],["Neasty Peach",29],["Northern Berries",48],["Pineapple",0],["Pomegranate Mors",7],["Pomelo",13],["Punk Cherry",0],["Red Currant",22],["Strawberry Jam",33],["Tropical Splash",42],["Watermelon Juice",3],["Wildberry",29],["xPeach Gelato",44],["xOverlord Watermelon Margarita",24],["xOverlord Porn Star Martini",13],["Toxic Candy",16],["Banana Strawberry",0],["Berry Citrus",24],["Berry Zen",51],["Cherry Lemonade",12],["Double Melon",37],["Freeze Pop",31],["Grape Beat",57],["Grapefruit Melons",30],["Love Is",0],["Malibu Vibes",9],["Peach Ice Pear",26],["Pear Soda",52],["Pink Berry’s",2],["Red Kiwi",0],["Space Jam",46],["Thailand Shot",43],["Toxic Cactus",6],["Waterberry Shot",22]],"unity 40":[["Acid Berry",6],["Acid Lemon",0],["Berry Jelly",4],["Berry Lavender",40],["Blackcurrant",31],["Caribbean Rum",40],["Cherry Shot",20],["Citrus Spitz",31],["Coconut Shake",28],["Cola",17],["Cranberry Mors",31],["Fresh Lemonade",30],["Fruittella",0],["Grape Jelly",47],["Green Apple",49],["Guarana Berry",45],["Kiwi Lemonade",0],["Lemon Mint Sorbet",44],["Orange Blossom",10],["Pineapple Candy",2],["Pink Grapefruit",51],["Pink Stoner",57],["Raspberry Sorbet",45],["Sour Marula",7],["Strawberry Tic-Tac",27],["Tropic Rave",29],["Turbo",42],["Wild Berries",0]],"unity 100":[["Acid Berry",43],["Acid Lemon",18],["Berry Jelly",21],["Berry Lavender",47],["Blackcurrant",18],["Caribbean Rum",7],["Cherry Shot",46],["Citrus Spitz",49],["Coconut Shake",42],["Cola",46],["Cranberry Mors",16],["Fresh Lemonade",10],["Fruittella",14],["Grape Jelly",0],["Green Apple",36],["Guarana Berry",56],["Kiwi Lemonade",40],["Lemon Mint Sorbet",12],["Orange Blossom",48],["Pineapple Candy",2],["Pink Grapefruit",55],["Raspberry Sorbet",0],["Sour Marula",12],["Strawberry Tic-Tac",8],["Tropic Rave",56],["Turbo",0],["Wild Berries",4],["xLebiga Berry Lemonade",27],["xLebiga Watermelon Ice Cream",28],["xLebiga Christmas Vibe",2],["xLebiga Champagne Papi",5],["xPink Stoner",54],["xUmai",33],["хGodzilla",10],["хRosomaha",48],["Slimer",27],["Graverfruit",56],["Mango Kiss",14],["Star Story",30],["Santa’s Exotic Drink",13],["Christmas Fizz",31],["Purple Nectar",0],["Voltage Gum",35],["Salvia",0]],"unity 250":[["Acid Berry",4],["Acid Lemon",37],["Berry Jelly",31],["Berry Lavender",21],["Blackcurrant",37],["Caribbean Rum",0],["Cherry Shot",46],["Citrus Spitz",48],["Coconut Shake",0],["Cola",49],["Cranberry Mors",45],["Fresh Lemonade",40],["Fruittella",0],["Grape Jelly",41],["Green Apple",54],["Guarana Berry",4],["Kiwi Lemonade",33],["Lemon Mint Sorbet",16],["Orange Blossom",0],["Pineapple Candy",37],["Pink Grapefruit",19],["Raspberry Sorbet",14],["Sour Marula",50],["Strawberry Tic-Tac",32],["Tropic Rave",14],["Turbo",0],["Wild Berries",54],["xLebiga Berry Lemonade",34],["xLebiga Watermelon Ice Cream",29],["xLebiga Christmas Vibe",32],["xLebiga Champagne Papi",55],["xPink Stoner",30],["xUmai",43],["хGodzilla",58],["хRosomaha",19],["Slimer",49],["Pear Anormal",31],["Graverfruit",12],["Mango Kiss",22],["Star Story",8],["Santa’s Exotic Drink",58],["Christmas Fizz",24],["Purple Nectar",57],["Voltage Gum",18]],"dh 100":[["Acai Ice Cream",54],["American Soda",17],["Aussie Juice",6],["Banana",43],["Berry's Orange",21],["Cherry Limeade",12],["Citrus Cream",2],["Citrus Jelly",18],["Deep Purple",2],["Eclair",52],["Elderberry",0],["Grape Juice",0],["Grapefruit",33],["Indigo",57],["Kalee Kumquat",33],["Kiwi",32],["Lemon Tea",42],["Lime Candy",20],["Malibu",39],["Mango Lassi",28],["Needls",25],["Peach Limeade",58],["Pear Jam",43],["Pineapple Rings",18],["Pink Peach",11],["Ponchik Boy",0],["Raspberry Soda",42],["Red Comet",13],["Ruby Lemonade",13],["Sour Apple",31],["Starfruit Lemonade",26],["Tropic Lemonade",57],["Tropic Ray",54],["Watermelon Gum",28],["Wild Forest",54],["Cukamansi",27],["Zen Tea",39],["Bloody Wood",51],["Oud For Happiness",19]],"dh 200":[["Acai Ice Cream",17],["American Soda",8],["Aussie Juice",58],["Banana",26],["Berry's Orange",46],["Cane Mint",18],["Cheese",26],["Cherry Limeade",27],["Citrus Cream",49],["Citrus Jelly",53],["Deep Purple",16],["Eclair",41],["Elderberry",0],["Grape Juice",15],["Grapefruit",15],["Happy Wineday",31],["Indigo",27],["Kalee Kumquat",3],["Kiwi",27],["Lemon Tea",57],["Lime Candy",42],["Malibu",31],["Mango Lassi",5],["Needls",5],["Peach Limeade",38],["Pear Jam",11],["Pineapple Rings",28],["Pink Peach",31],["Ponchik boy",37],["Raspberry Soda",6],["Red Comet",2],["Ruby Lemonade",31],["Sour Apple",40],["Starfruit Lemonade",32],["Tropic Lemonade",28],["Tropic Ray",6],["Watermelon Gum",40],["Wild Forest",42],["Cukamansi",16],["Zen Tea",52],["Bloody Wood",54],["Oud For Happiness",6]],"dh cigar":[["Lincoln(Сигара)",2]],"yummy 100":[["Апельсин Грейпфрут",42],["Банан Полуниця",46],["Банановий Мілкшейк",30],["Вишнева Кола",10],["Диня М’ята Ягоди",28],["Диня Чорниця М’ята",2],["Екзотик",8],["Кавун Диня",48],["Кавуновий Лимонад",34],["Лайм Чорниця",57],["Лимон Лайм",17],["Лимонад Смородиновий",34],["Лісові Ягоди",53],["М’ятний Раф",33],["Мандариновий Джем",16],["Мармеладні Ведмедики",10],["Мохіто",34],["Огірковий Лимонад",25],["Персик Малина",14],["Піна Колада",9],["Полуниця Ківі Лайм",24],["Полуничний Чізкейк",58],["Рожевий Лимонад",46],["Синій Лимонад",46],["Тірамісу",45],["Тропічний Енергетик",40],["Фіолетові Цукерки",31],["Фруктове Морозиво",34],["Цитрусовий Мікс",31],["Ягідний Сорбет",46]],"yummy 250":[["Апельсин Грейпфрут",33],["Банан Полуниця",22],["Банановий Мілкшейк",43],["Вишнева Кола",3],["Диня М’ята Ягоди",7],["Диня Чорниця М’ята",31],["Екзотик",7],["Кавун Диня",24],["Кавуновий Лимонад",56],["Лайм Чорниця",54],["Лимон Лайм",57],["Лимонад Смородиновий",0],["Лісові Ягоди",0],["М’ятний Раф",8],["Мандариновий Джем",10],["Мармеладні Ведмедики",22],["Мохіто",14],["Огірковий Лимонад",13],["Персик Малина",2],["Піна Колада",5],["Полуниця Ківі Лайм",3],["Полуничний Чізкейк",13],["Рожевий Лимонад",28],["Синій Лимонад",46],["Тірамісу",48],["Тропічний Енергетик",0],["Фіолетові Цукерки",0],["Фруктове Морозиво",20],["Цитрусовий Мікс",0],["Ягідний Сорбет",24]],"creepy 100":[["Apple",28],["Banana",46],["Berry Halls",13],["Blueberry",57],["Bubble Gum",36],["ButterBear",20],["Cherry",23],["Citrus Mix",31],["Cola",38],["Cookies For Santa",30],["Double Melon",0],["Exotic Breakfast",14],["Frosty",45],["Grape Chupa",0],["Grinch",57],["Kiwi Juice",41],["Krampus",24],["Lavander Lemonade",26],["Lemon",0],["Lemonberry",27],["Lemongrass",18],["Mango",31],["Mountain Dew",27],["Mystery",28],["Orange",54],["Papaya Sorbet",30],["Pineapple",17],["PinkHead",30],["Raspberry",34],["Strawberry Dessert",34],["Tropicana",48],["Wunchpunch",7],["Chucky",25],["Freddy",31],["Ghostface",41],["Jigsaw",50],["Pennywise",0]],"creepy 250":[["Apple",57],["Banana",43],["Berry Halls",52],["Blueberry",18],["Bubble Gum",0],["ButterBear",50],["Cherry",51],["Citrus Mix",16],["Cola",6],["Cookies For Santa",10],["Double Melon",29],["Exotic Breakfast",27],["Frosty",56],["Grape Chupa",11],["Grinch",49],["Kiwi Juice",54],["Krampus",0],["Lavander Lemonade",0],["Lemon",0],["Lemonberry",53],["Lemongrass",26],["Mango",19],["Mountain Dew",37],["Mystery",22],["Orange",43],["Papaya Sorbet",43],["Pineapple",37],["PinkHead",50],["Raspberry",7],["Strawberry Dessert",14],["Tropicana",37],["Wunchpunch",15],["Chucky",26],["Freddy",44],["Ghostface",29],["Jigsaw",9],["Pennywise",16],["Berry Bojito",35],["Capri Sun",10],["Melon Berry",27]],"ar li 100":[["Banana Strawberry Smoothie",20],["Barberry",54],["Best Summer",49],["Blueberry",17],["Cherry",43],["Chill Berry",15],["Citrus Mate",37],["For Rest Berry",19],["Grapefruit",36],["Lemon",22],["Limoncello",27],["Love Flame",15],["Melon",36],["Pear",43],["Raspberry",11],["Sour Fanta",12],["Sour Tropic Punch",45],["Strawberry",31],["Watermelon",0]],"ar li 200":[["Айс",46],["Банан",37],["Барбарис",33],["Вишня",46],["Грейпфрут",56],["Груша",0],["Диня",0],["Енергетик",0],["Кавун",6],["Кола",57],["Лайм",24],["Лимон",54],["Лимончелло",15],["Малина",39],["Манго",40],["Персик Цитрус",42],["Полуниця",31],["Чорниця",34],["Яблуко",45],["Banana Strawberry",58],["Best Summer",5],["Caribbean Party",32],["Chill Berry",45],["Citrus Mate",18],["Dr Pepper",50],["For Rest Berries",0],["Fruit Paradise",20],["Love Flame",0],["No Tequila Sunrise",0],["Soul Tropic Punch",46],["Sour Fanta",31],["Wild Strawberry",12]],"ar st 200":[["Ананас",30],["Барбарис",58],["Вишня",16],["Вишня Малина",28],["Грейпфрут",45],["Груша",46],["Диня",17],["Енерджи",30],["Кавун",17],["Лимон",27],["Лимончелло",15],["Малина",33],["Полуниця",11],["Фанта",8],["Чорниця",58],["Яблуко",25],["Banana Strawberry",42],["Caribbean Party",48],["Citrus Mate",42],["Dr Pepper",5],["For Rest Berries",21],["Love Flame",32],["No Tequila Sunrise",51],["Soul Tropic Punch",38],["Wild Strawberry",19]],"orwell soft 100":[["Вишня Гранат",22],["Сливовий Джем",7],["Arctic",0],["Banana Berry",32],["Berry Dessert",51],["Blue Mist",33],["Capri Sun",32],["Citrus Splash",0],["Drive Energy",32],["Fragolino Rosso",24],["Fyger Kiwi",50],["G.fruit",31],["HubbaBubba",3],["Jelly Worms",37],["Lemon X",29],["Lime Juice",0],["Mint",0],["MixBerry",0],["Mystery Tropic",15],["Pine Star",15],["Raspberry",11],["Red Light",38],["Summer Peach Tea",6],["Wednesday",28],["Cola Vanilla",50],["Tic Tac",30],["Grape Chups",0]],"orwell soft 200":[["Вишня Гранат",4],["Сливовий Джем",3],["Arctic",52],["Banana Berry",53],["Berry Dessert",51],["Blue Mist",10],["Capri Sun",0],["Citrus Splash",0],["Cola Vanilla",48],["Drive Energy",55],["Fragolino Rosso",10],["Fyger Kiwi",21],["G.fruit",0],["Grape Chups",6],["HubbaBubba",22],["Jelly Worms",30],["Lemon X",46],["Lime Juice",18],["Mint",31],["MixBerry",35],["Mystery Tropic",18],["Pine Star",27],["Raspberry",10],["Red Light",39],["Summer Peach Tea",21],["Tic Tac",22],["Wednesday",37]],"orwell medium 100":[["Вишня Гранат",36],["Сливовий Джем",0],["Arctic",29],["Banana Berry",19],["Berry Dessert",22],["Blue Mist",45],["Capri Sun",33],["Citrus Splash",47],["Drive Energy",34],["Fragolino Rosso",40],["Fyger Kiwi",30],["G.fruit",23],["HubbaBubba",57],["Jelly Worms",45],["Lemon X",42],["Lime Juice",6],["Mint",48],["MixBerry",33],["Mystery Tropic",34],["Pine Star",54],["Raspberry",53],["Red Light",20],["Summer Peach Tea",3],["Wednesday",57],["Cola Vanilla",0],["Tic Tac",39],["Grape Chups",0]],"orwell medium 200":[["Вишня Гранат",43],["Сливовий Джем",42],["Arctic",42],["Banana Berry",41],["Berry Dessert",9],["Blue Mist",51],["Capri Sun",21],["Citrus Splash",16],["Cola Vanilla",25],["Drive Energy",55],["Fragolino Rosso",52],["Fyger Kiwi",58],["G.fruit",21],["Grape Chups",29],["HubbaBubba",11],["Jelly Worms",27],["Lemon X",9],["Lime Juice",14],["Mint",15],["MixBerry",0],["Mystery Tropic",21],["Pine Star",31],["Raspberry",0],["Red Light",36],["Summer Peach Tea",54],["Tic Tac",40],["Wednesday",0]],"orwell strong 100":[["Вишня Гранат",55],["Сливовий Джем",11],["Banana Berry",0],["Berry Dessert",0],["Blue Mist",42],["Capri Sun",49],["Citrus Splash",0],["Drive Energy",30],["Fragolino Rosso",28],["Fyger Kiwi",7],["G.fruit",12],["HubbaBubba",0],["Jelly Worms",41],["Lemon X",50],["Lime Juice",12],["Mint",3],["MixBerry",35],["Mystery Tropic",39],["Pine Star",18],["Raspberry",15],["Red Light",31],["Summer Peach Tea",29],["Wednesday",25],["Cola Vanilla",43],["Tic Tac",45],["Grape Chups",54]],"orwell strong 200":[["Вишня Гранат",34],["Сливовий Джем",56],["Banana Berry",55],["Berry Dessert",28],["Blue Mist",3],["Capri Sun",9],["Citrus Splash",25],["Cola Vanilla",50],["Drive Energy",45],["Fragolino Rosso",4],["Fyger Kiwi",57],["G.fruit",23],["Grape Chups",45],["HubbaBubba",13],["Jelly Worms",57],["Lemon X",55],["Lime Juice",38],["Mint",13],["MixBerry",20],["Mystery Tropic",36],["Pine Star",25],["Raspberry",45],["Red Light",0],["Summer Peach Tea",23],["Tic Tac",3],["Wednesday",10]],"картриджі":[["cartridge Xros 2ml(0,6)",30],["cartridge Xros 2ml(0,8)",0],["cartridge Xros 2ml(1,0)",52],["cartridge Xros 2ml(1,2)",27],["cartridge Xros 3ml(0,4)",58],["cartridge Xros 3ml(0,6)",53],["cartridge Xros 3ml(0,8)",31],["сartridge Argus Top Fill 3ml(0.4)",25],["сartridge Argus Top Fill 3ml(0,7)",38],["сartridge Argus Top Fill 3ml(1,0)",31],["сartridge Vmate Top Fill 3ml(0,4)",44],["сartridge Vmate Top Fill 3ml(1)",43],["сartridge Vinci V2 Top Fill 2ml(1.2)",38],["сartridge Elf X(0.6)",39],["сartridge Elf X(0.8)",25],["catridge Xlim Top Fill 2ml(0,4)",0],["catridge Xlim Top Fill 2ml(0,6)",27],["catridge Xlim Top Fill 2ml(0,8)",45],["catridge Xlim Top Fill 2ml(1,2)",48],["catridge Xlim Top Fill 3ml(0,4)",52],["catridge Xlim Top Fill 3ml(0,6)",22],["catridge Xlim Top Fill 3ml(0,8)",56],["catridge Xlim Top Fill 3ml(1,2)",0],["catridge Nexlim 4ml(0,6)",27],["catridge Nexlim 4ml(0,8)",4]],"x ros mini":[["Black",24],["Cherry Red",37],["Forest Green",56],["Gold",0],["Grape Purple",57],["Midnight Blue",58],["Neon",52],["Sakura Pink",16],["Silver",54],["Violet",54],["Space Black",47],["Matte Silver",7],["Baby Purple",0],["Baby Pink",0],["Baby Blue",44],["Spring Green",36],["Dark Indigo",0],["Space Grey",11]],"3 mini":[["Aqua Green",0],["Black",13],["Icy Silver",37],["Lemon Yellow",20],["Lilac Purple",9],["Navy Blue",14],["Rose Pink",33],["Sky Blue",15],["Space Grey",58]],"x ros 3":[],"3 nano":[],"4 mini":[],"x ros 4":[],"5 mini":[["Carbon Black",38],["Flowing Blue",25],["Flowing Green",37],["Purple",7],["Rose Red",56],["Sky Blue",37],["Mist Black",0],["Mist White",25],["Retro Orange",3],["Retro Pink",40]],"x ros 5":[["Blue Silk",49],["Carbon Stripe",42],["Coral Red",28],["Cosmic Black",27],["Grey Silk",52],["Jade Green",2],["Lavender Perple",21],["Opal Pink",45],["Opal White",27],["Violet Silk",39],["Black Leather",0],["Brown Leather",9],["Grey Leather",33],["Red Leather",21]],"6 mini":[["Black",27],["Brown",21],["Jelly Blue",16],["Jelly Green",49],["Jelly Orange",24],["Jelly Pink",5],["Plume Blue",46],["Plume Pink",50],["Plume White",0],["Titanium Black",25],["Titanium Silver",41],["Blue Denim",14],["Leather Brown",28],["Leather Silver",28],["Black Denim",41],["Leather Pink",46]],"x ros 6":[["Abyssal Blue",10],["Aurora Blue",24],["Carbon Fiber Gray",36],["Cosmic Black",38],["Dreamy Pink",43],["Pearl White",9],["Scorching Cloud",53],["Silk Brown",32],["Silk Gray",53],["Silk Green",16],["Slate Black",53],["Azure Flow",29],["Scarlet Flow",55],["Chrone Black",30],["Chrono Green",37],["Chrono White",47]],"x ros cube":[["Black",16],["Blonde Blue",47],["Cyber Lime",0],["Forest Green",28],["Grey",26],["Ocean Blue",15],["Sakura Pink",0],["Silver",33]],"pro":[["Champagne gold",10],["Green",10],["Orange",41],["Pink",49],["Purple",36],["Sapphire",40],["Silver",27]],"pro 2":[],"4 nano":[],"elf x":[["Blue",56],["Gray",29],["Pink",18],["Purple",27],["Silver",43]],"elf x pro":[["Pink",52]],"ws 50":[["Banana Boom",49],["Blackberry Pannacota",7],["Blackcurrant",46],["Blue Melon",19],["Blueberry",48],["Blueberry Ice",3],["China Mix",9],["Dejavu",41],["Dnipro Sunset",33],["Frutberry Ice",0],["Grapefruit",55],["Lemon Cake",6],["Lemon Marmalade",2],["Mango Mamba",43],["Peach Mango Mix",0],["Raspberry Jam",51],["Sicilian Orange",30],["Strawberry Bliss",12],["Tropical Blueberry",0],["Tropicano",19],["Tropicano Ice",52]],"zodiac 100":[["Blood Orange",44],["Blue Energy",15],["Corn Star",20],["Grape Splash",0],["Green Tea",7],["Kiwi Starfruit",9],["Lemonstar",7],["Mango Passion Fruit",21],["Raprose",31],["Space Pear",52],["Tropic Smoothie",53],["Turbo",0],["Water Nolem",0],["Wild Strawberry",16]],"mad 50":[["Big Lebowskiy",16],["Cheesecake",52],["Cherry Maduro",43],["El Mango Oscuro",0],["Jungel Leaf",5],["Matcha Cream Cheese",21],["Morgentau Tee",21]],"mad pf 50":[["Black Afgano",5],["Creed Aventus",4],["One Million",3],["Tanzania Kirke",20]],"mad 100":[["Big Lebowskiy",13],["Cheesecake",0],["Cherry Maduro",19],["El Mango Oscuro",42],["Jungel Leaf",29],["Matcha Cream Cheese",42],["Morgentau Tee",12]],"mad pf 100":[["Black Afgano",55],["Creed Aventus",39],["One Million",0],["Tanzania Kirke",49]],"sm 100":[["Banana Lassi",50],["Berry Energy",22],["Citrus Reserva",14],["Сoconut Milk",0],["Cola Vanilla",22],["Flame",12],["Honey Jack",25],["Mandarin",51],["Mango Aloe",28],["Orange",37],["Pear Guava",56],["Pink Bomb",14],["Red",6],["Strawberry Corn",19]],"db 50":[["Guava",31],["Pineapple",35],["Raspberry Rose",4],["Tropical Juice",28],["Watermelon Ice Cream",20]],"db 200":[["Black Currant",58],["Cola",23],["Green Apple",13],["Guava",0],["Pineapple",46],["Raspberry",0]],"aura":[["Noir",51]],"starz 200":[["Blue Energy",3],["Cherry Lawanda",9],["Corn Star",8],["Elderberry",22],["Grape Splash",27],["Kiwi Starfruit",46],["Mango Passion Fruit",39],["Red Cherry",6],["Space Pear",13],["Tropic Smoothie",47],["Turbo",27],["Water Nolem",48],["Wild Strawberry",50]],"вугілля":[["Caliber 25мм целофан",7],["Caliber 25мм картон",0],["Caliber 26мм целофан",9],["Caliber 26мм картон",30],["Khmara 25мм целофан",13],["Khmara 25мм картон",49],["Мундштуки(чорний конус з бортом)",10]]};
+const STOCK_AT = "14.12, 16:52";
+const STOCK_PREV = null;
+const UAH = "\u20B4";
+const CAT_ICON = {
+  tobacco: '<path d="M21 5.5c0-1.8 1.6-1.8 1.6-3.6M25.4 5.5c0-1.8 1.6-1.8 1.6-3.6"/><path d="M19.5 7.5h9l-1.8 4.5h-5.4z"/><path d="M16 14h16"/><path d="M24 12v15"/><path d="M21 27h6M22 27v3.5c-4.5 1.5-7.5 4.6-7.5 8.5a9.5 7 0 0 0 19 0c0-3.9-3-7-7.5-8.5V27"/><path d="M24 19.5h5c5 0 8 3 8 8v5"/><path d="M37 32.5v7"/>',
+  coal: '<rect x="7" y="23" width="15" height="15" rx="2.5"/><rect x="26" y="23" width="15" height="15" rx="2.5"/><rect x="16.5" y="7" width="15" height="15" rx="2.5"/>',
+  liquid: '<path d="M20 5h8v7l4 4v24a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V16l4-4z"/><path d="M16 25h16"/><path d="M24 30c-2 2.5-3 4-3 5.5a3 3 0 0 0 6 0c0-1.5-1-3-3-5.5z"/>',
+  vape: '<rect x="17" y="5" width="14" height="38" rx="7"/><path d="M17 15h14"/><circle cx="24" cy="34" r="2.2"/>',
+  pods: '<rect x="14" y="11" width="20" height="32" rx="6"/><path d="M19 11V5h10v6"/><path d="M19 21h10"/><circle cx="24" cy="33" r="3"/>',
+  cart: '<path d="M19 5h10v6l3 3v26a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V14l3-3z"/><rect x="16" y="22" width="16" height="11"/>',
+  acc: '<path d="M8 32 30 10l8 8-22 22z"/><path d="M13 27l8 8"/><path d="M34 6l8 8"/>'
+};
+function artSeed(s) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 9973; return h; }
+function art(p, v, kind) {
+  const h = artSeed(p.id);
+  const ico = `<svg viewBox="0 0 48 48" aria-hidden="true">${CAT_ICON[p.cat] || CAT_ICON.acc}</svg>`;
+  const style = `--ax:${15 + h % 70}%;--ay:${10 + (h >> 3) % 60}%;--ar:${(h % 31) - 15}deg`;
+  if (kind === "mini") return `<div class="mfb art mini" style="${style}">${ico}</div>`;
+  const sub = p.brand && p.brand !== p.name && !p.name.startsWith(p.brand) ? p.brand : (v ? v.s : "");
+  return `<div class="art${kind ? " " + kind : ""}" style="${style}">${ico}<b>${esc(p.name)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</div>`;
+}
+
+const CATS = [
+  { id: "all", label: "Усе" },
+  { id: "tobacco", label: "Тютюн", w: ["смак", "смаки", "смаків"], units: "смаків", pick: "Обрати смаки", what: "смак" },
+  { id: "coal", label: "Вугілля", w: ["фасовка", "фасовки", "фасовок"], units: "фасовок", pick: "Обрати фасовку", what: "фасовку" },
+  { id: "liquid", label: "Рідини", w: ["смак", "смаки", "смаків"], units: "смаків", pick: "Обрати смаки", what: "смак" },
+  { id: "vape", label: "Одноразки", w: ["смак", "смаки", "смаків"], units: "смаків", pick: "Обрати смаки", what: "смак" },
+  { id: "pods", label: "Поди", w: ["колір", "кольори", "кольорів"], units: "кольорів", pick: "Обрати колір", what: "колір" },
+  { id: "cart", label: "Картриджі", w: ["модель", "моделі", "моделей"], units: "моделей", pick: "Обрати модель", what: "модель" },
+  { id: "acc", label: "Аксесуари", w: ["вид", "види", "видів"], units: "видів", pick: "Обрати", what: "вид" }
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+
+const V = (s, p, key, img, extra) => Object.assign({ s, p, key, img }, extra || {});
+const PRODUCTS = [
+  { id: "hev", cat: "tobacco", brand: "Heven", name: "Heven", tag: "Хіт", v: [V("50 г", 135, "hev 50", "Heven 50"), V("100 г", 285, "hev 100", "Heven 100"), V("200 г", 460, "hev 200", "Heven 200")] },
+  { id: "cust", cat: "tobacco", brand: "Heven", name: "Custom", v: [V("100 г", 235, "cust 100", "Custom 100"), V("200 г", 360, "cust 200", "Custom 250")] },
+  { id: "spam", cat: "tobacco", brand: "Heven", name: "Spam", v: [V("100 г", 195, "spam 100", "Spam 100"), V("200 г", 375, "spam 200", "Spam 200")] },
+  { id: "mint", cat: "tobacco", brand: "Heven", name: "Mint", v: [V("50 г", 105, "mint 50", "Mint 50"), V("100 г", 185, "mint 100", "Mint 100"), V("200 г", 200, "mint 200", "Mint 200")] },
+  { id: "420cl", cat: "tobacco", brand: "420", name: "420 Classic", tag: "Хіт", v: [V("40 г", 110, "420cl 40", "420 classic 40"), V("100 г", 205, "420cl 100", "420 classic 100"), V("250 г", 430, "420cl 250", "420 classic 250")] },
+  { id: "420li", cat: "tobacco", brand: "420", name: "420 Light", v: [V("100 г", 235, "420li 100", "420 light 100"), V("250 г", 425, "420li 250", "420 light 250")] },
+  { id: "unity", cat: "tobacco", brand: "420", name: "Unity", v: [V("40 г", 100, "unity 40", "Unity 40"), V("100 г", 280, "unity 100", "Unity 100"), V("250 г", 540, "unity 250", "Unity 250")] },
+  { id: "dh", cat: "tobacco", brand: "420", name: "Dead Horse", v: [V("100 г", 300, "dh 100", "Dead horse 100"), V("200 г", 610, "dh 200", "Dead horse 200")] },
+  { id: "dhc", cat: "tobacco", brand: "420", name: "Dead Horse Cigar", v: [V("100 г", 380, "dh cigar", "dead horse cigar")] },
+  { id: "yummy", cat: "tobacco", brand: "Yummy", name: "Yummy", v: [V("100 г", 235, "yummy 100", "Yummy 100"), V("250 г", 455, "yummy 250", "Yummy 250")] },
+  { id: "creepy", cat: "tobacco", brand: "Yummy", name: "Creepy", v: [V("100 г", 260, "creepy 100", "Creepy 100"), V("250 г", 515, "creepy 250", "Creepy 250")] },
+  { id: "arli", cat: "tobacco", brand: "Arawak", name: "Arawak Light", tag: "Новинка", tagCls: "info", v: [V("100 г", 235, "ar li 100", "Arawak Light 100"), V("200 г", 345, "ar li 200", "Arawak light")] },
+  { id: "arst", cat: "tobacco", brand: "Arawak", name: "Arawak Strong", v: [V("200 г", 540, "ar st 200", "Arawak strong")] },
+  { id: "orws", cat: "tobacco", brand: "Orwell", name: "Orwell Soft", v: [V("100 г", 185, "orwell soft 100", "Orwell soft 100"), V("200 г", 290, "orwell soft 200", "Orwell soft 200")] },
+  { id: "orwm", cat: "tobacco", brand: "Orwell", name: "Orwell Medium", v: [V("100 г", 235, "orwell medium 100", "Orwell medium 100"), V("200 г", 395, "orwell medium 200", "Orwell medium 200")] },
+  { id: "orwst", cat: "tobacco", brand: "Orwell", name: "Orwell Strong", v: [V("100 г", 270, "orwell strong 100", "Orwell strong 100"), V("200 г", 305, "orwell strong 200", "Orwell strong 200")] },
+  { id: "madc", cat: "tobacco", brand: "Maduro", name: "Maduro Classic Line", v: [V("50 г", 340, "mad 50", "Maduro 50"), V("100 г", 660, "mad 100", "Maduro 100")] },
+  { id: "madp", cat: "tobacco", brand: "Maduro", name: "Maduro Parfume Line", v: [V("50 г", 305, "mad pf 50", "Maduro 50"), V("100 г", 745, "mad pf 100", "Maduro 100")] },
+  { id: "db", cat: "tobacco", brand: "Duman Black", name: "Duman Black", v: [V("50 г", 145, "db 50", "Duman black 50"), V("200 г", 475, "db 200", "Duman black 200")] },
+  { id: "starz", cat: "tobacco", brand: "Starz", name: "Starz", v: [V("200 г", 525, "starz 200", "Starz 200")] },
+  { id: "zod", cat: "tobacco", brand: "Starz", name: "Zodiac", v: [V("100 г", 230, "zodiac 100", "Zodiac 100")] },
+  { id: "ws", cat: "tobacco", brand: "White Smok", name: "White Smok", v: [V("50 г", 70, "ws 50", "White smok")] },
+  { id: "sm", cat: "tobacco", brand: "Smoke Mafia", name: "Smoke Mafia", v: [V("100 г", 265, "sm 100", "Smoke mafia 100")] },
+  { id: "aura", cat: "tobacco", brand: "Aura", name: "Aura", v: [V("100 г", 475, "aura", "Aura")] },
+
+  { id: "cal", cat: "coal", brand: "Caliber", name: "Caliber", tag: "Хіт", v: [V("25 / 26 мм", 225, "вугілля", "Вугілля", { filter: /Caliber/, prices: [[/25мм картон/, 255], [/26мм целофан/, 230], [/26мм картон/, 270]] })] },
+  { id: "khm", cat: "coal", brand: "Khmara", name: "Khmara", v: [V("25 мм", 275, "вугілля", "Вугілля", { filter: /Khmara/ })] },
+
+  { id: "elfliq", cat: "liquid", brand: "Elf Bar", name: "Elfliq", tag: "Хіт", v: [V("30 мл", 310, "elfliq 30", "Elf liq 10")] },
+  { id: "420liq", cat: "liquid", brand: "420", name: "420 Liquid", v: [V("10 мл", 75, "420 жижа 10ml", "420 liquid 10"), V("30 мл", 170, "420 жижа 30ml", "420 liquid 30")] },
+  { id: "nb", cat: "liquid", brand: "Nebula", name: "Nebula", v: [V("15 мл", 85, "nb 15", "Nebula 15 and Nebula 15 набор"), V("30 мл", 120, "nb 30", "Nebula 30 and Nebula 30 набор")] },
+  { id: "nbset", cat: "liquid", brand: "Nebula", name: "Набір Nebula", v: [V("15 мл", 120, "н-р nb 15", "Nebula 15 and Nebula 15 набор"), V("30 мл", 180, "н-р nb 30", "Nebula 30 and Nebula 30 набор")] },
+
+  { id: "elf1500", cat: "vape", brand: "Elf Bar", name: "Elf Bar 1500", tag: "Хіт", v: [V("1500 затяжок", 285, "elf 1500", "1500")] },
+
+  { id: "x5m", cat: "pods", brand: "Vaporesso", name: "Xros 5 Mini", tag: "Хіт", v: [V("1 шт", 505, "5 mini", "5 mini")] },
+  { id: "x6m", cat: "pods", brand: "Vaporesso", name: "Xros 6 Mini", v: [V("1 шт", 580, "6 mini", "6 mini")] },
+  { id: "xmini", cat: "pods", brand: "Vaporesso", name: "Xros Mini", v: [V("1 шт", 355, "x ros mini", "x ros mini")] },
+  { id: "x3m", cat: "pods", brand: "Vaporesso", name: "Xros 3 Mini", v: [V("1 шт", 450, "3 mini", "3 mini")] },
+  { id: "x4m", cat: "pods", brand: "Vaporesso", name: "Xros 4 Mini", v: [V("1 шт", 510, "4 mini", "4 mini")] },
+  { id: "x5", cat: "pods", brand: "Vaporesso", name: "Xros 5", v: [V("1 шт", 800, "x ros 5", "Xros 5")] },
+  { id: "x6", cat: "pods", brand: "Vaporesso", name: "Xros 6", v: [V("1 шт", 975, "x ros 6", "X ros 6")] },
+  { id: "cube", cat: "pods", brand: "Vaporesso", name: "Xros Cube", v: [V("1 шт", 610, "x ros cube", "Cube")] },
+  { id: "xpro", cat: "pods", brand: "Vaporesso", name: "Xros Pro", v: [V("1 шт", 790, "pro", "Xros Pro")] },
+  { id: "elfx", cat: "pods", brand: "Elf Bar", name: "Elf X", v: [V("1 шт", 625, "elf x", "Elf x")] },
+  { id: "elfxp", cat: "pods", brand: "Elf Bar", name: "Elf X Pro", v: [V("1 шт", 800, "elf x pro", "Elf x pro")] },
+
+  { id: "cxros", cat: "cart", brand: "Vaporesso", name: "Картриджі Xros", tag: "Хіт", v: [V("3 мл", 80, "картриджі", "All xros cartridges", { filter: /Xros 3ml/ }), V("2 мл", 75, "картриджі", "All xros cartridges", { filter: /Xros 2ml/ })] },
+  { id: "ctop", cat: "cart", brand: "Top Fill", name: "Картриджі Top Fill", v: [V("Argus / Vmate", 80, "картриджі", "All xros cartridges", { filter: /Argus|Vmate/ }), V("Xlim", 80, "картриджі", "All xros cartridges", { filter: /Xlim/ }), V("Nexlim", 85, "картриджі", "All xros cartridges", { filter: /Nexlim/ }), V("Vinci", 80, "картриджі", "All xros cartridges", { filter: /Vinci/ })] },
+  { id: "celf", cat: "cart", brand: "Elf Bar", name: "Картриджі Elf X", v: [V("2 мл", 75, "картриджі", "Elf x", { filter: /Elf X/ })] },
+
+  { id: "mund", cat: "acc", brand: "Smokeville", name: "Мундштуки одноразові", v: [V("пачка", 45, "вугілля", "", { filter: /Мундштуки/ })] }
+];
+const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+const STRENGTH = { hev: 3, cust: 2, spam: 1, mint: 1, "420cl": 2, "420li": 1, unity: 2, dh: 3, dhc: 2, yummy: 1, creepy: 3, arli: 1, arst: 3, orws: 1, orwm: 2, orwst: 3, madc: 2, madp: 2, db: 3, starz: 1, zod: 1, ws: 1, sm: 2, aura: 2 };
+PRODUCTS.forEach(p => { if (STRENGTH[p.id]) p.str = STRENGTH[p.id]; });
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => n.toLocaleString("uk-UA") + " " + UAH;
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+const cleanName = f => f.replace(/^\s*[cс]a?r?t?r?idge\s+/i, "").replace(/\s+/g, " ").trim();
+/* flavor profiles */
+const FLAVOR_CATS = new Set(["tobacco", "liquid", "vape"]);
+const PROFILES = [
+  { id: "berry", label: "Ягідні", c: "#ec4f86", re: /berr|raspb|strawb|cherr|grape(?!fr)|currant|cranb|goji|acai|ягід|ягод|малин|полуниц|клубн|вишн|черешн|смородин|чорниц|лохин|ожин|журавлин|виноград|суниц|шовковиц|барбарис|йошта|агрус|fragol|mulberr|wild forest/i },
+  { id: "citrus", label: "Цитрусові", c: "#f2c230", re: /lemon|\blime|orange|grapefr|mandarin|tangerin|citrus|bergamot|yuzu|pomelo|лимон|лайм|апельсин|грейпфрут|грейфрут|мандарин|цитрус|бергамот|g\.fruit|graverfruit|kumquat|calamansi|cukamansi|limoncel|лімончел|каламанс|кумкват/i },
+  { id: "tropic", label: "Тропічні", c: "#ff9a3c", re: /mango|pineap|banan|passion|papaya|coconut|kiwi|guava|lychee|litchi|dragon|tropic|maracuj|манго|ананас|банан|маракуй|кокос|ківі|лічі|тропі|папай|гуав|exotic|екзоти|caribbean|thailand|marula/i },
+  { id: "fruit", label: "Фруктові", c: "#7fd35a", re: /apple|\bpear|peach|apricot|melon|\bplum|quince|pomegran|\bfig|nectarin|feijoa|яблу|груш|персик|абрикос|кавун|диня|дині|слив|гранат|айв|інжир|фейхоа|арбуз|fruit|фрукт|nectar|granat|cactus|nolem|логан/i },
+  { id: "dessert", label: "Десертні", c: "#d0915c", re: /cake|cream|vanil|caramel|chocol|cookie|cheese|\bpie\b|honey|milk|bount|snicker|waffl|donut|marshm|pudding|toffee|candy|\bgum|bubble|pastr|biscuit|hazel|pistach|brownie|tiramisu|cupcake|\bjam\b|lebowski|nutella|cereal|popcorn|джем|десерт|ваніл|карамел|шокол|печив|морозив|мед|торт|згущ|йогурт|yogurt|pancake|цукер|жуйк|горіх|фісташ|пиріг|чізкейк|вершк|ірис|eclair|butter|bubba|jelly|andy\b|tic tac|fruittel|skittl|ponchik|пончик|рафаел|тіраміс|мафін|мільфей|бабл|скіттл|кенді/i },
+  { id: "drink", label: "Напої", c: "#9d74ff", re: /cola|\btea\b|coffee|lemonade|energ|mojito|cocktail|wine|beer|tonic|juice|\brum\b|whisk|kvas|absinth|martini|pina|sprite|fanta|\bmate\b|soda|punch|sangria|cider|champ|чай|кава|лимонад|мохіто|сік|енерг|квас|коктейл|вино|пиво|тонік|espresso|daiquiri|capri sun|tequila|mountain dew|malibu|\btee\b|fizz|\bshot|кола|фанта|енердж|раф\b|смузі|колад/i },
+  { id: "spice", label: "Пряні й квіткові", c: "#e06a5a", re: /spic|pepper|cinnam|clove|anise|herb|\brose|flower|jasmin|lavend|basil|tarrag|ginger|cardam|cigar|perfum|parfum|aventus|million|прян|перц|кориц|гвоздик|аніс|трав|троянд|квіт|жасмин|лаванд|базилік|тархун|імбир|сигар|\boud\b|tobacco|salvia|afgan|wood|noir/i }
+];
+const ICE_RE = /mint|\bice\b(?!\s*cream)|\bicy|cold|frost|menthol|freez|polar|arctic|cool|chill|glacier|м.ят|мят|лід|льод|холод|мороз(?!ив)|ментол|айс|frozen|фрозен|sno+w/i;
+const P_ICE = { id: "ice", label: "Холодок", c: "#59d8ff" };
+const P_MIX = { id: "mix", label: "Авторські", c: "#8b95a3" };
+const COLORS = [[/black|чорн/i, "#22252b"], [/white|біл/i, "#f4f4f4"], [/red|червон/i, "#e5484d"], [/blue|navy|син|блак/i, "#3b82f6"], [/green|зелен/i, "#22c55e"], [/pink|рожев/i, "#f472b6"], [/purple|violet|фіолет/i, "#8b5cf6"], [/gr[ae]y|сір/i, "#8b95a3"], [/silver|срібл/i, "#c0c7d0"], [/gold|золот/i, "#d4a73a"], [/orange|помаран/i, "#fb923c"], [/yellow|жовт/i, "#facc15"], [/teal|cyan|aqua|бірюз/i, "#14b8a6"], [/brown|коричн/i, "#92400e"]];
+const profCache = new Map();
+function profileOf(name, cat) {
+  const k = cat + "|" + name;
+  if (profCache.has(k)) return profCache.get(k);
+  let r;
+  if (cat === "pods") {
+    const m = COLORS.find(([re]) => re.test(name));
+    r = { id: "", label: "", c: m ? m[1] : "#8b95a3", ice: false };
+  } else if (!FLAVOR_CATS.has(cat)) {
+    r = { id: "", label: "", c: "", ice: false };
+  } else {
+    const all = PROFILES.filter(x => x.re.test(name));
+    const ice = ICE_RE.test(name);
+    const main = all[0] || (ice ? P_ICE : P_MIX);
+    r = { id: main.id, label: main.label, c: main.c, ice, all: all.map(x => x.id) };
+  }
+  profCache.set(k, r);
+  return r;
+}
+const profById = id => PROFILES.find(x => x.id === id) || (id === "ice" ? P_ICE : P_MIX);
+
+/* new / back / low: compare with previous snapshot (build) or with the last visit */
+const toMap = src => { const m = {}; for (const [k, rows] of Object.entries(src || {})) for (const [f, st] of rows) m[k + "|" + f] = st | 0; return m; };
+const NOW_MAP = toMap(STOCK);
+let PREV = STOCK_PREV ? toMap(STOCK_PREV) : null;
+(() => {
+  if (PREV) return;
+  let seen = null;
+  try { seen = JSON.parse(localStorage.getItem("hx2-seen")); } catch (e) {}
+  if (seen && seen.at !== STOCK_AT) seen = { at: STOCK_AT, m: NOW_MAP, prev: seen.m };
+  if (!seen) seen = { at: STOCK_AT, m: NOW_MAP, prev: null };
+  PREV = seen.prev;
+  try { localStorage.setItem("hx2-seen", JSON.stringify(seen)); } catch (e) {}
+})();
+function statusOf(key, f, st) {
+  if (st <= 0) return "";
+  if (PREV) {
+    const was = PREV[key + "|" + f];
+    if (was === undefined) return "new";
+    if (was <= 0) return "back";
+  }
+  return st <= 3 ? "low" : "";
+}
+const STATUS_TXT = { new: "Новинка", back: "Повернувся", low: "Закінчується" };
+const badge = s => s && s !== "low" ? `<span class="fbadge ${s}">${STATUS_TXT[s]}</span>` : "";
+
+/* client prices (demo codes) */
+const CLIENTS = {
+  DEMO: { name: "Кальянна Demo", pct: 5 },
+  BAR420: { name: "Бар 420", pct: 3, brands: { "420": 8 }, fixed: { "hev|2": 430 } }
+};
+function clientPrice(p, vi, base) {
+  const c = CLIENTS[state.client];
+  if (!c) return base;
+  if (c.fixed && c.fixed[p.id + "|" + vi] != null) return c.fixed[p.id + "|" + vi];
+  const pct = c.brands && c.brands[p.brand] != null ? c.brands[p.brand] : c.pct;
+  return Math.round(base * (1 - pct / 100) / 5) * 5;
+}
+const vp = (p, vi) => clientPrice(p, vi, p.v[vi].p);
+
+const initials = n => n.replace(/[^A-Za-zА-Яа-яІіЇїЄє0-9 ]/g, "").split(" ").slice(0, 2).join(" ");
+
+const itemsCache = new Map();
+function items(p, vi) {
+  const key = p.id + "|" + vi;
+  if (itemsCache.has(key)) return itemsCache.get(key);
+  const v = p.v[vi];
+  const list = (STOCK[v.key] || [])
+    .filter(([f]) => !v.filter || v.filter.test(f))
+    .map(([f, st]) => {
+      const base = priceOf(v, f), s = Math.max(0, st | 0), name = cleanName(f);
+      return { f, st: s, name, base, price: clientPrice(p, vi, base), prof: profileOf(name, p.cat), status: statusOf(v.key, f, s) };
+    });
+  itemsCache.set(key, list);
+  return list;
+}
+let FLAT = null;
+function resetPrices() { itemsCache.clear(); FLAT = null; }
+function flat() {
+  if (FLAT) return FLAT;
+  FLAT = [];
+  PRODUCTS.filter(p => p.cat === "tobacco").forEach(p => p.v.forEach((v, vi) => items(p, vi).forEach(x => { if (x.st > 0) FLAT.push({ p, vi, x, key: `${p.id}|${vi}|${x.f}` }); })));
+  return FLAT;
+}
+const refOf = key => {
+  const [pid, vi, ...rest] = key.split("|");
+  const p = byId[pid];
+  if (!p || !p.v[+vi]) return null;
+  const x = items(p, +vi).find(it => it.f === rest.join("|"));
+  return x ? { p, vi: +vi, x, key } : null;
+};
+const pNew = p => p.v.reduce((a, _, vi) => a + items(p, vi).filter(x => x.status === "new" || x.status === "back").length, 0);
+function priceOf(v, f) {
+  for (const [re, pr] of (v.prices || [])) if (re.test(f)) return pr;
+  return v.p;
+}
+const vStock = (p, vi) => items(p, vi).filter(x => x.st > 0);
+const firstVi = p => { const i = p.v.findIndex((_, vi) => vStock(p, vi).length); return i < 0 ? 0 : i; };
+const pAvail = p => p.v.some((_, vi) => vStock(p, vi).length);
+const pFlavors = p => p.v.reduce((a, _, vi) => a + vStock(p, vi).length, 0);
+const minPrice = p => Math.min(...p.v.map((_, vi) => Math.min(...(items(p, vi).map(x => x.price).concat([vp(p, vi)])))));
+
+const state = {
+  cat: "all", q: "", sort: "pop", brand: "", onlyIn: true, favOnly: false,
+  pick: {},
+  cart: store.get("hx2-cart", {}),
+  fav: new Set(store.get("hx2-fav", [])),
+  view: store.get("hx2-view", "cards"),
+  client: store.get("hx2-client", "")
+};
+if (!CLIENTS[state.client]) state.client = "";
+
+/* cart: key = pid|vi|flavor */
+function cartGroups(cart) {
+  const groups = new Map();
+  for (const [key, q] of Object.entries(cart || state.cart)) {
+    if (!(q > 0)) continue;
+    const [pid, vi, ...rest] = key.split("|");
+    const f = rest.join("|");
+    const p = byId[pid];
+    if (!p || !p.v[+vi]) continue;
+    const it = items(p, +vi).find(x => x.f === f);
+    if (!it) continue;
+    const gk = pid + "|" + vi;
+    if (!groups.has(gk)) groups.set(gk, { gk, p, vi: +vi, v: p.v[+vi], items: [], qty: 0, sum: 0 });
+    const g = groups.get(gk);
+    g.items.push({ key, it, q });
+    g.qty += q;
+    g.sum += q * it.price;
+  }
+  return [...groups.values()];
+}
+const cartQtyFor = pid => Object.entries(state.cart).reduce((a, [k, q]) => k.startsWith(pid + "|") ? a + q : a, 0);
+const saveCart = () => store.set("hx2-cart", state.cart);
+
+/* catalog */
+function matchFlavors(p, q) {
+  if (!q) return [];
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = new Set();
+  p.v.forEach((_, vi) => items(p, vi).forEach(x => { if (x.st > 0 && words.every(w => x.name.toLowerCase().includes(w))) hits.add(x.name); }));
+  return [...hits];
+}
+function productMatches(p, q) {
+  if (!q) return true;
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hay = (p.name + " " + p.brand + " " + p.v.map(v => v.s).join(" ") + " " + CAT[p.cat].label).toLowerCase();
+  return words.every(w => hay.includes(w)) || matchFlavors(p, q).length > 0;
+}
+function filtered() {
+  let list = PRODUCTS.filter(p => {
+    if (state.favOnly && !state.fav.has(p.id)) return false;
+    if (!state.favOnly && state.cat !== "all" && p.cat !== state.cat) return false;
+    if (state.brand && p.brand !== state.brand) return false;
+    if (state.onlyIn && !pAvail(p)) return false;
+    return productMatches(p, state.q.trim());
+  });
+  const by = {
+    asc: (a, b) => minPrice(a) - minPrice(b),
+    desc: (a, b) => minPrice(b) - minPrice(a),
+    many: (a, b) => pFlavors(b) - pFlavors(a),
+    az: (a, b) => a.name.localeCompare(b.name)
+  }[state.sort];
+  if (by) list = list.slice().sort(by);
+  return list;
+}
+
+function renderCats() {
+  const counts = { all: PRODUCTS.length };
+  PRODUCTS.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
+  $("#cats").innerHTML = CATS.map(c => `<button class="chip ${state.cat === c.id && !state.favOnly ? "on" : ""}" data-cat="${c.id}">${c.label} <small>${counts[c.id] || 0}</small></button>`).join("")
+    + `<button class="chip ${state.favOnly ? "on" : ""}" data-fav-only>&#9829; Обране <small>${state.fav.size}</small></button>`;
+  const brands = [...new Set(PRODUCTS.filter(p => state.cat === "all" || p.cat === state.cat).map(p => p.brand))].sort();
+  if (state.brand && !brands.includes(state.brand)) state.brand = "";
+  $("#brand").innerHTML = `<option value="">Усі бренди</option>` + brands.map(b => `<option ${b === state.brand ? "selected" : ""}>${esc(b)}</option>`).join("");
+}
+
+function cardHTML(p) {
+  const cat = CAT[p.cat];
+  const vi = state.pick[p.id] != null ? state.pick[p.id] : firstVi(p);
+  const v = p.v[vi];
+  const all = items(p, vi);
+  const inStock = all.filter(x => x.st > 0);
+  const avail = inStock.length;
+  const total = inStock.reduce((a, x) => a + x.st, 0);
+  const availCls = !avail ? "off" : (avail <= 3 || total <= 15) ? "low" : "";
+  const availText = !avail ? "Немає" : `${avail} ${plural(avail, cat.w[0], cat.w[1], cat.w[2])}`;
+  const hits = matchFlavors(p, state.q.trim());
+  const profOf = n => profileOf(n, p.cat).c;
+  const shown = (hits.length ? hits.slice(0, 3).map(n => ({ n, hit: true })) : inStock.slice(0, 3).map(x => ({ n: x.name })));
+  const more = (hits.length || avail) - shown.length;
+  const preview = shown.map(x => {
+    const c = profOf(x.n);
+    return c ? `<span class="pf ${x.hit ? "hit" : ""}" style="--pc:${c}"><i></i>${esc(x.n)}</span>` : `<span class="${x.hit ? "hit" : ""}">${esc(x.n)}</span>`;
+  }).join("") + (more > 0 ? `<span>+${more}</span>` : "");
+  const prices = all.map(x => x.price);
+  const lo = Math.min(...prices.concat([vp(p, vi)])), hi = Math.max(...prices.concat([vp(p, vi)]));
+  const baseLo = Math.min(...all.map(x => x.base).concat([v.p]));
+  const priceHTML = (lo === hi ? money(lo) : `<small>від</small> ${money(lo)}`) + (baseLo > lo ? `<s>${money(baseLo)}</s>` : "");
+  const fresh = pNew(p);
+  const qty = cartQtyFor(p.id);
+  const sizes = p.v.length > 1
+    ? `<div class="sizes">${p.v.map((x, i) => `<button class="size ${i === vi ? "on" : ""} ${vStock(p, i).length ? "" : "none"}" data-size="${p.id}" data-i="${i}">${esc(x.s)}</button>`).join("")}</div>`
+    : `<div class="sizes"><span class="size on" style="cursor:default">${esc(v.s)}</span></div>`;
+  const tag = (p.tag ? `<span class="tag ${p.tagCls || ""}">${p.tag}</span>` : "")
+    + (fresh ? `<span class="tag info">+${fresh} ${plural(fresh, "новий", "нові", "нових")}</span>` : "")
+    + (state.client && baseLo > lo ? `<span class="tag">Ваша ціна</span>` : "");
+  return `<article class="card ${pAvail(p) ? "" : "dim"}" id="p-${p.id}">
+    <div class="thumb" data-open="${p.id}">
+      ${art(p, v)}
+      <div class="tags">${tag}</div>
+      <button class="fav ${state.fav.has(p.id) ? "on" : ""}" data-fav="${p.id}" aria-label="В обране"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+      ${qty ? `<span class="incart">У кошику: ${qty}</span>` : ""}
+    </div>
+    <div class="body">
+      <div class="meta"><span class="bname">${esc(p.brand)}</span><span class="avail ${availCls}"><i></i>${availText}</span></div>
+      <h3 class="title">${esc(p.name)}</h3>
+      ${sizes}
+      <div class="preview">${preview}</div>
+      <div class="buy"><div class="price">${priceHTML}</div><button class="pick" data-open="${p.id}" ${avail ? "" : "disabled"}>${avail ? cat.pick : "Немає"}</button></div>
+    </div>
+  </article>`;
+}
+
+function renderGrid() {
+  const list = filtered();
+  const q = state.q.trim();
+  $("#found").innerHTML = list.length ? `Знайдено: <b>${list.length}</b>${q ? ` за запитом «${esc(q)}»` : ""}` : "";
+  document.querySelectorAll("#viewSw button").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+  const table = state.view === "table";
+  $("#grid").style.display = table ? "none" : "";
+  $("#tbl").hidden = !table;
+  const empty = `<div class="empty" style="grid-column:1/-1">Нічого не знайшли${q ? ` за «${esc(q)}»` : ""}.<br><br><button class="btn btn-ghost btn-sm" data-reset>Скинути фільтри</button></div>`;
+  if (table) { $("#grid").innerHTML = ""; renderTable(list, empty); return; }
+  $("#tbl").innerHTML = "";
+  $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") : empty;
+}
+
+/* wholesale table */
+const tblOpen = new Set(store.get("hx2-tblopen", []));
+function tableRows(p, vi) {
+  const q = state.q.trim().toLowerCase();
+  let list = items(p, vi);
+  if (state.onlyIn) list = list.filter(x => x.st > 0);
+  if (q) {
+    const words = q.split(/\s+/).filter(Boolean);
+    const hay = (p.name + " " + p.brand + " " + p.v[vi].s).toLowerCase();
+    if (!words.every(w => hay.includes(w))) list = list.filter(x => words.every(w => x.name.toLowerCase().includes(w)));
+  }
+  return list;
+}
+function renderTable(list, empty) {
+  const q = state.q.trim();
+  const groups = [];
+  list.forEach(p => p.v.forEach((v, vi) => {
+    const rows = tableRows(p, vi);
+    if (!rows.length) return;
+    const gk = p.id + "|" + vi;
+    const open = tblOpen.has(gk) || !!q;
+    const sel = rows.reduce((a, x) => a + (state.cart[gk + "|" + x.f] || 0), 0);
+    const cat = CAT[p.cat];
+    const inSt = rows.filter(x => x.st > 0).length;
+    groups.push(`<div class="tg ${open ? "open" : ""}">
+      <button class="tg-h" data-tg="${gk}"><span class="chev">&rsaquo;</span><span><b>${esc(p.name)} ${esc(v.s)}</b> <span class="cnt">&middot; ${inSt} ${plural(inSt, cat.w[0], cat.w[1], cat.w[2])}</span></span><span class="pr">${money(vp(p, vi))}</span><span class="sel" data-tgsel="${gk}">${sel ? sel + " шт" : ""}</span></button>
+      ${open ? rows.map(x => {
+        const n = state.cart[gk + "|" + x.f] || 0;
+        return `<div class="tr ${n ? "has" : ""} ${x.st ? "" : "zero"}" ${x.prof.c ? `style="--pc:${x.prof.c}"` : ""}><span class="prof-dot"></span><span class="nm">${esc(x.name)}${badge(x.status)}</span><span class="st">${x.st ? x.st + " шт" : "немає"}</span><span class="pr">${money(x.price)}</span><input inputmode="numeric" data-tset="${esc(gk + "|" + x.f)}" data-max="${x.st}" value="${n || ""}" placeholder="0" ${x.st ? "" : "disabled"} aria-label="Кількість ${esc(x.name)}"></div>`;
+      }).join("") : ""}
+    </div>`);
+  }));
+  $("#tbl").innerHTML = groups.length ? `<div class="tbl-bar"><span>Вводьте кількість — кошик оновлюється одразу. Enter або &darr; — наступний рядок.</span><span><button class="lnk" data-tball="1">Розгорнути все</button> &middot; <button class="lnk muted" data-tball="0">Згорнути</button></span></div><div class="tbl">${groups.join("")}</div>` : empty;
+}
+function tableSet(input) {
+  const key = input.dataset.tset;
+  const max = +input.dataset.max;
+  let n = parseInt(input.value, 10) || 0;
+  if (n > max) { n = max; toast(`Є лише ${max} шт`); }
+  if (n < 0) n = 0;
+  input.value = n || "";
+  if (n) state.cart[key] = n; else delete state.cart[key];
+  saveCart();
+  input.closest(".tr").classList.toggle("has", n > 0);
+  const gk = key.split("|").slice(0, 2).join("|");
+  const sel = Object.entries(state.cart).reduce((a, [k, q]) => k.startsWith(gk + "|") ? a + q : a, 0);
+  const cell = document.querySelector(`[data-tgsel="${gk}"]`);
+  if (cell) cell.textContent = sel ? sel + " шт" : "";
+  renderCart();
+  bump();
+}
+
+function renderCart() {
+  const groups = cartGroups();
+  const qty = groups.reduce((a, g) => a + g.qty, 0);
+  const total = groups.reduce((a, g) => a + g.sum, 0);
+  $("#cartCount").textContent = qty; $("#cartCount").dataset.n = qty;
+  $("#favCount").textContent = state.fav.size; $("#favCount").dataset.n = state.fav.size;
+  $("#sumQty").textContent = qty;
+  $("#sumTotal").textContent = money(total);
+  $("#mbarCount").textContent = `${qty} ${plural(qty, "одиниця", "одиниці", "одиниць")}`;
+  $("#mbarSum").textContent = money(total);
+  $("#mbar").classList.toggle("has", qty > 0);
+  $("#mbarGoal").style.width = Math.min(100, total / GOALS[GOALS.length - 1].at * 100) + "%";
+  $("#sumShip").textContent = total >= FREE_SHIP ? "безкоштовно" : "за тарифом НП";
+  $("#dFoot").style.display = groups.length ? "" : "none";
+  window.__cartKeys = [];
+  if (!groups.length) {
+    const orders = store.get("hx2-orders", []);
+    $("#dBody").innerHTML = `<div class="empty">Кошик порожній.<br><br>
+      <button class="btn btn-ghost btn-sm" data-close>До каталогу</button>
+      ${orders.length ? `<br><br><button class="btn btn-main btn-sm" data-repeat="0">Повторити попереднє замовлення</button><br><br><button class="lnk" data-orders>Усі мої замовлення (${orders.length})</button>` : ""}</div>`;
+    return;
+  }
+  $("#dBody").innerHTML = goalHTML(total) + groups.map(g => {
+    const rows = g.items.map(x => {
+      const idx = window.__cartKeys.push(x.key) - 1;
+      return `<div class="gi"><div>${esc(x.it.name)}${x.it.price !== vp(g.p, g.vi) ? ` <span>· ${money(x.it.price)}</span>` : ""}</div>
+        <div class="mini"><button data-cdec="${idx}" aria-label="Менше">&minus;</button><b>${x.q}</b><button data-cinc="${idx}" aria-label="Більше" ${x.q >= x.it.st ? "disabled" : ""}>+</button></div></div>`;
+    }).join("");
+    return `<div class="grp">
+      <div class="grp-top">
+        ${art(g.p, g.v, "mini")}
+        <div><h4>${esc(g.p.name)} ${esc(g.v.s)}</h4><p>${g.qty} шт · ${money(g.sum)}</p></div>
+        <div class="acts"><button class="lnk" data-edit="${g.gk}">Змінити</button><button class="lnk muted" data-gdel="${g.gk}">Видалити</button></div>
+      </div>
+      <div class="grp-items">${rows}</div>
+    </div>`;
+  }).join("");
+}
+
+const GOALS = [{ at: 2000, label: "мундштуки в подарунок", done: "Мундштуки в подарунок" }, { at: 5000, label: "безкоштовна доставка", done: "Безкоштовна доставка" }];
+const FREE_SHIP = 5000, GIFT_AT = 2000;
+function goalHTML(total) {
+  const top = GOALS[GOALS.length - 1].at;
+  const next = GOALS.find(g => total < g.at);
+  const reached = GOALS.filter(g => total >= g.at).map(g => g.done);
+  const head = next
+    ? `Ще <b>${money(next.at - total)}</b> — і ${next.label}${reached.length ? `. Вже ваше: ${reached.join(", ").toLowerCase()}` : ""}`
+    : `<b>${reached.join(" + ")}</b> — ваші!`;
+  return `<div class="goal"><div>${head}</div>
+    <div class="goal-bar"><i style="width:${Math.min(100, total / top * 100)}%"></i>${GOALS.map(g => `<s class="${total >= g.at ? "done" : ""}" style="left:${g.at / top * 100}%"></s>`).join("")}</div>
+    <div class="goal-marks">${GOALS.map(g => `<span style="left:${g.at / top * 100}%">${money(g.at)}</span>`).join("")}</div></div>`;
+}
+
+function render() { renderCats(); renderGrid(); renderCart(); }
+
+/* picker */
+const pk = { pid: null, vi: 0, drafts: {}, q: "", sort: "src" };
+function openPicker(pid, vi) {
+  const p = byId[pid];
+  if (!p) return;
+  pk.pid = pid;
+  pk.vi = vi != null ? vi : (state.pick[pid] != null ? state.pick[pid] : firstVi(p));
+  pk.q = ""; $("#pkQ").value = ""; pk.prof = "";
+  pk.drafts = {};
+  for (const [key, q] of Object.entries(state.cart)) {
+    if (!key.startsWith(pid + "|")) continue;
+    const [, vIdx, ...rest] = key.split("|");
+    (pk.drafts[vIdx] = pk.drafts[vIdx] || {})[rest.join("|")] = q;
+  }
+  pk.had = Object.keys(pk.drafts).length > 0;
+  renderPicker();
+  $("#picker").classList.add("on");
+  $("#veil").classList.add("on");
+  document.body.classList.add("lock");
+  uiOpened();
+  setTimeout(() => { if (window.innerWidth > 620) $("#pkQ").focus(); }, 120);
+}
+const draft = () => (pk.drafts[pk.vi] = pk.drafts[pk.vi] || {});
+function pkTotals() {
+  const p = byId[pk.pid];
+  let qty = 0, sum = 0;
+  for (const [vi, d] of Object.entries(pk.drafts)) {
+    const list = items(p, +vi);
+    for (const [f, q] of Object.entries(d)) {
+      const it = list.find(x => x.f === f);
+      if (it && q > 0) { qty += q; sum += q * it.price; }
+    }
+  }
+  return { qty, sum };
+}
+function renderPicker() {
+  const p = byId[pk.pid];
+  const v = p.v[pk.vi];
+  const cat = CAT[p.cat];
+  const list = items(p, pk.vi);
+  const avail = list.filter(x => x.st > 0);
+  $("#pkHead").innerHTML = `${art(p, v, "mini")}
+    <div><span class="bname">${esc(p.brand)}</span><h3 id="pkTitle">${esc(p.name)}</h3><p>${avail.length} ${plural(avail.length, cat.w[0], cat.w[1], cat.w[2])} у наявності · ${money(vp(p, pk.vi))} за шт${vp(p, pk.vi) < v.p ? ` <s>${money(v.p)}</s>` : ""}</p></div>
+    <button class="icon-btn" data-close aria-label="Закрити">&#10005;</button>`;
+  $("#pkSizes").innerHTML = p.v.length > 1 ? p.v.map((x, i) => {
+    const d = pk.drafts[i] || {};
+    const n = Object.values(d).reduce((a, q) => a + (q > 0 ? q : 0), 0);
+    return `<button class="size ${i === pk.vi ? "on" : ""} ${vStock(p, i).length ? "" : "none"}" data-pksize="${i}">${esc(x.s)}${n ? ` · ${n}` : ""}</button>`;
+  }).join("") : "";
+  $("#pkSizes").style.display = p.v.length > 1 ? "" : "none";
+  $("#pkQ").placeholder = `Пошук: ${cat.what}`;
+  renderPkProf();
+  renderPkList();
+}
+const pkFilters = {
+  ice: x => x.prof.ice,
+  fresh: x => x.status === "new" || x.status === "back",
+  low: x => x.status === "low"
+};
+const pkMatch = x => !pk.prof || (pkFilters[pk.prof] ? pkFilters[pk.prof](x) : x.prof.id === pk.prof || (x.prof.all || []).includes(pk.prof));
+function renderPkProf() {
+  const p = byId[pk.pid];
+  const list = items(p, pk.vi).filter(x => x.st > 0);
+  const chips = [];
+  if (FLAVOR_CATS.has(p.cat)) {
+    PROFILES.concat([P_MIX]).forEach(pr => {
+      const n = list.filter(x => x.prof.id === pr.id || (x.prof.all || []).includes(pr.id)).length;
+      if (n) chips.push({ id: pr.id, label: pr.label, c: pr.c, n });
+    });
+    const ice = list.filter(x => x.prof.ice).length;
+    if (ice) chips.push({ id: "ice", label: "З холодком", c: P_ICE.c, n: ice });
+  }
+  const fresh = list.filter(pkFilters.fresh).length;
+  if (fresh) chips.push({ id: "fresh", label: "Нові", c: "var(--info)", n: fresh });
+  const low = list.filter(pkFilters.low).length;
+  if (low) chips.push({ id: "low", label: "Закінчуються", c: "var(--warn)", n: low });
+  if (pk.prof && !chips.some(c => c.id === pk.prof)) pk.prof = "";
+  $("#pkProf").style.display = chips.length ? "" : "none";
+  $("#pkProf").innerHTML = chips.length ? `<button class="pchip ${pk.prof ? "" : "on"}" data-pkprof="">Усі <small>${list.length}</small></button>`
+    + chips.map(c => `<button class="pchip ${pk.prof === c.id ? "on" : ""}" data-pkprof="${c.id}" style="--pc:${c.c}"><i></i>${c.label} <small>${c.n}</small></button>`).join("") : "";
+}
+function renderPkList() {
+  const p = byId[pk.pid];
+  const d = draft();
+  const q = pk.q.trim().toLowerCase();
+  let list = items(p, pk.vi).map((x, i) => Object.assign({ i }, x));
+  if (q) list = list.filter(x => q.split(/\s+/).every(w => x.name.toLowerCase().includes(w)));
+  if (pk.prof) list = list.filter(pkMatch);
+  if (pk.sort === "az") list.sort((a, b) => a.name.localeCompare(b.name));
+  if (pk.sort === "most") list.sort((a, b) => b.st - a.st);
+  if (pk.sort === "sel") list.sort((a, b) => ((d[b.f] || 0) > 0) - ((d[a.f] || 0) > 0));
+  list.sort((a, b) => (b.st > 0) - (a.st > 0));
+  pk.view = list;
+  $("#pkList").innerHTML = list.length ? list.map(x => {
+    const n = d[x.f] || 0;
+    const low = x.st > 0 && x.st <= 5;
+    const stText = x.st > 0 ? (low ? `лишилось ${x.st}` : `${x.st} шт`) : "немає";
+    const sub = [x.prof.label ? `<span class="pl">${x.prof.label}${x.prof.ice && x.prof.id !== "ice" ? " + холодок" : ""}</span>` : "", x.price !== vp(p, pk.vi) ? `${money(x.price)} за шт` : ""].filter(Boolean).join(" · ");
+    const wkey = `${p.id}|${pk.vi}|${x.f}`;
+    const watching = watchList().some(w => w.key === wkey);
+    const ctl = x.st
+      ? `<div class="step-in"><button data-pdec="${x.i}" ${n ? "" : "disabled"} aria-label="Менше">&minus;</button><input inputmode="numeric" data-pset="${x.i}" value="${n || ""}" placeholder="0" aria-label="Кількість ${esc(x.name)}"><button data-pinc="${x.i}" ${n < x.st ? "" : "disabled"} aria-label="Більше">+</button></div>`
+      : `<button class="watch ${watching ? "on" : ""}" data-watch="${x.i}">${watching ? "&#10003; Чекаю" : "Повідомити"}</button>`;
+    return `<div class="fl ${n ? "sel" : ""} ${x.st ? "" : "zero"}" ${x.prof.c ? `style="--pc:${x.prof.c}"` : ""}>
+      <span class="prof-dot"></span>
+      <div><div class="fl-name">${esc(x.name)}${badge(x.status)}</div>${sub ? `<div class="fl-sub">${sub}</div>` : ""}</div>
+      <div class="fl-st ${low ? "low" : ""}">${stText}</div>
+      ${ctl}
+    </div>`;
+  }).join("") : `<div class="empty" style="margin:16px 0">Нічого не знайшли.</div>`;
+  renderPkFoot();
+}
+function renderPkFoot() {
+  const t = pkTotals();
+  $("#pkSum").textContent = money(t.sum);
+  $("#pkQty").textContent = t.qty ? `${t.qty} шт обрано` : "Нічого не обрано";
+  $("#pkSave").textContent = pk.had ? (t.qty ? "Оновити кошик" : "Прибрати з кошика") : "Додати в кошик";
+  $("#pkSave").disabled = !pk.had && !t.qty;
+  const p = byId[pk.pid];
+  if (p.v.length > 1) document.querySelectorAll("[data-pksize]").forEach(b => {
+    const i = +b.dataset.pksize;
+    const n = Object.values(pk.drafts[i] || {}).reduce((a, q) => a + (q > 0 ? q : 0), 0);
+    b.textContent = p.v[i].s + (n ? ` · ${n}` : "");
+  });
+}
+function setDraft(i, n) {
+  const p = byId[pk.pid];
+  const it = items(p, pk.vi)[i];
+  if (!it) return;
+  n = Math.max(0, Math.min(it.st, n | 0));
+  if (n) draft()[it.f] = n; else delete draft()[it.f];
+}
+function savePicker() {
+  const p = byId[pk.pid];
+  for (const key of Object.keys(state.cart)) if (key.startsWith(p.id + "|")) delete state.cart[key];
+  for (const [vi, d] of Object.entries(pk.drafts)) for (const [f, q] of Object.entries(d)) if (q > 0) state.cart[`${p.id}|${vi}|${f}`] = q;
+  saveCart();
+  const t = pkTotals();
+  const from = $("#pkSave").getBoundingClientRect();
+  closeAll();
+  render();
+  if (t.qty) fly(from);
+  toast(t.qty ? `${p.name}: ${t.qty} шт у кошику` : `${p.name} прибрано з кошика`);
+}
+
+/* checkout */
+function orderText(form, groups) {
+  const total = groups.reduce((a, g) => a + g.sum, 0);
+  const title = g => /шт|пачка|мм/.test(g.v.s) ? g.p.name : `${g.p.name} ${g.v.s}`;
+  const out = [form.name, ""];
+  groups.forEach(g => {
+    out.push(`${title(g)}:`);
+    g.items.forEach(x => out.push(`${x.it.name}: ${x.q}`));
+    out.push("");
+  });
+  out.push("Разом:");
+  groups.forEach(g => {
+    const mixed = new Set(g.items.map(x => x.it.price)).size > 1;
+    if (mixed) g.items.forEach(x => out.push(`${x.it.name}: ${x.q}*${x.it.price}`));
+    else out.push(`${title(g)}: ${g.qty}*${g.items[0].it.price}`);
+  });
+  out.push("", `Сума: ${money(total)}`);
+  if (total >= GIFT_AT) out.push("Подарунок: пачка мундштуків");
+  if (total >= FREE_SHIP) out.push(`Доставка: безкоштовно (від ${money(FREE_SHIP)})`);
+  if (state.client) out.push(`Прайс клієнта: ${CLIENTS[state.client].name} (${state.client})`);
+  out.push("");
+  const where = form.ship === "courier" ? `кур'єр, ${form.np}` : form.ship === "locker" ? `поштомат НП ${form.np}` : `НП ${form.np}`;
+  out.push(`Отримувач: ${form.name}, т. ${form.phone}, ${form.city}, ${where}`);
+  out.push(`Оплата: ${form.pay === "cod" ? "накладений платіж" : "переказ на рахунок"}`);
+  if (form.nocall) out.push("Не телефонувати");
+  if (form.note && form.note.trim()) out.push(`Коментар: ${form.note.trim()}`);
+  return out.join("\n");
+}
+function openCheckout() {
+  const groups = cartGroups();
+  if (!groups.length) return;
+  const saved = store.get("hx2-buyer", {});
+  const qty = groups.reduce((a, g) => a + g.qty, 0);
+  const total = groups.reduce((a, g) => a + g.sum, 0);
+  $("#coSheet").innerHTML = `
+    <h3>Оформлення</h3>
+    <p class="sub">${groups.length} ${plural(groups.length, "позиція", "позиції", "позицій")}, ${qty} шт на ${money(total)}</p>
+    <form class="form" id="coForm" novalidate>
+      <div class="row2">
+        <div class="field"><label for="fName">Ім'я та прізвище</label><input id="fName" name="name" autocomplete="name" value="${esc(saved.name || "")}" placeholder="Іван Петренко"><span class="err">Вкажіть ім'я</span></div>
+        <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" value="${esc(saved.phone || "+380")}"><span class="err">Формат +380XXXXXXXXX</span></div>
+      </div>
+      <div class="field"><span class="lbl">Доставка Новою Поштою</span>
+        <div class="seg">
+          <label><input type="radio" name="ship" value="branch" ${saved.ship !== "locker" && saved.ship !== "courier" ? "checked" : ""}> Відділення</label>
+          <label><input type="radio" name="ship" value="locker" ${saved.ship === "locker" ? "checked" : ""}> Поштомат</label>
+          <label><input type="radio" name="ship" value="courier" ${saved.ship === "courier" ? "checked" : ""}> Кур'єр</label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="fCity">Місто</label><input id="fCity" name="city" autocomplete="address-level2" value="${esc(saved.city || "")}" placeholder="Харків"><span class="err">Вкажіть місто</span></div>
+        <div class="field"><label for="fNp" id="npLabel">Номер відділення</label><input id="fNp" name="np" value="${esc(saved.np || "")}" placeholder="26"><span class="err" id="npErr">Вкажіть номер</span></div>
+      </div>
+      <div class="field"><span class="lbl">Оплата</span>
+        <div class="seg two">
+          <label><input type="radio" name="pay" value="card" ${saved.pay !== "cod" ? "checked" : ""}> На рахунок</label>
+          <label><input type="radio" name="pay" value="cod" ${saved.pay === "cod" ? "checked" : ""}> Накладений платіж</label>
+        </div>
+      </div>
+      <div class="field"><label for="fNote">Коментар</label><textarea id="fNote" name="note" placeholder="Заміни, якщо смаку не буде; зручний час"></textarea></div>
+      <label class="check"><input type="checkbox" name="nocall" ${saved.nocall ? "checked" : ""}> Не телефонувати, все зрозуміло</label>
+      <div class="summary"><div><span>Товари</span><b>${money(total)}</b></div><div><span>Доставка</span><b>${total >= FREE_SHIP ? "безкоштовно" : "за тарифом НП"}</b></div>${total >= GIFT_AT ? `<div><span>Подарунок</span><b>пачка мундштуків</b></div>` : ""}${state.client ? `<div><span>Прайс</span><b>${esc(CLIENTS[state.client].name)}</b></div>` : ""}</div>
+      <button class="btn btn-main btn-block" type="submit">Підтвердити замовлення</button>
+      <button class="btn btn-ghost btn-block" type="button" data-back>Назад до кошика</button>
+    </form>`;
+  const form = $("#coForm");
+  const syncShip = () => {
+    const ship = form.elements.ship.value;
+    $("#npLabel").textContent = ship === "courier" ? "Адреса" : ship === "locker" ? "Номер поштомата" : "Номер відділення";
+    form.elements.np.placeholder = ship === "courier" ? "вул. Сумська, 10, кв. 5" : ship === "locker" ? "5521" : "26";
+    form.elements.np.inputMode = ship === "courier" ? "text" : "numeric";
+    $("#npErr").textContent = ship === "courier" ? "Вкажіть адресу" : "Тільки цифри";
+  };
+  form.addEventListener("change", e => { if (e.target.name === "ship") syncShip(); });
+  syncShip();
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(form));
+    fd.nocall = !!fd.nocall;
+    const phone = (fd.phone || "").replace(/[\s()-]/g, "");
+    const checks = {
+      name: (fd.name || "").trim().length > 1,
+      phone: /^\+?380\d{9}$/.test(phone),
+      city: (fd.city || "").trim().length > 1,
+      np: fd.ship === "courier" ? (fd.np || "").trim().length > 5 : /^\d{1,5}$/.test((fd.np || "").trim())
+    };
+    let ok = true;
+    for (const [k, good] of Object.entries(checks)) { form.elements[k].closest(".field").classList.toggle("bad", !good); if (!good) ok = false; }
+    if (!ok) { toast("Перевірте виділені поля"); return; }
+    fd.phone = phone.startsWith("+") ? phone : "+" + phone;
+    store.set("hx2-buyer", { name: fd.name, phone: fd.phone, city: fd.city, np: fd.np, ship: fd.ship, pay: fd.pay, nocall: fd.nocall });
+    const groupsNow = cartGroups();
+    const text = orderText(fd, groupsNow);
+    const num = "SV-" + String(Date.now()).slice(-6);
+    const orders = store.get("hx2-orders", []);
+    orders.unshift({ num, at: Date.now(), cart: Object.assign({}, state.cart), qty: groupsNow.reduce((a, g) => a + g.qty, 0), total: groupsNow.reduce((a, g) => a + g.sum, 0), text });
+    store.set("hx2-orders", orders.slice(0, 15));
+    $("#coSheet").innerHTML = `
+      <div class="ok-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h3>Замовлення ${num} прийнято</h3>
+      <p class="sub">Менеджер збере його сьогодні й надішле ТТН. Так воно прийде в канал збірки:</p>
+      <div class="pre" id="orderPre"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="copyOrder">Скопіювати текст</button>
+        <a class="btn btn-ghost" href="https://t.me/smokeville" target="_blank" rel="noopener">Telegram</a>
+        <button class="btn btn-main" data-close>Готово</button>
+      </div>`;
+    $("#orderPre").textContent = text;
+    $("#copyOrder").addEventListener("click", () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast("Скопійовано"), () => toast("Не вдалося скопіювати"));
+    });
+    state.cart = {};
+    saveCart();
+    renderGrid(); renderCart();
+  });
+  $("#drawer").classList.remove("on");
+  $("#checkout").classList.add("on");
+  $("#veil").classList.add("on");
+  document.body.classList.add("lock");
+  uiOpened();
+}
+
+/* ui helpers */
+let tt;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2000); }
+function openDrawer() { renderCart(); $("#drawer").classList.add("on"); $("#veil").classList.add("on"); document.body.classList.add("lock"); uiOpened(); }
+function closeAll() {
+  $("#mixSugg").classList.remove("on");
+  ["#drawer", "#veil", "#checkout", "#picker", "#dlg"].forEach(s => $(s).classList.remove("on"));
+  document.body.classList.remove("lock");
+  setTimeout(() => { if (!uiIsOpen() && history.state && history.state.sv) { skipPop = true; history.back(); } }, 0);
+}
+/* one history entry per stack of overlays, so the browser back gesture closes them */
+let skipPop = false;
+const uiIsOpen = () => ["#drawer", "#checkout", "#picker", "#dlg"].some(s => $(s).classList.contains("on"));
+function uiOpened() { if (!(history.state && history.state.sv)) history.pushState({ sv: 1 }, ""); }
+function closeTop() { if (history.state && history.state.sv) history.back(); else closeAll(); }
+if (history.state && history.state.sv) history.replaceState(null, "");
+window.addEventListener("popstate", () => {
+  if (skipPop) { skipPop = false; return; }
+  if (uiIsOpen()) closeAll();
+});
+function goCatalog() { document.getElementById("catalog").scrollIntoView({ behavior: "smooth" }); }
+function setSearch(q) { state.q = q; $("#q").value = q; $("#hq").value = q; if (q) { state.cat = "all"; state.favOnly = false; state.brand = ""; } render(); }
+const copyText = text => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => toast("Скопійовано"), () => toast("Не вдалося скопіювати"));
+
+/* fly to cart */
+function bump() {
+  [$("#cartBtn"), $("#mbarBtn")].forEach(c => { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); });
+}
+function fly(from) {
+  try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+  const target = window.innerWidth <= 620 && $("#mbar").classList.contains("has") ? $("#mbarBtn") : $("#cartBtn");
+  if (!from || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { bump(); return; }
+  const a = from.getBoundingClientRect ? from.getBoundingClientRect() : from;
+  const b = target.getBoundingClientRect();
+  const sx = a.left + a.width / 2, sy = a.top + a.height / 2;
+  const dx = b.left + b.width / 2 - sx, dy = b.top + b.height / 2 - sy;
+  const dot = document.createElement("div");
+  dot.className = "fly";
+  dot.style.left = sx - 9 + "px";
+  dot.style.top = sy - 9 + "px";
+  document.body.appendChild(dot);
+  const an = dot.animate([
+    { transform: "translate(0,0) scale(1)", opacity: 1 },
+    { transform: `translate(${dx * .45}px, ${Math.min(dy * .45, 0) - 110}px) scale(1.35)`, opacity: 1, offset: .45 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.35)`, opacity: .5 }
+  ], { duration: 780, easing: "cubic-bezier(.45,0,.25,1)" });
+  an.onfinish = () => { dot.remove(); bump(); };
+}
+function addToCart(key, n) {
+  const r = refOf(key);
+  if (!r || !r.x.st) return 0;
+  const cur = state.cart[key] || 0;
+  const next = Math.min(r.x.st, cur + n);
+  state.cart[key] = next;
+  return next - cur;
+}
+
+/* dialogs */
+function openDlg(html, wide) {
+  $("#dlgSheet").innerHTML = html;
+  $("#dlgSheet").style.width = wide ? "min(680px, 100%)" : "";
+  ["#drawer", "#checkout", "#picker"].forEach(s => $(s).classList.remove("on"));
+  $("#dlg").classList.add("on");
+  $("#veil").classList.add("on");
+  document.body.classList.add("lock");
+  uiOpened();
+  $("#dlgSheet").scrollTop = 0;
+}
+const dlgHead = (title, sub) => `<div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h3>${title}</h3>${sub ? `<p class="sub">${sub}</p>` : `<div style="height:14px"></div>`}</div><button class="icon-btn" data-close aria-label="Закрити">&#10005;</button></div>`;
+
+/* quiz */
+const QUIZ = [
+  { q: "Який настрій у чаші?", a: [
+    { id: "fresh", em: "&#10052;", t: "Свіжий", s: "цитрус, фрукти, прохолода" },
+    { id: "sweet", em: "&#127856;", t: "Солодкий", s: "десерти, вершки, карамель" },
+    { id: "fruit", em: "&#127827;", t: "Фруктово-ягідний", s: "ягоди, тропіки, соковито" },
+    { id: "odd", em: "&#127865;", t: "Щось незвичне", s: "напої, прянощі, авторські" }] },
+  { q: "Холодок потрібен?", a: [
+    { id: "ice", em: "&#129482;", t: "Так, з холодком", s: "м'ята, лід" },
+    { id: "noice", em: "&#9728;&#65039;", t: "Без холодку", s: "чистий смак" },
+    { id: "any", em: "&#129335;", t: "Байдуже", s: "покажіть усе" }] },
+  { q: "Яка міцність?", a: [
+    { id: "1", em: "&#127811;", t: "Легка", s: "на довгу посиденьку" },
+    { id: "2", em: "&#9878;&#65039;", t: "Середня", s: "золота середина" },
+    { id: "3", em: "&#128293;", t: "Міцна", s: "для досвідчених" }] }
+];
+const MOOD = { fresh: ["citrus", "fruit"], sweet: ["dessert"], fruit: ["berry", "tropic", "fruit", "citrus"], odd: ["drink", "spice", "mix"] };
+const quiz = { step: 0, ans: [], picks: [] };
+function openQuiz() { quiz.step = 0; quiz.ans = []; renderQuiz(); }
+function renderQuiz() {
+  if (quiz.step >= QUIZ.length) { renderQuizResult(); return; }
+  const s = QUIZ[quiz.step];
+  openDlg(dlgHead("Підбір смаку", `Крок ${quiz.step + 1} з ${QUIZ.length} · відповідь в один клік`)
+    + `<div class="qsteps">${QUIZ.map((_, i) => `<i class="${i <= quiz.step ? "on" : ""}"></i>`).join("")}</div>
+    <h3 style="margin:0 0 14px;font-size:18px">${s.q}</h3>
+    <div class="qopts">${s.a.map(a => `<button class="qopt" data-qans="${a.id}"><span class="em">${a.em}</span>${a.t}<small>${a.s}</small></button>`).join("")}</div>
+    ${quiz.step ? `<div style="margin-top:16px"><button class="lnk muted" data-qback>&larr; Назад</button></div>` : ""}`);
+}
+function quizPicks() {
+  const [mood, ice, str] = quiz.ans;
+  const scored = flat().map(r => {
+    const pr = r.x.prof;
+    const ids = [pr.id].concat(pr.all || []);
+    let s = 0;
+    if (MOOD[mood].some(id => ids.includes(id))) s += 3;
+    if (mood === "fresh" && pr.ice) s += 2;
+    if (ice === "ice") s += pr.ice ? 2.5 : -1;
+    if (ice === "noice" && pr.ice) s -= 4;
+    const d = Math.abs((r.p.str || 2) - +str);
+    if (r.x.status === "new" || r.x.status === "back") s += .5;
+    return { r, d, s: s + Math.min(r.x.st, 40) / 100 };
+  }).filter(o => o.d < 2).sort((a, b) => a.d - b.d || b.s - a.s);
+  const out = [], perP = {}, seen = new Set();
+  for (const { r } of scored) {
+    if (out.length >= 6) break;
+    const nm = r.x.name.toLowerCase();
+    if (seen.has(nm) || (perP[r.p.id] || 0) >= 2) continue;
+    seen.add(nm);
+    perP[r.p.id] = (perP[r.p.id] || 0) + 1;
+    out.push(r);
+  }
+  return out;
+}
+function renderQuizResult() {
+  quiz.picks = quizPicks();
+  const str = { 1: "легка", 2: "середня", 3: "міцна" }[quiz.ans[2]];
+  openDlg(dlgHead("Вам має сподобатись", `Підібрали з того, що зараз є на складі · міцність: ${str}`)
+    + `<div>${quiz.picks.map((r, i) => `<div class="res" style="--pc:${r.x.prof.c}"><span class="prof-dot"></span>
+      <div><b>${esc(r.x.name)}${badge(r.x.status)}</b><span>${esc(r.p.name)} ${esc(r.p.v[r.vi].s)} · ${money(r.x.price)} · ${r.x.prof.label}${r.x.prof.ice && r.x.prof.id !== "ice" ? " + холодок" : ""}</span></div>
+      <div class="acts"><button class="btn btn-main btn-sm" data-qadd="${i}">+ в кошик</button><button class="btn btn-ghost btn-sm" data-qopen="${i}">Лінійка</button></div></div>`).join("")}</div>
+    <div class="mix-foot"><button class="btn btn-main" data-qmix>Зібрати мікс із перших трьох</button><button class="btn btn-ghost" data-quiz>Пройти ще раз</button></div>`, true);
+}
+
+/* paste order */
+const norm = s => String(s).toLowerCase().replace(/ё/g, "е").replace(/[^a-z0-9а-яіїєґ]+/gi, " ").trim();
+function findVariant(head) {
+  const h = " " + norm(head) + " ";
+  const nums = h.match(/\d+/g) || [];
+  let best = null, bestLen = 0;
+  PRODUCTS.forEach(p => {
+    const pn = norm(p.name);
+    if (!h.includes(" " + pn + " ")) return;
+    let vi = null;
+    p.v.forEach((v, i) => { if ((norm(v.s).match(/\d+/g) || []).some(n => nums.includes(n))) vi = i; });
+    if (p.v.length === 1) vi = 0;
+    if (pn.length > bestLen) { best = { p, vi, pn }; bestLen = pn.length; }
+  });
+  return best;
+}
+function findItem(list, n) {
+  if (!n) return null;
+  return list.find(x => norm(x.name) === n) || list.find(x => norm(x.name).startsWith(n + " ")) || list.find(x => (" " + norm(x.name) + " ").includes(" " + n + " ")) || null;
+}
+function searchIn(ctx, n) {
+  const vis = ctx.vi != null ? [ctx.vi] : ctx.p.v.map((_, i) => i);
+  const hits = [];
+  vis.forEach(vi => { const x = findItem(items(ctx.p, vi), n); if (x) hits.push({ p: ctx.p, vi, x }); });
+  return hits;
+}
+function resolveLine(line, ctx) {
+  const m = line.match(/^(.*?)[\s:=\-–—\u00d7*]*(\d{1,4})\s*(шт|штук|уп|pcs)?\.?$/i);
+  const name = (m ? m[1] : line).replace(/[:\-–—]\s*$/, "").trim();
+  const q = m ? +m[2] : (ctx ? 1 : 0);
+  if (!q || !name) return { kind: "skip", line };
+  const n = norm(name);
+  let hits = ctx ? searchIn(ctx, n) : [];
+  if (!hits.length) {
+    const v = findVariant(name);
+    if (v) {
+      const rest = norm(name.replace(new RegExp(v.p.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "")).replace(/^\d+\s*(г|g|мл|ml)?\s*/, "");
+      hits = rest ? searchIn(v, rest) : [];
+      if (!hits.length && v.vi != null) { const one = items(v.p, v.vi); if (one.length === 1) hits = [{ p: v.p, vi: v.vi, x: one[0] }]; }
+    }
+  }
+  if (!hits.length) PRODUCTS.forEach(p => p.v.forEach((_, vi) => { const x = items(p, vi).find(it => norm(it.name) === n); if (x) hits.push({ p, vi, x }); }));
+  if (hits.length > 1) {
+    const inSt = hits.filter(h => h.x.st > 0);
+    if (inSt.length === 1) hits = inSt;
+  }
+  if (!hits.length) return { kind: "bad", line, note: "не знайшли такий смак" };
+  if (hits.length > 1) return { kind: "bad", line, note: `є в кількох лінійках: ${[...new Set(hits.map(h => h.p.name + " " + h.p.v[h.vi].s))].slice(0, 4).join(", ")} — вкажіть лінійку рядком вище` };
+  const h = hits[0];
+  if (!h.x.st) return { kind: "bad", line, note: `${h.p.name} ${h.p.v[h.vi].s}: зараз немає на складі` };
+  return { kind: "ok", line, r: h, q, n: Math.min(q, h.x.st), key: `${h.p.id}|${h.vi}|${h.x.f}` };
+}
+function parseOrder(text) {
+  const rows = [];
+  let ctx = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim().replace(/^[-–—•*]\s*/, "");
+    if (!line) continue;
+    if (/^(разом|итого|всього|сума|сумма|отримувач|получатель|оплата|доставка|коментар|подарунок)/i.test(line)) break;
+    if (/:\s*$/.test(line)) {
+      const v = findVariant(line.replace(/:\s*$/, ""));
+      if (v) { ctx = v; continue; }
+      rows.push({ kind: "skip", line });
+      continue;
+    }
+    const ci = line.indexOf(":");
+    if (ci > 0 && /[a-zа-яіїє]/i.test(line.slice(ci + 1))) {
+      const v = findVariant(line.slice(0, ci));
+      if (v) { ctx = v; line.slice(ci + 1).split(/[,;]/).map(s => s.trim()).filter(Boolean).forEach(part => rows.push(resolveLine(part, ctx))); continue; }
+    }
+    rows.push(resolveLine(line, ctx));
+  }
+  return rows;
+}
+const PASTE_EXAMPLE = "Heven 200:\nBanana: 3\nBounty: 2\n\nCaliber 26мм картон: 10\nXros 5 Mini: Flowing Blue 1";
+function openPaste() {
+  openDlg(dlgHead("Вставити замовлення", "Пишіть як у Telegram — сайт сам розкладе по лінійках і смаках")
+    + `<textarea class="paste" id="pasteText" placeholder="${esc(PASTE_EXAMPLE)}">${esc(store.get("hx2-paste", ""))}</textarea>
+    <div class="mix-foot"><button class="btn btn-main" data-parse>Розпізнати</button><button class="btn btn-ghost" data-pastedemo>Приклад</button><button class="btn btn-ghost" data-pasteclear>Очистити</button></div>
+    <div id="pasteRes" style="margin-top:14px"></div>`, true);
+  setTimeout(() => $("#pasteText").focus(), 120);
+}
+function runParse() {
+  const text = $("#pasteText").value;
+  store.set("hx2-paste", text);
+  const rows = parseOrder(text);
+  window.__parsed = rows;
+  const ok = rows.filter(r => r.kind === "ok");
+  const bad = rows.filter(r => r.kind === "bad");
+  const qty = ok.reduce((a, r) => a + r.n, 0);
+  const sum = ok.reduce((a, r) => a + r.n * r.r.x.price, 0);
+  $("#pasteRes").innerHTML = !rows.length ? `<div class="mix-hint">Нічого не розпізнали. Натисніть «Приклад», щоб побачити формат.</div>`
+    : rows.map(r => r.kind === "ok"
+      ? `<div class="pr-row"><span class="ic">&#10003;</span><div>${esc(r.r.x.name)}<span>${esc(r.r.p.name)} ${esc(r.r.p.v[r.r.vi].s)} · ${money(r.r.x.price)}${r.n < r.q ? ` · просили ${r.q}, є лише ${r.n}` : ""}</span></div><b>${r.n} шт</b></div>`
+      : r.kind === "bad"
+        ? `<div class="pr-row bad"><span class="ic">!</span><div>${esc(r.line)}<span>${esc(r.note)}</span></div><b></b></div>`
+        : `<div class="pr-row skip"><span class="ic">&middot;</span><div>${esc(r.line)}<span>пропущено</span></div><b></b></div>`).join("")
+      + `<div class="mix-foot"><button class="btn btn-main" data-pasteadd ${qty ? "" : "disabled"}>Додати ${qty} шт · ${money(sum)}</button>${bad.length ? `<span style="color:var(--danger);font-size:13px">${bad.length} ${plural(bad.length, "рядок", "рядки", "рядків")} не розпізнано — їх можна виправити й натиснути ще раз</span>` : ""}</div>`;
+}
+
+/* orders history */
+function openOrders() {
+  const orders = store.get("hx2-orders", []);
+  openDlg(dlgHead("Мої замовлення", orders.length ? "Повторіть як є або додайте в кошик і змініть кількість" : "")
+    + (orders.length ? orders.map((o, i) => {
+      const gs = cartGroups(o.cart);
+      const when = o.at ? new Date(o.at).toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+      const avail = Object.entries(o.cart).reduce((a, [k, q]) => { const r = refOf(k); return a + (r ? Math.min(q, r.x.st) : 0); }, 0);
+      const qty = o.qty || gs.reduce((a, g) => a + g.qty, 0);
+      const total = o.total || gs.reduce((a, g) => a + g.sum, 0);
+      return `<div class="ord"><div class="ord-top"><b>${esc(o.num)}</b><span style="color:var(--muted)">${when}</span></div>
+        <p>${gs.map(g => `${esc(/шт|пачка/.test(g.v.s) ? g.p.name : g.p.name + " " + g.v.s)} &times; ${g.qty}`).join(", ")}</p>
+        <div class="ord-top" style="font-size:13px"><span>${qty} шт · ${money(total)}</span><span style="color:${avail < qty ? "var(--warn)" : "var(--ok)"}">${avail < qty ? `зараз є ${avail} з ${qty} шт` : "усе є на складі"}</span></div>
+        <div class="acts"><button class="btn btn-main btn-sm" data-repeat="${i}">Повторити</button><button class="btn btn-ghost btn-sm" data-repeat="${i}" data-then-edit>Повторити й змінити</button>${o.text ? `<button class="btn btn-ghost btn-sm" data-ordcopy="${i}">Текст замовлення</button>` : ""}</div></div>`;
+    }).join("") : `<div class="empty">Тут з'являться ваші замовлення — і кожне можна буде повторити в один клік.</div>`), true);
+}
+function repeatOrder(i, edit, from) {
+  const o = store.get("hx2-orders", [])[i];
+  if (!o) return;
+  let added = 0, cut = 0;
+  for (const [key, q] of Object.entries(o.cart)) { const got = addToCart(key, q); added += got; if (got < q) cut++; }
+  saveCart();
+  const rect = from && from.getBoundingClientRect();
+  closeAll();
+  render();
+  toast(added ? `Додано ${added} шт${cut ? ", частини вже немає" : ""}` : "Цих смаків уже немає");
+  if (!added) return;
+  if (edit) openDrawer(); else fly(rect);
+}
+
+/* client prices */
+function renderWho() {
+  const c = CLIENTS[state.client];
+  $("#whoBtn").classList.toggle("on", !!c);
+  $("#whoText").textContent = c ? c.name : "Опт: вхід";
+}
+function setClient(code) {
+  state.client = code;
+  store.set("hx2-client", code);
+  resetPrices();
+  renderWho();
+  render();
+  renderMix();
+  renderMixes();
+}
+function openClient() {
+  const c = CLIENTS[state.client];
+  if (c) {
+    openDlg(dlgHead(esc(c.name), `Код ${state.client}: у каталозі, кошику й накладній ваші ціни`)
+      + `<div class="mix-foot"><button class="btn btn-ghost" data-logout>Вийти з прайсу</button><button class="btn btn-main" data-close>До каталогу</button></div>`);
+    return;
+  }
+  openDlg(dlgHead("Вхід для оптових клієнтів", "Введіть код клієнта — ціни в каталозі та кошику стануть вашими")
+    + `<form class="form" id="loginForm" novalidate>
+      <div class="field"><label for="fCode">Код клієнта</label><input id="fCode" autocomplete="off" placeholder="Напр. DEMO" style="text-transform:uppercase"><span class="err">Такого коду немає</span></div>
+      <button class="btn btn-main btn-block" type="submit">Увійти</button>
+      <p class="sub" style="margin:4px 0 0;font-size:13px;line-height:1.5">Демо-коди: <b>DEMO</b> — мінус 5% на все; <b>BAR420</b> — мінус 8% на 420, Heven 200 г по 430 ${UAH}, решта мінус 3%.</p>
+    </form>`);
+  setTimeout(() => $("#fCode").focus(), 120);
+  $("#loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const code = $("#fCode").value.trim().toUpperCase();
+    if (!CLIENTS[code]) { e.target.querySelector(".field").classList.add("bad"); return; }
+    setClient(code);
+    closeAll();
+    toast(`Ціни: ${CLIENTS[code].name}`);
+  });
+}
+
+/* back-in-stock notifications */
+const watchList = () => store.get("hx2-watch", []);
+function toggleWatch(i) {
+  const p = byId[pk.pid];
+  const x = items(p, pk.vi)[i];
+  if (!x) return;
+  const key = `${p.id}|${pk.vi}|${x.f}`;
+  let w = watchList();
+  if (w.some(e => e.key === key)) { w = w.filter(e => e.key !== key); toast("Більше не чекаємо"); }
+  else { w.push({ key, name: x.name, pname: `${p.name} ${p.v[pk.vi].s}` }); toast("Повідомимо, щойно з'явиться"); }
+  store.set("hx2-watch", w);
+  renderPkList();
+}
+function renderNotice() {
+  const back = watchList().map(w => ({ w, r: refOf(w.key) })).filter(o => o.r && o.r.x.st > 0);
+  window.__back = back;
+  const el = $("#notice");
+  el.hidden = !back.length;
+  if (!back.length) return;
+  el.innerHTML = `<span class="prof-dot" style="--pc:var(--info)"></span><p><b>З'явилося те, на що ви чекали:</b> ${back.map(o => `${esc(o.w.name)} (${esc(o.w.pname)})`).join(", ")}</p>
+    <button class="btn btn-main btn-sm" data-watchadd>Додати по 1 в кошик</button><button class="btn btn-ghost btn-sm" data-watchhide>Сховати</button>`;
+}
+function dropWatch(keys) { store.set("hx2-watch", watchList().filter(w => !keys.includes(w.key))); renderNotice(); }
+
+/* bowl builder */
+const MIXES = [
+  { name: "Банановий баунті", parts: [["banana", 50], ["bount", 50]] },
+  { name: "Кавун з м'ятою", parts: [["watermelon", 70], ["mint", 30]] },
+  { name: "Кола з лаймом", parts: [["cola", 60], ["lime", 40]] },
+  { name: "Ягідний лід", parts: [["blueberr", 45], ["raspberr", 35], ["ice", 20]] },
+  { name: "Манго-маракуя", parts: [["mango", 50], ["passion", 50]] },
+  { name: "Персиковий чай", parts: [["peach", 55], ["tea", 45]] },
+  { name: "Полуничний чізкейк", parts: [["cheesecake", 60], ["strawberr", 40]] },
+  { name: "Цитрусовий фреш", parts: [["lemon", 40], ["orange", 30], ["grapefruit", 30]] },
+  { name: "Яблуко з корицею", parts: [["apple", 65], ["cinnamon", 35]] },
+  { name: "Виноград і м'ята", parts: [["grape", 70], ["mint", 30]] }
+];
+const ADJ = { berry: "Ягідний", citrus: "Цитрусовий", tropic: "Тропічний", fruit: "Фруктовий", dessert: "Десертний", drink: "Коктейльний", spice: "Пряний", ice: "Крижаний", mix: "Авторський" };
+const STEM = { berry: "Ягідно", citrus: "Цитрусово", tropic: "Тропічно", fruit: "Фруктово", dessert: "Десертно", drink: "Коктейльно", spice: "Пряно" };
+const mix = { ing: store.get("hx2-mix", []) };
+const mixRefs = () => mix.ing.map(i => { const r = refOf(i.key); return r && r.x.st > 0 ? Object.assign({ pct: i.pct }, r) : null; }).filter(Boolean);
+const saveMix = () => store.set("hx2-mix", mix.ing);
+const grams = pct => String(Math.round(pct * 20 / 100 * 2) / 2).replace(".", ",");
+function equalize() {
+  const n = mix.ing.length;
+  if (!n) return;
+  const base = Math.floor(100 / n / 5) * 5;
+  mix.ing.forEach((x, i) => x.pct = i === 0 ? 100 - base * (n - 1) : base);
+}
+function rebalance(idx, val) {
+  const ing = mix.ing;
+  if (ing.length < 2) { ing[0].pct = 100; return; }
+  const min = 5;
+  val = Math.max(min, Math.min(100 - min * (ing.length - 1), val));
+  const others = ing.filter((_, i) => i !== idx);
+  const rest = 100 - val;
+  const sum = others.reduce((a, o) => a + o.pct, 0) || 1;
+  ing[idx].pct = val;
+  let acc = 0;
+  others.forEach((o, k) => {
+    o.pct = k === others.length - 1 ? rest - acc : Math.max(min, Math.round(rest * o.pct / sum / 5) * 5);
+    acc += o.pct;
+  });
+}
+function mixName(refs) {
+  if (!refs.length) return "Додайте смаки";
+  const sorted = refs.slice().sort((a, b) => b.pct - a.pct);
+  const main = sorted.find(r => r.x.prof.id !== "ice") || sorted[0];
+  const mid = main.x.prof.id;
+  const second = sorted.find(r => r !== main && STEM[r.x.prof.id] && r.x.prof.id !== mid);
+  const ice = refs.some(r => r.x.prof.ice) && mid !== "ice";
+  let adj = second && STEM[mid] ? `${STEM[mid]}-${ADJ[second.x.prof.id].toLowerCase()}` : (ADJ[mid] || "Авторський");
+  const noun = refs.length === 1 ? "соло" : refs.length === 2 ? "дует" : "мікс";
+  return (ice ? `Крижаний ${adj.toLowerCase()}` : adj) + " " + noun;
+}
+const mixColor = x => x.prof.ice && x.prof.id !== "ice" ? `color-mix(in srgb, ${x.prof.c} 55%, ${P_ICE.c})` : x.prof.c;
+const donutBg = parts => {
+  let acc = 0;
+  const gap = parts.length > 1 ? 1.2 : 0;
+  return `conic-gradient(${parts.map(x => { const a = acc; acc += x.pct; return `${x.c} ${a}% ${acc - gap}%, var(--card) ${acc - gap}% ${acc}%`; }).join(", ")})`;
+};
+function renderMix(live) {
+  const refs = mixRefs();
+  if (refs.length !== mix.ing.length) { mix.ing = refs.map(r => ({ key: r.key, pct: r.pct })); if (mix.ing.length) equalize(); saveMix(); return renderMix(); }
+  $("#donut").style.background = refs.length ? donutBg(refs.map(r => ({ c: mixColor(r.x), pct: r.pct }))) : "";
+  $("#mixName").textContent = mixName(refs);
+  if (live) {
+    document.querySelectorAll("[data-mixpct]").forEach(inp => { const r = refs[+inp.dataset.mixpct]; inp.value = r.pct; inp.closest(".ing").querySelector(".pct").textContent = r.pct + "%"; });
+  } else {
+    $("#mixIngs").innerHTML = refs.length ? refs.map((r, i) => `<div class="ing" style="--pc:${mixColor(r.x)}"><span class="prof-dot"></span>
+      <div><div class="ing-name">${esc(r.x.name)}</div><div class="ing-sub">${esc(r.p.name)} ${esc(r.p.v[r.vi].s)} · ${money(r.x.price)} · ${r.x.prof.label}</div></div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="pct">${r.pct}%</span><button class="icon-btn" style="width:32px;height:32px" data-mixdel="${i}" aria-label="Прибрати">&#10005;</button></div>
+      <input type="range" min="5" max="95" step="5" value="${r.pct}" data-mixpct="${i}" aria-label="Частка ${esc(r.x.name)}" ${refs.length < 2 ? "disabled" : ""}></div>`).join("")
+      : `<div class="mix-hint">Почніть вводити назву смаку — підкажемо, в яких лінійках він є. Наприклад: <button class="lnk" data-mixtry="Banana">Banana</button>, <button class="lnk" data-mixtry="Mint">Mint</button>, <button class="lnk" data-mixtry="Cola">Cola</button>. Або візьміть готовий мікс із добірки.</div>`;
+  }
+  const total = refs.reduce((a, r) => a + r.x.price, 0);
+  $("#mixFoot").innerHTML = refs.length ? `<div class="recipe">Чаша 20 г: ${refs.map(r => `${esc(r.x.name)} — ${grams(r.pct)} г`).join(" · ")}</div>
+    <button class="btn btn-main" data-mixcart>Додати по 1 уп. · ${money(total)}</button><button class="btn btn-ghost" data-mixcopy>Скопіювати рецепт</button><button class="btn btn-ghost" data-mixclear>Очистити</button>` : "";
+  $("#mixQ").disabled = refs.length >= 3;
+  $("#mixQ").placeholder = refs.length >= 3 ? "Максимум 3 смаки в чаші" : "Додати смак: Banana, Mint, Cola…";
+}
+function mixSuggest() {
+  const q = $("#mixQ").value.trim().toLowerCase();
+  const box = $("#mixSugg");
+  if (!q) { box.classList.remove("on"); return; }
+  const words = q.split(/\s+/);
+  const used = new Set(mix.ing.map(i => i.key));
+  const res = flat().filter(r => !used.has(r.key) && words.every(w => (r.x.name + " " + r.p.name).toLowerCase().includes(w)))
+    .sort((a, b) => (b.x.name.toLowerCase().startsWith(words[0]) - a.x.name.toLowerCase().startsWith(words[0])) || b.x.st - a.x.st)
+    .slice(0, 30);
+  window.__sugg = res;
+  box.innerHTML = res.length ? res.map((r, i) => `<button data-mixadd="${i}" style="--pc:${r.x.prof.c}"><span class="prof-dot"></span><span>${esc(r.x.name)}</span><small>${esc(r.p.name)} ${esc(r.p.v[r.vi].s)} · ${r.x.st} шт</small></button>`).join("")
+    : `<div class="mix-hint" style="padding:12px 14px">Такого смаку зараз немає на складі</div>`;
+  box.classList.add("on");
+}
+function bestFor(word) {
+  const re = new RegExp("(^|[^a-z])" + word, "i");
+  const c = flat().filter(r => re.test(r.x.name));
+  if (!c.length) return null;
+  return c.sort((a, b) => (a.x.name.length - b.x.name.length) || (b.x.st - a.x.st))[0];
+}
+function renderMixes() {
+  const out = [];
+  for (const m of MIXES) {
+    const parts = m.parts.map(([w, pct]) => { const r = bestFor(w); return r ? { key: r.key, pct, r } : null; });
+    if (parts.some(x => !x) || new Set(parts.map(x => x.r.x.name)).size < parts.length) continue;
+    out.push({ m, parts });
+    if (out.length >= 6) break;
+  }
+  window.__mixes = out;
+  $("#mixes").innerHTML = out.map((o, i) => `<div class="mixc"><div class="donut sm" style="background:${donutBg(o.parts.map(x => ({ c: mixColor(x.r.x), pct: x.pct })))}"></div>
+    <div><h4>${esc(o.m.name)}</h4><p>${o.parts.map(x => `${esc(x.r.x.name)} ${x.pct}%`).join(" + ")}</p><p>${[...new Set(o.parts.map(x => x.r.p.name + " " + x.r.p.v[x.r.vi].s))].map(esc).join(", ")}</p></div>
+    <button class="btn btn-ghost btn-sm" data-mixload="${i}">Зібрати</button></div>`).join("")
+    || `<div class="mix-hint">Готові мікси з'являться, щойно на складі будуть потрібні смаки.</div>`;
+}
+function loadMix(parts) {
+  mix.ing = parts.slice(0, 3).map(x => ({ key: x.key, pct: x.pct }));
+  if (!parts[0].pct) equalize();
+  saveMix();
+  renderMix();
+  document.getElementById("mix").scrollIntoView({ behavior: "smooth" });
+}
+
+/* smoke: WebGL domain-warped noise; bg layer behind the page, fg layer only for the cursor trail */
+const SMOKE = { on: store.get("hx2-smoke", !matchMedia("(prefers-reduced-motion: reduce)").matches), set: () => {} };
+const SMOKE_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;
+uniform float uTime, uAmt, uScroll;
+uniform vec3 uCol, uShade;
+uniform vec4 uTrail[24];
+uniform vec2 uDir[24];
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+  for (int i = 0; i < 5; i++) { v += a * noise(p); p = m * p; a *= 0.5; }
+  return v;
+}
+float ridge(vec2 p) {
+  float v = 0.0, a = 0.5;
+  mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+  for (int i = 0; i < 4; i++) { float s = noise(p) * 2.0 - 1.0; float n = 1.0 - sqrt(s * s + 0.06); v += a * n * n; p = m * p; a *= 0.5; }
+  return v;
+}
+float plume(vec2 p, float asp, float cx, float ph, float t) {
+  float hg = p.y;
+  float sway = (fbm(vec2(hg * 1.4 - t * 1.1, ph)) - 0.5) * 0.7 * hg + sin(hg * 5.0 - t * 7.0 + ph) * 0.03 * hg;
+  float wd = 0.05 + 0.55 * hg;
+  float dx = (p.x - cx * asp - sway) / wd;
+  float puff = 0.6 + 0.4 * smoothstep(-0.4, 0.9, sin(hg * 7.0 - t * 8.5 + ph * 3.0));
+  return exp(-dx * dx) * puff / (1.0 + 1.3 * hg);
+}
+float mass(vec2 wp) {
+  return smoothstep(0.45, 0.93, fbm(wp * vec2(2.2, 1.3) + 3.1)) * 0.6 + smoothstep(0.32, 0.58, ridge(wp * vec2(2.6, 1.5))) * 0.8;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float asp = uRes.x / uRes.y;
+  vec2 p = vec2(uv.x * asp, uv.y);
+  float t = uTime;
+  vec2 disp = vec2(0.0);
+  float cut = 0.0, wake = 0.0;
+  for (int i = 0; i < 24; i++) {
+    vec4 tr = uTrail[i];
+    if (tr.z >= 1.0) continue;
+    vec2 dd = p - vec2(tr.x * asp, tr.y);
+    float r = tr.w * (0.7 + tr.z * 1.6);
+    float g = exp(-dot(dd, dd) / (r * r));
+    float life = (1.0 - tr.z) * (1.0 - tr.z);
+    vec2 dir = uDir[i];
+    float sd = dd.x * dir.y - dd.y * dir.x;
+    float side = sd / (abs(sd) + r * 0.5);
+    disp += (dd * 0.3 + vec2(-dd.y, dd.x) * side * 0.4 + dir * r * 0.5) * g * life;
+    cut += g * life * (1.0 - tr.z * 0.6);
+    vec2 dw = dd + dir * r * 0.6;
+    float r2 = tr.w * (0.6 + tr.z * 2.2);
+    wake += exp(-dot(dw, dw) / (r2 * r2)) * smoothstep(0.0, 0.25, tr.z) * (1.0 - tr.z);
+  }
+  vec2 pp = p - disp / (1.0 + length(disp) * 12.0);
+  vec2 fp = vec2(pp.x, pp.y + uScroll - t * 1.2);
+  float turb = 0.2 + 0.8 * smoothstep(0.0, 0.85, uv.y);
+  vec2 w = vec2(fbm(fp * vec2(2.0, 1.2) + vec2(0.0, t * 0.8)), fbm(fp * vec2(2.0, 1.2) + vec2(4.3, 1.7) - vec2(t * 0.5, 0.0)));
+  vec2 wp = fp + (w - 0.5) * turb * 1.1;
+  float fil = smoothstep(0.32, 0.58, ridge(wp * vec2(2.6, 1.5)));
+  float veil = smoothstep(0.45, 0.93, fbm(wp * vec2(2.2, 1.3) + 3.1));
+  float m1 = veil * 0.6 + fil * 0.8;
+  float m2 = mass(wp + vec2(-0.03, 0.05));
+  float pl = plume(pp, asp, 0.07, 0.0, t) + plume(pp, asp, 0.94, 2.1, t) * 0.9 + plume(pp, asp, 0.6, 4.7, t) * 0.7
+    + plume(pp, asp, 0.3, 1.3, t) * 0.55 + plume(pp, asp, 0.78, 3.6, t) * 0.6;
+  float haze = smoothstep(0.36, 0.88, fbm(wp * 1.1 + 7.0));
+  float lit = clamp(0.55 + (m1 - m2) * 1.1 - veil * pl * 0.3, 0.0, 1.0);
+  float dens = (pl * (veil * 0.8 + fil * 0.75) + haze * (0.18 + fil * 0.45)) * uAmt;
+  dens *= 1.0 - clamp(cut, 0.0, 1.0) * 0.95;
+  dens += min(wake, 1.2) * (0.2 + veil * 0.7 + fil * 0.9) * 0.85;
+  float a = smoothstep(0.04, 1.0, dens) * 0.85;
+  gl_FragColor = vec4(mix(uShade, uCol, lit) * a, a);
+}`;
+function bgSmoke() {
+  const mobile = matchMedia("(pointer: coarse)").matches || window.innerWidth < 700;
+  const SCALE = mobile ? 0.45 : 0.7;
+  const N = 24, LIFE = 2400;
+  const cv = document.createElement("canvas");
+  cv.id = "bgSmoke";
+  const gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = gl && sh(gl.VERTEX_SHADER, "attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }");
+  const fs = gl && sh(gl.FRAGMENT_SHADER, SMOKE_FS);
+  const pr = vs && fs && gl.createProgram();
+  if (pr) { gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr); }
+  if (!pr || !gl.getProgramParameter(pr, gl.LINK_STATUS)) { $("#smokeBtn").hidden = true; return; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aLoc = gl.getAttribLocation(pr, "a");
+  gl.enableVertexAttribArray(aLoc);
+  gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+  const u = {};
+  ["uRes", "uTime", "uAmt", "uScroll", "uCol", "uShade", "uTrail", "uDir"].forEach(n => u[n] = gl.getUniformLocation(pr, n));
+  document.body.prepend(cv);
+  let w = 0, h = 0, running = false, last = 0;
+  const trail = [];
+  const mouse = { px: -1, py: -1, lastT: 0 };
+  const resize = () => {
+    w = window.innerWidth; h = window.innerHeight;
+    cv.width = Math.round(w * SCALE); cv.height = Math.round(h * SCALE);
+    gl.viewport(0, 0, cv.width, cv.height);
+  };
+  const trailData = new Float32Array(N * 4), dirData = new Float32Array(N * 2);
+  function frame(now) {
+    const light = document.documentElement.dataset.theme === "light";
+    for (let i = 0; i < N; i++) {
+      const tp = trail[i];
+      if (!tp) { trailData[i * 4 + 2] = 1; continue; }
+      const age = Math.min(1, (now - tp.born) / LIFE);
+      const ease = 1 - (1 - age) * (1 - age);
+      trailData[i * 4] = tp.x + tp.dx * 0.04 * ease;
+      trailData[i * 4 + 1] = tp.y + tp.dy * 0.04 * ease + age * 0.08;
+      trailData[i * 4 + 2] = age;
+      trailData[i * 4 + 3] = tp.s;
+      dirData[i * 2] = tp.dx; dirData[i * 2 + 1] = tp.dy;
+    }
+    while (trail.length && now - trail[0].born > LIFE) trail.shift();
+    gl.uniform2f(u.uRes, cv.width, cv.height);
+    gl.uniform1f(u.uTime, (now * 0.0001) % 120);
+    gl.uniform1f(u.uAmt, light ? 1.6 : 1.7);
+    gl.uniform1f(u.uScroll, window.scrollY / Math.max(1, h) * 0.35);
+    if (light) { gl.uniform3f(u.uCol, 0.5, 0.5, 0.52); gl.uniform3f(u.uShade, 0.24, 0.24, 0.26); }
+    else { gl.uniform3f(u.uCol, 0.7, 0.7, 0.71); gl.uniform3f(u.uShade, 0.28, 0.28, 0.29); }
+    gl.uniform4fv(u.uTrail, trailData);
+    gl.uniform2fv(u.uDir, dirData);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function tick(t) {
+    if (!SMOKE.on || document.hidden) { running = false; return; }
+    requestAnimationFrame(tick);
+    if (t - last < 33) return;
+    last = t;
+    frame(t);
+  }
+  const start = () => { if (!running && SMOKE.on && !document.hidden) { running = true; requestAnimationFrame(tick); } };
+  resize();
+  window.addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", start);
+  window.addEventListener("pointermove", e => {
+    if (!SMOKE.on) return;
+    const now = performance.now();
+    if (mouse.px >= 0) {
+      const dx = e.clientX - mouse.px, dy = e.clientY - mouse.py, len = Math.hypot(dx, dy);
+      if (len > 7 && now - mouse.lastT > 28) {
+        mouse.lastT = now;
+        const sp = Math.min(1, len / 60);
+        trail.push({ x: e.clientX / w, y: 1 - e.clientY / h, dx: dx / len, dy: -dy / len, born: now, s: 0.035 + sp * 0.035 });
+        if (trail.length > N) trail.shift();
+      }
+    }
+    mouse.px = e.clientX;
+    mouse.py = e.clientY;
+  }, { passive: true });
+  SMOKE.set = on => {
+    SMOKE.on = on;
+    store.set("hx2-smoke", on);
+    cv.style.opacity = on ? 1 : 0;
+    if (on) start();
+    $("#smokeBtn").textContent = on ? "Дим на фоні: увімкнено" : "Дим на фоні: вимкнено";
+  };
+  SMOKE.set(SMOKE.on);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a, [data-open]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.view) { state.view = d.view; store.set("hx2-view", d.view); renderGrid(); return; }
+  if (d.tg) { tblOpen.has(d.tg) ? tblOpen.delete(d.tg) : tblOpen.add(d.tg); store.set("hx2-tblopen", [...tblOpen]); renderGrid(); return; }
+  if (d.tball != null) {
+    if (d.tball === "1") filtered().forEach(p => p.v.forEach((_, vi) => tblOpen.add(p.id + "|" + vi))); else tblOpen.clear();
+    store.set("hx2-tblopen", [...tblOpen]); renderGrid(); return;
+  }
+  if (d.pkprof != null) { pk.prof = d.pkprof; renderPkProf(); renderPkList(); return; }
+  if (d.watch != null) { toggleWatch(+d.watch); return; }
+  if (t.hasAttribute("data-watchadd")) {
+    const keys = (window.__back || []).map(o => o.w.key);
+    let n = 0;
+    keys.forEach(k => n += addToCart(k, 1));
+    saveCart(); dropWatch(keys); render(); fly(t); toast(`Додано ${n} шт`); return;
+  }
+  if (t.hasAttribute("data-watchhide")) { dropWatch((window.__back || []).map(o => o.w.key)); return; }
+  if (t.hasAttribute("data-quiz")) { openQuiz(); return; }
+  if (d.qans != null) { quiz.ans[quiz.step] = d.qans; quiz.step++; renderQuiz(); return; }
+  if (t.hasAttribute("data-qback")) { quiz.step = Math.max(0, quiz.step - 1); renderQuiz(); return; }
+  if (d.qadd != null) { const r = quiz.picks[+d.qadd]; if (addToCart(r.key, 1)) { saveCart(); render(); fly(t); toast(`${r.x.name}: у кошику`); } else toast("Більше немає на складі"); return; }
+  if (d.qopen != null) { const r = quiz.picks[+d.qopen]; closeAll(); openPicker(r.p.id, r.vi); pk.q = r.x.name; $("#pkQ").value = r.x.name; renderPkList(); return; }
+  if (t.hasAttribute("data-qmix")) { closeAll(); loadMix(quiz.picks.slice(0, 3).map(r => ({ key: r.key, pct: 0 }))); return; }
+  if (t.hasAttribute("data-paste")) { openPaste(); return; }
+  if (t.hasAttribute("data-parse")) { runParse(); return; }
+  if (t.hasAttribute("data-pastedemo")) { $("#pasteText").value = PASTE_EXAMPLE; runParse(); return; }
+  if (t.hasAttribute("data-pasteclear")) { $("#pasteText").value = ""; store.set("hx2-paste", ""); $("#pasteRes").innerHTML = ""; return; }
+  if (t.hasAttribute("data-pasteadd")) {
+    let n = 0;
+    (window.__parsed || []).filter(r => r.kind === "ok").forEach(r => n += addToCart(r.key, r.n));
+    saveCart(); closeAll(); render(); openDrawer(); toast(`Додано ${n} шт`); return;
+  }
+  if (t.hasAttribute("data-orders")) { openOrders(); return; }
+  if (d.repeat != null) { repeatOrder(+d.repeat, t.hasAttribute("data-then-edit"), t); return; }
+  if (d.ordcopy != null) { const o = store.get("hx2-orders", [])[+d.ordcopy]; if (o) copyText(o.text); return; }
+  if (t.hasAttribute("data-logout")) { setClient(""); closeAll(); toast("Звичайні ціни"); return; }
+  if (d.mixadd != null) {
+    const r = window.__sugg[+d.mixadd];
+    mix.ing.push({ key: r.key, pct: 0 }); equalize(); saveMix();
+    $("#mixQ").value = ""; $("#mixSugg").classList.remove("on"); renderMix();
+    if (mix.ing.length < 3) $("#mixQ").focus();
+    return;
+  }
+  if (d.mixdel != null) { mix.ing.splice(+d.mixdel, 1); equalize(); saveMix(); renderMix(); return; }
+  if (d.mixtry) { $("#mixQ").value = d.mixtry; $("#mixQ").focus(); mixSuggest(); return; }
+  if (d.mixload != null) { loadMix(window.__mixes[+d.mixload].parts); return; }
+  if (t.hasAttribute("data-mixclear")) { mix.ing = []; saveMix(); renderMix(); return; }
+  if (t.hasAttribute("data-mixcopy")) { const refs = mixRefs(); copyText(`${mixName(refs)} (чаша 20 г):\n` + refs.map(r => `${r.x.name} (${r.p.name} ${r.p.v[r.vi].s}) — ${grams(r.pct)} г`).join("\n")); return; }
+  if (t.hasAttribute("data-mixcart")) {
+    let n = 0;
+    mixRefs().forEach(r => n += addToCart(r.key, 1));
+    saveCart(); render();
+    if (n) { fly(t); toast(`${mixName(mixRefs())}: ${n} уп. у кошику`); } else toast("Більше немає на складі");
+    return;
+  }
+  if (d.size) { state.pick[d.size] = +d.i; renderGrid(); return; }
+  if (d.fav) {
+    e.stopPropagation();
+    state.fav.has(d.fav) ? state.fav.delete(d.fav) : state.fav.add(d.fav);
+    store.set("hx2-fav", [...state.fav]);
+    toast(state.fav.has(d.fav) ? "Додано в обране" : "Прибрано з обраного");
+    render(); return;
+  }
+  if (d.open) { openPicker(d.open); return; }
+  if (d.pksize != null) { pk.vi = +d.pksize; pk.q = ""; pk.prof = ""; $("#pkQ").value = ""; renderPicker(); return; }
+  if (d.pinc != null) { const i = +d.pinc; setDraft(i, (draft()[items(byId[pk.pid], pk.vi)[i].f] || 0) + 1); renderPkList(); return; }
+  if (d.pdec != null) { const i = +d.pdec; setDraft(i, (draft()[items(byId[pk.pid], pk.vi)[i].f] || 0) - 1); renderPkList(); return; }
+  if (d.cinc != null || d.cdec != null) {
+    const key = window.__cartKeys[+(d.cinc != null ? d.cinc : d.cdec)];
+    const [pid, vi, ...rest] = key.split("|");
+    const it = items(byId[pid], +vi).find(x => x.f === rest.join("|"));
+    const next = (state.cart[key] || 0) + (d.cinc != null ? 1 : -1);
+    if (next <= 0) delete state.cart[key]; else state.cart[key] = Math.min(next, it ? it.st : next);
+    saveCart(); renderGrid(); renderCart(); return;
+  }
+  if (d.edit) { const [pid, vi] = d.edit.split("|"); $("#drawer").classList.remove("on"); openPicker(pid, +vi); return; }
+  if (d.gdel) { for (const k of Object.keys(state.cart)) if (k.startsWith(d.gdel + "|")) delete state.cart[k]; saveCart(); renderGrid(); renderCart(); return; }
+  if (t.hasAttribute("data-fav-only")) { state.favOnly = !state.favOnly; render(); return; }
+  if (d.cat) { state.favOnly = false; state.cat = d.cat; state.brand = ""; render(); if (t.closest(".promo, footer")) goCatalog(); if (t.tagName === "A") e.preventDefault(); return; }
+  if (d.quick) { setSearch(d.quick); goCatalog(); return; }
+  if (t.hasAttribute("data-reset")) { state.onlyIn = false; $("#onlyIn").checked = false; state.brand = ""; state.favOnly = false; state.cat = "all"; setSearch(""); return; }
+  if (t.hasAttribute("data-back")) { $("#checkout").classList.remove("on"); openDrawer(); return; }
+  if (t.hasAttribute("data-close")) { closeTop(); return; }
+});
+document.addEventListener("click", e => { if (!e.target.closest(".mix-add")) $("#mixSugg").classList.remove("on"); });
+
+$("#pkList").addEventListener("change", e => {
+  if (e.target.dataset.pset == null) return;
+  setDraft(+e.target.dataset.pset, parseInt(e.target.value, 10) || 0);
+  renderPkList();
+});
+$("#pkList").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.pset != null) e.target.blur(); });
+$("#pkQ").addEventListener("input", e => { pk.q = e.target.value; renderPkList(); });
+$("#tbl").addEventListener("change", e => { if (e.target.dataset.tset != null) tableSet(e.target); });
+$("#tbl").addEventListener("keydown", e => {
+  if (e.target.dataset.tset == null) return;
+  const dir = e.key === "Enter" || e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+  if (!dir) return;
+  e.preventDefault();
+  tableSet(e.target);
+  const all = [...document.querySelectorAll("#tbl input[data-tset]:not(:disabled)")];
+  const next = all[all.indexOf(e.target) + dir];
+  if (next) { next.focus(); next.select(); }
+});
+$("#tbl").addEventListener("focusin", e => { if (e.target.dataset.tset != null) e.target.select(); });
+$("#mixQ").addEventListener("input", mixSuggest);
+$("#mixQ").addEventListener("focus", mixSuggest);
+$("#mixQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); const b = $("#mixSugg [data-mixadd]"); if (b) b.click(); } });
+$("#mixIngs").addEventListener("input", e => { if (e.target.dataset.mixpct == null) return; rebalance(+e.target.dataset.mixpct, +e.target.value); saveMix(); renderMix(true); });
+$("#whoBtn").addEventListener("click", openClient);
+$("#ordersBtn").addEventListener("click", openOrders);
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.ctrlKey && e.target.id === "pasteText") runParse(); });
+$("#pkSort").addEventListener("change", e => { pk.sort = e.target.value; renderPkList(); });
+$("#pkEach").addEventListener("click", () => {
+  (pk.view || []).forEach(x => { if (x.st > 0) setDraft(x.i, (draft()[x.f] || 0) + 1); });
+  renderPkList();
+});
+$("#pkReset").addEventListener("click", () => { pk.drafts[pk.vi] = {}; renderPkList(); });
+$("#pkSave").addEventListener("click", savePicker);
+
+$("#cartBtn").addEventListener("click", openDrawer);
+$("#mbarBtn").addEventListener("click", openDrawer);
+$("#favBtn").addEventListener("click", () => { state.favOnly = true; render(); goCatalog(); });
+$("#veil").addEventListener("click", closeTop);
+$("#checkoutBtn").addEventListener("click", openCheckout);
+$("#clearCart").addEventListener("click", () => { state.cart = {}; saveCart(); render(); toast("Кошик очищено"); });
+$("#toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeTop();
+  if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); }
+});
+let qt;
+$("#q").addEventListener("input", e => {
+  clearTimeout(qt);
+  qt = setTimeout(() => { setSearch(e.target.value); if (state.q && window.scrollY < 400) goCatalog(); }, 160);
+});
+$("#heroSearch").addEventListener("submit", e => { e.preventDefault(); setSearch($("#hq").value); goCatalog(); });
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; renderGrid(); });
+$("#brand").addEventListener("change", e => { state.brand = e.target.value; renderGrid(); });
+$("#onlyIn").addEventListener("change", e => { state.onlyIn = e.target.checked; renderGrid(); });
+window.addEventListener("scroll", () => $("#toTop").classList.toggle("on", window.scrollY > 900), { passive: true });
+
+document.documentElement.dataset.theme = store.get("hx2-theme", "dark");
+$("#themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  store.set("hx2-theme", next);
+});
+if (!store.get("hx2-age", false)) { $("#age").classList.add("on"); document.body.classList.add("lock"); }
+$("#ageYes").addEventListener("click", () => { store.set("hx2-age", true); $("#age").classList.remove("on"); document.body.classList.remove("lock"); });
+
+/* init */
+document.querySelectorAll("[data-art]").forEach(el => el.outerHTML = art(byId[el.dataset.art], null, "promo-art"));
+const flavorsInStock = PRODUCTS.reduce((a, p) => a + pFlavors(p), 0);
+$("#statFlavors").nextElementSibling.textContent = plural(flavorsInStock, "смак", "смаки", "смаків") + " у наявності";
+$("#statFlavors").textContent = flavorsInStock.toLocaleString("uk-UA");
+const lines = PRODUCTS.reduce((a, p) => a + p.v.length, 0);
+$("#statLines").textContent = lines;
+$("#statLines").nextElementSibling.textContent = plural(lines, "лінійка", "лінійки", "лінійок");
+$("#stockAt").textContent = STOCK_AT;
+$("#year").textContent = new Date().getFullYear();
+const arli = vStock(byId.arli, 0).length;
+$("#promoArli").textContent = arli ? `${arli} смаків уже на складі` : "Скоро на складі";
+["Heven 200", "Banana", "Caliber", "Elfliq", "Xros 5 Mini", "Mint", "Cola"].forEach(w => {
+  $("#quick").insertAdjacentHTML("beforeend", `<button type="button" data-quick="${esc(w)}">${esc(w)}</button>`);
+});
+const tickerItems = [
+  "Відправка Новою Поштою щодня до 17:00",
+  `${flavorsInStock.toLocaleString("uk-UA")} ${plural(flavorsInStock, "смак", "смаки", "смаків")} у наявності`,
+  "Новинка: Arawak Light 100",
+  "Персональні оптові ціни для кальянних",
+  "Залишки по кожному смаку в реальному часі",
+  `Безкоштовна доставка від ${money(FREE_SHIP)}`,
+  "Збери свою чашу: до трьох смаків в один клік"
+];
+const freshAll = PRODUCTS.reduce((a, p) => a + pNew(p), 0);
+if (freshAll) tickerItems.splice(1, 0, `${freshAll} ${plural(freshAll, "новий смак", "нові смаки", "нових смаків")} з минулого оновлення`);
+$("#ticker").innerHTML = tickerItems.concat(tickerItems).map(t => `<span>${esc(t)}</span>`).join("");
+(() => {
+  const last = store.get("hx2-last", null);
+  if (!store.get("hx2-orders", []).length && last && Object.keys(last).length) store.set("hx2-orders", [{ num: "Попереднє", at: 0, cart: last }]);
+})();
+/* logo smoke: same shader look as the background, one thin plume per letter plus a stronger one from the mark */
+function logoSmoke() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const brand = $(".top .brand");
+  const txtEl = brand && brand.querySelector(".txt");
+  if (!txtEl) return;
+  const cv = document.createElement("canvas");
+  cv.className = "brand-smoke";
+  const gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+  if (!gl) return;
+  const lib = SMOKE_FS.slice(SMOKE_FS.indexOf("float hash"), SMOKE_FS.indexOf("float plume("));
+  const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;
+uniform float uTime, uAmt;
+uniform vec3 uCol, uShade;
+uniform vec3 uSrc[12];
+${lib}
+float mass(vec2 wp) {
+  return smoothstep(0.45, 0.93, fbm(wp * vec2(2.2, 1.3) + 3.1)) * 0.6 + smoothstep(0.32, 0.58, ridge(wp * vec2(2.6, 1.5))) * 0.8;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float asp = uRes.x / uRes.y;
+  vec2 p = vec2(uv.x * asp, uv.y);
+  float t = uTime;
+  float pl = 0.0;
+  for (int i = 0; i < 12; i++) {
+    vec3 s = uSrc[i];
+    if (s.z <= 0.0) continue;
+    float hg = p.y - s.y;
+    if (hg < -0.06) continue;
+    float h = max(hg, 0.0);
+    float ph = float(i) * 1.7;
+    float sway = (fbm(vec2(h * 2.0 - t * 0.7, ph)) - 0.5) * 1.3 * h + sin(h * 7.0 - t * 3.5 + ph) * 0.05 * h;
+    float wd = 0.012 + 0.42 * h;
+    float dx = (p.x - s.x - sway) / wd;
+    float breath = smoothstep(0.25, 0.95, 0.5 + 0.5 * sin(t * 5.0 - h * 6.0 + ph * 2.9));
+    float puff = 0.2 + 0.8 * breath;
+    pl += s.z * exp(-dx * dx) * smoothstep(-0.04, 0.05, hg) * puff / (1.0 + 4.0 * h);
+  }
+  if (pl < 0.002) { gl_FragColor = vec4(0.0); return; }
+  vec2 fp = vec2(p.x, p.y - t * 0.8) * 1.6;
+  vec2 w = vec2(fbm(fp * vec2(2.0, 1.2) + vec2(0.0, t * 0.4)), fbm(fp * vec2(2.0, 1.2) + vec2(4.3, 1.7) - vec2(t * 0.25, 0.0)));
+  vec2 wp = fp + (w - 0.5) * 1.2;
+  float fil = smoothstep(0.32, 0.58, ridge(wp * vec2(2.6, 1.5)));
+  float veil = smoothstep(0.45, 0.93, fbm(wp * vec2(2.2, 1.3) + 3.1));
+  float m1 = veil * 0.6 + fil * 0.8;
+  float m2 = mass(wp + vec2(-0.03, 0.05));
+  float lit = clamp(0.7 + (m1 - m2) * 0.8, 0.0, 1.0);
+  float dens = pl * (0.12 + veil * 0.55 + fil * 1.0) * uAmt;
+  float a = smoothstep(0.02, 0.8, dens) * 0.6;
+  gl_FragColor = vec4(mix(uShade, uCol, lit) * a, a);
+}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const vs = sh(gl.VERTEX_SHADER, "attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }");
+  const fs = sh(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+  const pr = gl.createProgram();
+  gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aLoc = gl.getAttribLocation(pr, "a");
+  gl.enableVertexAttribArray(aLoc);
+  gl.vertexAttribPointer(aLoc, 2, gl.FLOAT, false, 0, 0);
+  const u = {};
+  ["uRes", "uTime", "uAmt", "uCol", "uShade", "uSrc"].forEach(n => u[n] = gl.getUniformLocation(pr, n));
+  brand.appendChild(cv);
+  const src = new Float32Array(36);
+  let last = 0;
+  function measure() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    gl.viewport(0, 0, cv.width, cv.height);
+    const H = r.height || 1;
+    const put = (i, x, y, k) => { src[i * 3] = (x - r.left) / H; src[i * 3 + 1] = (r.bottom - y) / H; src[i * 3 + 2] = k; };
+    src.fill(0);
+    const m = brand.querySelector(".mark").getBoundingClientRect();
+    put(0, m.right - 5, m.top + 2, 2.2);
+    const node = txtEl.firstChild, range = document.createRange();
+    if (!node || !node.length) return;
+    for (let i = 0; i < node.length && i < 11; i++) {
+      range.setStart(node, i); range.setEnd(node, i + 1);
+      const b = range.getBoundingClientRect();
+      if (!b.width) continue;
+      const top = /[A-Zbdfhklt]/.test(node.data[i]) ? b.top + b.height * 0.22 : b.top + b.height * 0.42;
+      put(i + 1, b.left + b.width / 2, top, 1.4);
+    }
+  }
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (now - last < 33) return;
+    last = now;
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    if (!SMOKE.on) return;
+    const light = document.documentElement.dataset.theme === "light";
+    gl.uniform2f(u.uRes, cv.width, cv.height);
+    gl.uniform1f(u.uTime, (now * 0.0001) % 120);
+    gl.uniform1f(u.uAmt, light ? 1.5 : 1.6);
+    if (light) { gl.uniform3f(u.uCol, 0.6, 0.61, 0.63); gl.uniform3f(u.uShade, 0.42, 0.43, 0.45); }
+    else { gl.uniform3f(u.uCol, 0.9, 0.9, 0.91); gl.uniform3f(u.uShade, 0.55, 0.55, 0.56); }
+    gl.uniform3fv(u.uSrc, src);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  measure();
+  window.addEventListener("resize", measure);
+  document.fonts && document.fonts.ready.then(measure);
+  requestAnimationFrame(tick);
+}
+renderWho();
+render();
+renderMix();
+renderMixes();
+renderNotice();
+bgSmoke();
+logoSmoke();
+$("#smokeBtn").addEventListener("click", () => SMOKE.set(!SMOKE.on));
+</script>
+</body>
+</html>
