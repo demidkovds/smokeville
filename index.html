@@ -1472,7 +1472,8 @@ function savePicker() {
 function orderText(form, groups) {
   const total = groups.reduce((a, g) => a + g.sum, 0);
   const title = g => /шт|пачка|мм/.test(g.v.s) ? g.p.name : `${g.p.name} ${g.v.s}`;
-  const out = [form.name, ""];
+  const who = `${(form.last || "").trim()} ${(form.first || "").trim()}`.trim();
+  const out = [who, ""];
   groups.forEach(g => {
     out.push(`${title(g)}:`);
     g.items.forEach(x => out.push(`${x.it.name}: ${x.q}`));
@@ -1490,7 +1491,7 @@ function orderText(form, groups) {
   if (state.client) out.push(`Прайс клієнта: ${CLIENTS[state.client].name} (${state.client})`);
   out.push("");
   const where = form.ship === "courier" ? `кур'єр, ${form.np}` : form.ship === "locker" ? `поштомат НП ${form.np}` : `НП ${form.np}`;
-  out.push(`Отримувач: ${form.name}, т. ${form.phone}, ${form.city}, ${where}`);
+  out.push(`Отримувач: ${who}, т. ${form.phone}, ${form.city}, ${where}`);
   out.push(`Оплата: ${form.pay === "cod" ? "накладений платіж" : "переказ на рахунок"}`);
   if (form.nocall) out.push("Не телефонувати");
   if (form.note && form.note.trim()) out.push(`Коментар: ${form.note.trim()}`);
@@ -1503,7 +1504,6 @@ function openCheckout() {
   const qty = groups.reduce((a, g) => a + g.qty, 0);
   const total = groups.reduce((a, g) => a + g.sum, 0);
   const tga = tgAuth();
-  if (tga && !saved.name) saved.name = tga.user.name;
   $("#coSheet").innerHTML = `
     <h3>Оформлення</h3>
     <p class="sub">${groups.length} ${plural(groups.length, "позиція", "позиції", "позицій")}, ${qty} шт на ${money(total)}</p>
@@ -1513,10 +1513,9 @@ function openCheckout() {
         : `<div><b>Увійдіть через Telegram</b><small>Так ми знаємо, хто замовив, і надішлемо статус та ТТН. Без паролів і реєстрації.</small></div><div id="tgLogin"></div>`}
     </div>
     <form class="form" id="coForm" novalidate>
-      <div class="row2">
-        <div class="field"><label for="fName">Ім'я та прізвище</label><input id="fName" name="name" autocomplete="name" value="${esc(saved.name || "")}" placeholder="Іван Петренко"><span class="err">Вкажіть ім'я</span></div>
-        <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" value="${esc(saved.phone || "+380")}"><span class="err">Формат +380XXXXXXXXX</span></div>
-      </div>
+      <div class="field"><label for="fLast">Прізвище</label><input id="fLast" name="last" autocomplete="family-name" value="${esc(saved.last || "")}" placeholder="Петренко"><span class="err">Вкажіть прізвище</span></div>
+      <div class="field"><label for="fFirst">Ім'я</label><input id="fFirst" name="first" autocomplete="given-name" value="${esc(saved.first || "")}" placeholder="Іван"><span class="err">Вкажіть ім'я</span></div>
+      <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" value="${esc(saved.phone || "+380")}"><span class="err">Формат +380XXXXXXXXX</span></div>
       <div class="field"><span class="lbl">Доставка Новою Поштою</span>
         <div class="seg">
           <label><input type="radio" name="ship" value="branch" ${saved.ship !== "locker" && saved.ship !== "courier" ? "checked" : ""}> Відділення</label>
@@ -1559,8 +1558,11 @@ function openCheckout() {
     const fd = Object.fromEntries(new FormData(form));
     fd.nocall = !!fd.nocall;
     const phone = (fd.phone || "").replace(/[\s()-]/g, "");
+    fd.last = (fd.last || "").trim();
+    fd.first = (fd.first || "").trim();
     const checks = {
-      name: (fd.name || "").trim().length > 1,
+      last: fd.last.length > 1,
+      first: fd.first.length > 1,
       phone: /^\+?380\d{9}$/.test(phone),
       city: (fd.city || "").trim().length > 1,
       np: fd.ship === "courier" ? (fd.np || "").trim().length > 5 : /^\d{1,5}$/.test((fd.np || "").trim())
@@ -1569,7 +1571,7 @@ function openCheckout() {
     for (const [k, good] of Object.entries(checks)) { form.elements[k].closest(".field").classList.toggle("bad", !good); if (!good) ok = false; }
     if (!ok) { toast("Перевірте виділені поля"); return; }
     fd.phone = phone.startsWith("+") ? phone : "+" + phone;
-    store.set("hx2-buyer", { name: fd.name, phone: fd.phone, city: fd.city, np: fd.np, ship: fd.ship, pay: fd.pay, nocall: fd.nocall });
+    store.set("hx2-buyer", { last: fd.last, first: fd.first, phone: fd.phone, city: fd.city, np: fd.np, ship: fd.ship, pay: fd.pay, nocall: fd.nocall });
     const groupsNow = cartGroups();
     const text = orderText(fd, groupsNow);
     const qtyNow = groupsNow.reduce((a, g) => a + g.qty, 0), totalNow = groupsNow.reduce((a, g) => a + g.sum, 0);
