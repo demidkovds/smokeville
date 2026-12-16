@@ -466,6 +466,11 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 11
 .stats div { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--card); }
 .stats b { display: block; font-size: 18px; }
 .stats span { color: var(--muted); font-size: 12px; line-height: 1.35; }
+#panel { position: fixed; inset: 0; z-index: 96; background: var(--bg); color: var(--text); overflow: auto; }
+.panel-in { width: min(860px, 100%); margin: 0 auto; padding: 18px 16px 72px; }
+.panel-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+.panel-top h2 { margin: 0; font-size: 26px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
 
 /* goal progress + fly */
 .goal { flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 9px; font-size: 13px; color: var(--muted); }
@@ -822,6 +827,7 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 11
 
 <div class="modal" id="checkout" role="dialog" aria-modal="true"><div class="sheet" id="coSheet"></div></div>
 <div class="modal" id="dlg" role="dialog" aria-modal="true"><div class="sheet" id="dlgSheet"></div></div>
+<div id="panel" hidden><div class="panel-in" id="panelBody"></div></div>
 
 <div class="modal age" id="age" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -1912,26 +1918,80 @@ function openAccount() {
         <div class="acts"><button class="btn btn-ghost btn-sm" data-ordtext="${i}">Склад замовлення</button>${local >= 0 ? `<button class="btn btn-main btn-sm" data-repeat="${local}">Повторити</button>` : ""}</div></div>`;
     }).join("") : `<div class="empty">Замовлень ще немає. Зберіть кошик і оформіть перше.</div>`;
     openDlg(dlgHead("Кабінет", who)
-      + `<div class="acts" style="margin-bottom:12px">${d.admin ? `<button class="btn btn-main btn-sm" data-admin>Усі замовлення</button>` : ""}<button class="btn btn-ghost btn-sm" id="accOut">Вийти</button></div>`
+      + `<div class="acts" style="margin-bottom:12px"><button class="btn btn-ghost btn-sm" id="accOut">Вийти</button></div>`
       + list, true);
     $("#accOut").addEventListener("click", tgLogout);
   });
 }
-function openAdmin(view) {
-  if (!tgAuth()) { openAccount(); return; }
-  openDlg(dlgHead("Панель", "Завантаження…"), true);
-  siteCall("/admin").then(d => {
-    if (!$("#dlg").classList.contains("on")) return;
-    if (!d || d.error === "forbidden" || d.error === "session") { toast("Це лише для менеджера"); openAccount(); return; }
-    if (!d.ok) { toast("Не вдалося відкрити панель"); openAccount(); return; }
-    window.__adm = d;
-    renderAdmin(view || "people");
+/* manager page: #admin, password only, separate from the buyer cabinet */
+let panelView = "orders", panelStatus = "all", panelQ = "", panelPerson = null;
+async function panelCall(path, body) {
+  const session = store.get("sv-admin", "");
+  if (!session) return { ok: false, error: "session" };
+  try {
+    const r = await fetch(SITE_API + path, {
+      method: body ? "POST" : "GET",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + session },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const d = await r.json();
+    if (r.status === 401 || r.status === 403) store.set("sv-admin", "");
+    return d;
+  } catch (e) { return { ok: false, error: "net" }; }
+}
+function renderPanelLogin(msg) {
+  $("#panelBody").innerHTML = `<div class="panel-top"><h2>Адмінка</h2><a class="btn btn-ghost btn-sm" href="#">На сайт</a></div>
+    <p class="sub">Сюди заходиш тільки ти. Покупці цей пароль не бачать.</p>
+    <form class="form" id="panelForm" style="max-width:420px">
+      <div class="field ${msg ? "bad" : ""}"><label for="panelPass">Пароль</label><input id="panelPass" type="password" autocomplete="current-password" autofocus><span class="err">${msg || ""}</span></div>
+      <button class="btn btn-main btn-block" type="submit">Увійти</button>
+    </form>`;
+  $("#panelForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector("button");
+    btn.disabled = true;
+    let d;
+    try {
+      const r = await fetch(SITE_API + "/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#panelPass").value }) });
+      d = await r.json();
+      if (d.ok) store.set("sv-admin", d.session);
+    } catch (err) { d = { error: "net" }; }
+    btn.disabled = false;
+    if (d && d.ok) { openPanel(); return; }
+    const text = d && d.error === "too_many" ? "Забагато спроб. Зачекай 15 хвилин." : d && d.error === "not_configured" ? "Пароль на сервері ще не заданий." : d && d.error === "net" ? "Сервер ще без цієї адмінки. Залий новий файл і натисни Reload." : "Пароль не підходить.";
+    renderPanelLogin(text);
   });
 }
-function renderAdmin(view) {
+async function openPanel() {
+  if (!store.get("sv-admin", "")) { renderPanelLogin(); return; }
+  $("#panelBody").innerHTML = `<div class="panel-top"><h2>Адмінка</h2></div><p class="sub">Завантаження…</p>`;
+  const d = await panelCall("/admin");
+  if (!d || !d.ok) { renderPanelLogin(d && d.error === "net" ? "Немає зв'язку з сервером." : ""); return; }
+  window.__adm = d;
+  renderPanel();
+}
+function panelRows() {
+  const q = panelQ.trim().toLowerCase();
+  return (window.__adm.orders || []).map((o, i) => ({ o, i })).filter(({ o }) => {
+    if (panelStatus !== "all" && o.status !== panelStatus) return false;
+    if (panelPerson != null && String(o.user && o.user.id) !== String(panelPerson)) return false;
+    if (!q) return true;
+    const u = o.user || {};
+    return `${o.num} ${u.name || ""} ${u.username || ""} ${o.ttn || ""} ${o.text || ""}`.toLowerCase().includes(q);
+  });
+}
+function adminRow(o, i) {
+  const u = o.user || {};
+  return `<div class="ord"><div class="ord-top"><b>${esc(o.num)}</b><span class="st">${ST_NAME[o.status] || ""}</span></div>
+    <div class="ord-top" style="font-size:13px"><span>${esc(u.name || "Клієнт")}${u.username ? " @" + esc(u.username) : ""} · ${whenOf(o.at)}</span><b>${money(o.total)}</b></div>
+    ${o.ttn ? `<div>ТТН: <b>${esc(o.ttn)}</b></div>` : ""}
+    <div class="acts"><button class="btn btn-ghost btn-sm" data-adopen="${i}">Відкрити</button></div></div>`;
+}
+function renderPanel() {
   const d = window.__adm;
   if (!d) return;
   const s = d.stats;
+  const who = panelPerson == null ? null : (d.orders.find(o => String(o.user && o.user.id) === String(panelPerson)) || {}).user;
   const stats = `<div class="stats">
     <div><b>${s.by.new}</b><span>очікують · ${money(s.sum.new)}</span></div>
     <div><b>${s.by.accepted}</b><span>прийняті · ${money(s.sum.accepted)}</span></div>
@@ -1940,15 +2000,11 @@ function renderAdmin(view) {
     <div><b>${s.clients}</b><span>клієнтів · ${s.today} за добу</span></div>
     <div><b>${money((s.sum.accepted || 0) + (s.sum.shipped || 0))}</b><span>сума прийнятих і відправлених</span></div>
   </div>`;
-  const tabs = `<div class="acts" style="margin-bottom:12px">
-    <button class="btn ${view === "people" ? "btn-main" : "btn-ghost"} btn-sm" data-admview="people">Клієнти</button>
-    <button class="btn ${view === "orders" ? "btn-main" : "btn-ghost"} btn-sm" data-admview="orders">Замовлення</button>
-    <button class="btn btn-ghost btn-sm" data-orders>Мій кабінет</button>
-  </div>`;
+  const chips = ["all", "new", "accepted", "shipped", "rejected"].map(id => `<button class="btn ${panelStatus === id ? "btn-main" : "btn-ghost"} btn-sm" data-pst="${id}">${id === "all" ? "Усі" : ST_NAME[id]}</button>`).join("");
   let body;
-  if (view === "people") {
+  if (panelView === "people" && panelPerson == null) {
     const map = new Map();
-    d.orders.forEach(o => {
+    panelRows().forEach(({ o }) => {
       const id = o.user && o.user.id;
       if (!map.has(id)) map.set(id, { user: o.user || {}, n: 0, sum: 0, last: 0 });
       const g = map.get(id);
@@ -1960,45 +2016,51 @@ function renderAdmin(view) {
     body = people.length ? people.map(p => `<div class="ord"><div class="ord-top"><b>${esc(p.user.name || "Клієнт")}</b><span class="muted">${p.user.username ? "@" + esc(p.user.username) : whenOf(p.last)}</span></div>
       <div class="ord-top" style="font-size:13px"><span>${p.n} ${plural(p.n, "замовлення", "замовлення", "замовлень")}</span><b>${money(p.sum)}</b></div>
       <div class="acts"><button class="btn btn-ghost btn-sm" data-aduser="${p.user.id}">Замовлення клієнта</button></div></div>`).join("")
-      : `<div class="empty">Замовлень ще немає.</div>`;
-  } else body = d.orders.length ? d.orders.map((o, i) => adminRow(o, i)).join("") : `<div class="empty">Замовлень ще немає.</div>`;
-  openDlg(dlgHead("Панель", "Хто замовляв, статус і суми") + stats + tabs + body, true);
+      : `<div class="empty">Нікого не знайдено.</div>`;
+  } else {
+    const rows = panelRows();
+    body = rows.length ? rows.map(x => adminRow(x.o, x.i)).join("") : `<div class="empty">Замовлень не знайдено.</div>`;
+  }
+  $("#panelBody").innerHTML = `<div class="panel-top"><h2>Адмінка</h2><div class="acts"><a class="btn btn-ghost btn-sm" href="#">На сайт</a><button class="btn btn-ghost btn-sm" data-panelout>Вийти</button></div></div>
+    ${who ? `<p class="sub">${esc(who.name || "Клієнт")}${who.username ? " @" + esc(who.username) : ""} · <button class="lnk" data-panelclear>усі клієнти</button></p>` : `<p class="sub">Усі замовлення з сайту</p>`}
+    ${stats}
+    <div class="field"><label for="panelQ">Пошук</label><input id="panelQ" placeholder="Номер, ім'я, телефон, місто" value="${esc(panelQ)}"></div>
+    <div class="filters">${chips}</div>
+    <div class="acts" style="margin-bottom:12px">
+      <button class="btn ${panelView === "orders" ? "btn-main" : "btn-ghost"} btn-sm" data-admview="orders">Замовлення</button>
+      <button class="btn ${panelView === "people" ? "btn-main" : "btn-ghost"} btn-sm" data-admview="people">Клієнти</button>
+    </div>
+    ${body}`;
+  const q = $("#panelQ");
+  q.addEventListener("input", () => { panelQ = q.value; renderPanel(); });
+  if (panelQ) { q.focus(); q.setSelectionRange(panelQ.length, panelQ.length); }
 }
-function adminRow(o, i) {
-  const u = o.user || {};
-  return `<div class="ord"><div class="ord-top"><b>${esc(o.num)}</b><span class="st">${ST_NAME[o.status] || ""}</span></div>
-    <div class="ord-top" style="font-size:13px"><span>${esc(u.name || "")}${u.username ? " @" + esc(u.username) : ""} · ${whenOf(o.at)}</span><b>${money(o.total)}</b></div>
-    ${o.ttn ? `<div>ТТН: <b>${esc(o.ttn)}</b></div>` : ""}
-    <div class="acts"><button class="btn btn-ghost btn-sm" data-adopen="${i}">Відкрити</button></div></div>`;
-}
-function renderAdminPerson(id) {
-  const rows = (window.__adm.orders || []).map((o, i) => ({ o, i })).filter(x => String(x.o.user && x.o.user.id) === String(id));
-  const u = (rows[0] && rows[0].o.user) || {};
-  openDlg(dlgHead(esc(u.name || "Клієнт"), u.username ? "@" + esc(u.username) : "Замовлення цього клієнта")
-    + rows.map(x => adminRow(x.o, x.i)).join("")
-    + `<button class="btn btn-ghost btn-block" type="button" data-admview="people" style="margin-top:12px">До всіх клієнтів</button>`, true);
-}
-function renderAdminOrder(i) {
-  const o = window.__adm.orders[i];
+function renderPanelOrder(i) {
+  const o = (window.__adm.orders || [])[i];
   if (!o) return;
   const u = o.user || {};
   const acts = [];
   if (o.status !== "accepted" && o.status !== "shipped") acts.push(`<button class="btn btn-main btn-sm" data-adset="accepted" data-adid="${esc(o.id)}">Прийняти</button>`);
   if (o.status !== "rejected") acts.push(`<button class="btn btn-ghost btn-sm" data-adset="rejected" data-adid="${esc(o.id)}">Відхилити</button>`);
-  openDlg(dlgHead(esc(o.num), `${esc(u.name || "")}${u.username ? " @" + esc(u.username) : ""} · ${ST_NAME[o.status] || ""}`)
-    + `<pre class="pre" id="adText"></pre>
+  $("#panelBody").innerHTML = `<div class="panel-top"><h2>${esc(o.num)}</h2><button class="btn btn-ghost btn-sm" data-panelback>До списку</button></div>
+    <p class="sub">${esc(u.name || "Клієнт")}${u.username ? " @" + esc(u.username) : ""} · ${ST_NAME[o.status] || ""} · ${money(o.total)}</p>
+    <pre class="pre" id="adText"></pre>
     <div class="acts" style="margin-bottom:12px">${acts.join("")}</div>
-    ${o.status === "rejected" ? "" : `<form class="form" id="ttnForm"><div class="field"><label for="fTtn">ТТН Нової Пошти</label><input id="fTtn" name="ttn" inputmode="numeric" value="${esc(o.ttn || "")}" placeholder="14 цифр з накладної"></div><button class="btn btn-main btn-block" type="submit">Надіслати ТТН клієнту</button></form>`}
-    <button class="btn btn-ghost btn-block" type="button" data-admview="orders" style="margin-top:10px">До списку</button>`, true);
+    ${o.status === "rejected" ? "" : `<form class="form" id="ttnForm"><div class="field"><label for="fTtn">ТТН Нової Пошти</label><input id="fTtn" name="ttn" inputmode="numeric" value="${esc(o.ttn || "")}" placeholder="14 цифр з накладної"></div><button class="btn btn-main btn-block" type="submit">Надіслати ТТН клієнту</button></form>`}`;
   $("#adText").textContent = o.text || "";
   const form = $("#ttnForm");
-  if (form) form.addEventListener("submit", e => { e.preventDefault(); adminSet("shipped", o.id, e.target.elements.ttn.value); });
+  if (form) form.addEventListener("submit", e => { e.preventDefault(); panelSet("shipped", o.id, e.target.elements.ttn.value); });
 }
-async function adminSet(status, id, ttn) {
-  const d = await siteCall("/admin", { id, status, ttn: ttn || "" });
+async function panelSet(status, id, ttn) {
+  const d = await panelCall("/admin", { id, status, ttn: ttn || "" });
   if (!d || !d.ok) { toast(d && d.error === "ttn" ? "ТТН — це 10–20 цифр" : "Не вдалося оновити"); return; }
   toast(status === "shipped" ? "ТТН надіслано клієнту" : "Клієнту написали в Telegram");
-  openAdmin("orders");
+  openPanel();
+}
+function syncPanel() {
+  const on = location.hash === "#admin";
+  $("#panel").hidden = !on;
+  if (on) openPanel();
 }
 function repeatOrder(i, edit, from) {
   const o = store.get("hx2-orders", [])[i];
@@ -2408,11 +2470,14 @@ document.addEventListener("click", e => {
     saveCart(); closeAll(); render(); openDrawer(); toast(`Додано ${n} шт`); return;
   }
   if (t.hasAttribute("data-orders")) { openAccount(); return; }
-  if (t.hasAttribute("data-admin")) { openAdmin("people"); return; }
-  if (d.admview) { renderAdmin(d.admview); return; }
-  if (d.aduser != null) { renderAdminPerson(d.aduser); return; }
-  if (d.adopen != null) { renderAdminOrder(+d.adopen); return; }
-  if (d.adset) { adminSet(d.adset, d.adid); return; }
+  if (d.admview) { panelView = d.admview; panelPerson = null; renderPanel(); return; }
+  if (d.aduser != null) { panelView = "orders"; panelPerson = d.aduser; renderPanel(); return; }
+  if (d.adopen != null) { renderPanelOrder(+d.adopen); return; }
+  if (d.adset) { panelSet(d.adset, d.adid); return; }
+  if (d.pst) { panelStatus = d.pst; renderPanel(); return; }
+  if (t.hasAttribute("data-panelback")) { renderPanel(); return; }
+  if (t.hasAttribute("data-panelclear")) { panelPerson = null; renderPanel(); return; }
+  if (t.hasAttribute("data-panelout")) { store.set("sv-admin", ""); renderPanelLogin(); return; }
   if (d.ordtext != null) {
     const o = (window.__mine || [])[+d.ordtext];
     const pre = document.getElementById("mine" + d.ordtext);
@@ -2539,6 +2604,9 @@ $("#themeBtn").addEventListener("click", () => {
 });
 if (!store.get("hx2-age", false)) { $("#age").classList.add("on"); document.body.classList.add("lock"); }
 $("#ageYes").addEventListener("click", () => { store.set("hx2-age", true); $("#age").classList.remove("on"); document.body.classList.remove("lock"); });
+
+window.addEventListener("hashchange", syncPanel);
+syncPanel();
 
 /* init */
 document.querySelectorAll("[data-art]").forEach(el => el.outerHTML = art(byId[el.dataset.art], null, "promo-art"));
