@@ -319,6 +319,11 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 11
 .summary div { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); }
 .summary div b { color: var(--text); }
 .pre { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; white-space: pre-wrap; line-height: 1.5; margin: 14px 0; max-height: 300px; overflow: auto; }
+.tg-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 14px; margin: 4px 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.tg-box > div:first-child { flex: 1 1 200px; min-width: 0; }
+.tg-box small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.tg-box:not(.in) { border-color: var(--text); }
+#tgLogin { min-height: 40px; display: flex; align-items: center; }
 .ok-ic { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; background: rgba(74,222,128,.15); color: var(--ok); margin-bottom: 14px; }
 .age { background: rgba(3,5,8,.82); backdrop-filter: blur(10px); z-index: 95; }
 .age .sheet { text-align: center; }
@@ -1005,6 +1010,34 @@ function clientPrice(p, vi, base) {
 }
 const vp = (p, vi) => clientPrice(p, vi, p.v[vi].p);
 
+/* orders go to the server; buyers sign in with Telegram */
+const SITE_API = "https://botzamovlennia.pythonanywhere.com/site";
+const TG_BOT = "Smokeville_shop_bot";
+const tgAuth = () => store.get("sv-tg", null);
+function tgWidget(el) {
+  if (!TG_BOT) { el.innerHTML = `<span class="muted">Вхід через Telegram ще не налаштовано</span>`; return; }
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://telegram.org/js/telegram-widget.js?22";
+  s.dataset.telegramLogin = TG_BOT;
+  s.dataset.size = "large";
+  s.dataset.radius = "12";
+  s.dataset.requestAccess = "write";
+  s.dataset.onauth = "onTgAuth(user)";
+  el.appendChild(s);
+}
+window.onTgAuth = async user => {
+  try {
+    const r = await fetch(SITE_API + "/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(user) });
+    const d = await r.json();
+    if (!d.ok) throw 0;
+    store.set("sv-tg", { session: d.session, user: d.user });
+    toast(`Вітаємо, ${d.user.name}!`);
+    if ($("#checkout").classList.contains("on")) openCheckout();
+  } catch (e) { toast("Не вдалося увійти, спробуйте ще раз"); }
+};
+function tgLogout() { store.set("sv-tg", null); if ($("#checkout").classList.contains("on")) openCheckout(); }
+
 const initials = n => n.replace(/[^A-Za-zА-Яа-яІіЇїЄє0-9 ]/g, "").split(" ").slice(0, 2).join(" ");
 
 const itemsCache = new Map();
@@ -1469,9 +1502,16 @@ function openCheckout() {
   const saved = store.get("hx2-buyer", {});
   const qty = groups.reduce((a, g) => a + g.qty, 0);
   const total = groups.reduce((a, g) => a + g.sum, 0);
+  const tga = tgAuth();
+  if (tga && !saved.name) saved.name = tga.user.name;
   $("#coSheet").innerHTML = `
     <h3>Оформлення</h3>
     <p class="sub">${groups.length} ${plural(groups.length, "позиція", "позиції", "позицій")}, ${qty} шт на ${money(total)}</p>
+    <div class="tg-box ${tga ? "in" : ""}">
+      ${tga
+        ? `<div><b>${esc(tga.user.name)}</b>${tga.user.username ? ` <span class="muted">@${esc(tga.user.username)}</span>` : ""}<small>Статус замовлення й ТТН прийдуть вам у Telegram</small></div><button class="lnk muted" type="button" id="tgOut">Вийти</button>`
+        : `<div><b>Увійдіть через Telegram</b><small>Так ми знаємо, хто замовив, і надішлемо статус та ТТН. Без паролів і реєстрації.</small></div><div id="tgLogin"></div>`}
+    </div>
     <form class="form" id="coForm" novalidate>
       <div class="row2">
         <div class="field"><label for="fName">Ім'я та прізвище</label><input id="fName" name="name" autocomplete="name" value="${esc(saved.name || "")}" placeholder="Іван Петренко"><span class="err">Вкажіть ім'я</span></div>
@@ -1497,9 +1537,11 @@ function openCheckout() {
       <div class="field"><label for="fNote">Коментар</label><textarea id="fNote" name="note" placeholder="Заміни, якщо смаку не буде; зручний час"></textarea></div>
       <label class="check"><input type="checkbox" name="nocall" ${saved.nocall ? "checked" : ""}> Не телефонувати, все зрозуміло</label>
       <div class="summary"><div><span>Товари</span><b>${money(total)}</b></div><div><span>Доставка</span><b>${total >= FREE_SHIP ? "безкоштовно" : "за тарифом НП"}</b></div>${total >= GIFT_AT ? `<div><span>Подарунок</span><b>пачка мундштуків</b></div>` : ""}${state.client ? `<div><span>Прайс</span><b>${esc(CLIENTS[state.client].name)}</b></div>` : ""}</div>
-      <button class="btn btn-main btn-block" type="submit">Підтвердити замовлення</button>
+      <button class="btn btn-main btn-block" type="submit" id="coSubmit">${tga ? "Підтвердити замовлення" : "Спершу увійдіть через Telegram"}</button>
       <button class="btn btn-ghost btn-block" type="button" data-back>Назад до кошика</button>
     </form>`;
+  if (tga) $("#tgOut").addEventListener("click", tgLogout);
+  else tgWidget($("#tgLogin"));
   const form = $("#coForm");
   const syncShip = () => {
     const ship = form.elements.ship.value;
@@ -1510,8 +1552,10 @@ function openCheckout() {
   };
   form.addEventListener("change", e => { if (e.target.name === "ship") syncShip(); });
   syncShip();
-  form.addEventListener("submit", e => {
+  form.addEventListener("submit", async e => {
     e.preventDefault();
+    const auth = tgAuth();
+    if (!auth) { toast("Спершу увійдіть через Telegram"); $(".tg-box").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     const fd = Object.fromEntries(new FormData(form));
     fd.nocall = !!fd.nocall;
     const phone = (fd.phone || "").replace(/[\s()-]/g, "");
@@ -1528,18 +1572,34 @@ function openCheckout() {
     store.set("hx2-buyer", { name: fd.name, phone: fd.phone, city: fd.city, np: fd.np, ship: fd.ship, pay: fd.pay, nocall: fd.nocall });
     const groupsNow = cartGroups();
     const text = orderText(fd, groupsNow);
-    const num = "SV-" + String(Date.now()).slice(-6);
+    const qtyNow = groupsNow.reduce((a, g) => a + g.qty, 0), totalNow = groupsNow.reduce((a, g) => a + g.sum, 0);
+    const btn = $("#coSubmit");
+    btn.disabled = true;
+    btn.textContent = "Надсилаємо…";
+    let res;
+    try {
+      const r = await fetch(SITE_API + "/order", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + auth.session }, body: JSON.stringify({ text, total: totalNow, qty: qtyNow }) });
+      res = await r.json();
+      if (r.status === 401) { store.set("sv-tg", null); toast("Сесія застаріла — увійдіть ще раз"); openCheckout(); return; }
+    } catch (err) { res = null; }
+    if (!res || !res.ok) {
+      btn.disabled = false;
+      btn.textContent = "Підтвердити замовлення";
+      toast(res && res.error === "too_fast" ? "Зачекайте пів хвилини перед наступним замовленням" : "Не вдалося надіслати замовлення, спробуйте ще раз");
+      return;
+    }
+    const num = res.num;
     const orders = store.get("hx2-orders", []);
-    orders.unshift({ num, at: Date.now(), cart: Object.assign({}, state.cart), qty: groupsNow.reduce((a, g) => a + g.qty, 0), total: groupsNow.reduce((a, g) => a + g.sum, 0), text });
+    orders.unshift({ num, at: Date.now(), cart: Object.assign({}, state.cart), qty: qtyNow, total: totalNow, text });
     store.set("hx2-orders", orders.slice(0, 15));
     $("#coSheet").innerHTML = `
       <div class="ok-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
-      <h3>Замовлення ${num} прийнято</h3>
-      <p class="sub">Менеджер збере його сьогодні й надішле ТТН. Так воно прийде в канал збірки:</p>
+      <h3>Замовлення ${num} надіслано</h3>
+      <p class="sub">Менеджер підтвердить його, а статус і ТТН прийдуть вам у Telegram${TG_BOT ? ` від @${TG_BOT}` : ""}. Ваше замовлення:</p>
       <div class="pre" id="orderPre"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn btn-ghost" id="copyOrder">Скопіювати текст</button>
-        <a class="btn btn-ghost" href="https://t.me/smokeville" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-ghost" href="https://t.me/${TG_BOT}" target="_blank" rel="noopener">Telegram</a>
         <button class="btn btn-main" data-close>Готово</button>
       </div>`;
     $("#orderPre").textContent = text;
