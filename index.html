@@ -460,7 +460,12 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 11
 .ord-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .ord-top b { font-family: var(--head); font-weight: 600; }
 .ord p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .ord .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 14px; }
+.stats div { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--card); }
+.stats b { display: block; font-size: 18px; }
+.stats span { color: var(--muted); font-size: 12px; line-height: 1.35; }
 
 /* goal progress + fly */
 .goal { flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; gap: 9px; font-size: 13px; color: var(--muted); }
@@ -510,6 +515,7 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 11
   .stat b { font-size: 17px; }
   .steps, .perks, .foot { grid-template-columns: 1fr; }
   .row2, .seg, .seg.two { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
   .body { padding: 12px; }
   .title { font-size: 15px; }
   .price { font-size: 16px; }
@@ -551,7 +557,7 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 11
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
       <span class="t" id="whoText">Опт: вхід</span>
     </button>
-    <button class="icon-btn" id="ordersBtn" aria-label="Мої замовлення">
+    <button class="icon-btn" id="ordersBtn" aria-label="Кабінет">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
     </button>
     <button class="icon-btn" id="themeBtn" aria-label="Змінити тему">
@@ -688,7 +694,7 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 36px 0 11
       <div class="steps">
         <div class="step"><b>1</b><h3>Оберіть лінійку</h3><p>Тютюн, вугілля, поди, картриджі чи рідини, потрібна фасовка.</p></div>
         <div class="step"><b>2</b><h3>Набийте смаки</h3><p>Біля кожного смаку видно залишок. Більше, ніж є на складі, не додасться.</p></div>
-        <div class="step"><b>3</b><h3>Вкажіть доставку</h3><p>Ім'я, телефон, місто й відділення, поштомат або адреса кур'єра.</p></div>
+        <div class="step"><b>3</b><h3>Вкажіть доставку</h3><p>Прізвище, ім'я, телефон, місто й відділення, поштомат або адреса кур'єра.</p></div>
         <div class="step"><b>4</b><h3>Отримайте ТТН</h3><p>Замовлення збирають того ж дня, номер накладної надсилаємо в Telegram.</p></div>
       </div>
     </div>
@@ -1034,9 +1040,33 @@ window.onTgAuth = async user => {
     store.set("sv-tg", { session: d.session, user: d.user });
     toast(`Вітаємо, ${d.user.name}!`);
     if ($("#checkout").classList.contains("on")) openCheckout();
+    else if ($("#dlg").classList.contains("on")) openAccount();
   } catch (e) { toast("Не вдалося увійти, спробуйте ще раз"); }
 };
-function tgLogout() { store.set("sv-tg", null); if ($("#checkout").classList.contains("on")) openCheckout(); }
+function tgLogout() {
+  store.set("sv-tg", null);
+  if ($("#checkout").classList.contains("on")) openCheckout();
+  else openAccount();
+}
+const ST_NAME = { new: "очікує", accepted: "прийнято", rejected: "відхилено", shipped: "відправлено" };
+async function siteCall(path, body) {
+  const auth = tgAuth();
+  if (!auth) return { ok: false, error: "session" };
+  try {
+    const r = await fetch(SITE_API + path, {
+      method: body ? "POST" : "GET",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + auth.session },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    const d = await r.json();
+    if (r.status === 401) store.set("sv-tg", null);
+    return d;
+  } catch (e) { return { ok: false, error: "net" }; }
+}
+function whenOf(at) {
+  if (!at) return "";
+  return new Date(at > 1e12 ? at : at * 1000).toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
 
 const initials = n => n.replace(/[^A-Za-zА-Яа-яІіЇїЄє0-9 ]/g, "").split(" ").slice(0, 2).join(" ");
 
@@ -1852,21 +1882,123 @@ function runParse() {
       + `<div class="mix-foot"><button class="btn btn-main" data-pasteadd ${qty ? "" : "disabled"}>Додати ${qty} шт · ${money(sum)}</button>${bad.length ? `<span style="color:var(--danger);font-size:13px">${bad.length} ${plural(bad.length, "рядок", "рядки", "рядків")} не розпізнано — їх можна виправити й натиснути ще раз</span>` : ""}</div>`;
 }
 
-/* orders history */
-function openOrders() {
-  const orders = store.get("hx2-orders", []);
-  openDlg(dlgHead("Мої замовлення", orders.length ? "Повторіть як є або додайте в кошик і змініть кількість" : "")
-    + (orders.length ? orders.map((o, i) => {
-      const gs = cartGroups(o.cart);
-      const when = o.at ? new Date(o.at).toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
-      const avail = Object.entries(o.cart).reduce((a, [k, q]) => { const r = refOf(k); return a + (r ? Math.min(q, r.x.st) : 0); }, 0);
-      const qty = o.qty || gs.reduce((a, g) => a + g.qty, 0);
-      const total = o.total || gs.reduce((a, g) => a + g.sum, 0);
-      return `<div class="ord"><div class="ord-top"><b>${esc(o.num)}</b><span style="color:var(--muted)">${when}</span></div>
-        <p>${gs.map(g => `${esc(/шт|пачка/.test(g.v.s) ? g.p.name : g.p.name + " " + g.v.s)} &times; ${g.qty}`).join(", ")}</p>
-        <div class="ord-top" style="font-size:13px"><span>${qty} шт · ${money(total)}</span><span style="color:${avail < qty ? "var(--warn)" : "var(--ok)"}">${avail < qty ? `зараз є ${avail} з ${qty} шт` : "усе є на складі"}</span></div>
-        <div class="acts"><button class="btn btn-main btn-sm" data-repeat="${i}">Повторити</button><button class="btn btn-ghost btn-sm" data-repeat="${i}" data-then-edit>Повторити й змінити</button>${o.text ? `<button class="btn btn-ghost btn-sm" data-ordcopy="${i}">Текст замовлення</button>` : ""}</div></div>`;
-    }).join("") : `<div class="empty">Тут з'являться ваші замовлення — і кожне можна буде повторити в один клік.</div>`), true);
+/* account: own orders, and the manager panel */
+function openAccount() {
+  const auth = tgAuth();
+  if (!auth) {
+    openDlg(dlgHead("Кабінет", "Увійдіть через Telegram. Тут будуть ваші замовлення, статус і номер ТТН.")
+      + `<div class="tg-box"><div id="accLogin"></div></div>`, true);
+    tgWidget($("#accLogin"));
+    return;
+  }
+  openDlg(dlgHead("Кабінет", "Завантаження…"), true);
+  siteCall("/me").then(d => {
+    if (!$("#dlg").classList.contains("on")) return;
+    if (!d || d.error === "session") { openAccount(); return; }
+    if (!d.ok) {
+      openDlg(dlgHead("Кабінет", "Не вдалося завантажити замовлення.")
+        + `<button class="btn btn-main" type="button" id="accRetry">Ще раз</button>`, true);
+      $("#accRetry").addEventListener("click", openAccount);
+      return;
+    }
+    window.__mine = d.orders || [];
+    const who = `${esc(d.user.name || "Ви")}${d.user.username ? ` <span class="muted">@${esc(d.user.username)}</span>` : ""}`;
+    const list = window.__mine.length ? window.__mine.map((o, i) => {
+      const local = store.get("hx2-orders", []).findIndex(x => x.num === o.num);
+      return `<div class="ord"><div class="ord-top"><b>${esc(o.num)}</b><span class="st">${ST_NAME[o.status] || esc(o.status)}</span></div>
+        <div class="ord-top" style="font-size:13px"><span>${whenOf(o.at)}${o.qty ? ` · ${o.qty} шт` : ""}</span><b>${money(o.total)}</b></div>
+        ${o.ttn ? `<div>ТТН Нової Пошти: <b>${esc(o.ttn)}</b></div>` : `<p>Статус оновлюється тут і в Telegram.</p>`}
+        <pre class="pre" id="mine${i}" hidden></pre>
+        <div class="acts"><button class="btn btn-ghost btn-sm" data-ordtext="${i}">Склад замовлення</button>${local >= 0 ? `<button class="btn btn-main btn-sm" data-repeat="${local}">Повторити</button>` : ""}</div></div>`;
+    }).join("") : `<div class="empty">Замовлень ще немає. Зберіть кошик і оформіть перше.</div>`;
+    openDlg(dlgHead("Кабінет", who)
+      + `<div class="acts" style="margin-bottom:12px">${d.admin ? `<button class="btn btn-main btn-sm" data-admin>Усі замовлення</button>` : ""}<button class="btn btn-ghost btn-sm" id="accOut">Вийти</button></div>`
+      + list, true);
+    $("#accOut").addEventListener("click", tgLogout);
+  });
+}
+function openAdmin(view) {
+  if (!tgAuth()) { openAccount(); return; }
+  openDlg(dlgHead("Панель", "Завантаження…"), true);
+  siteCall("/admin").then(d => {
+    if (!$("#dlg").classList.contains("on")) return;
+    if (!d || d.error === "forbidden" || d.error === "session") { toast("Це лише для менеджера"); openAccount(); return; }
+    if (!d.ok) { toast("Не вдалося відкрити панель"); openAccount(); return; }
+    window.__adm = d;
+    renderAdmin(view || "people");
+  });
+}
+function renderAdmin(view) {
+  const d = window.__adm;
+  if (!d) return;
+  const s = d.stats;
+  const stats = `<div class="stats">
+    <div><b>${s.by.new}</b><span>очікують · ${money(s.sum.new)}</span></div>
+    <div><b>${s.by.accepted}</b><span>прийняті · ${money(s.sum.accepted)}</span></div>
+    <div><b>${s.by.shipped}</b><span>відправлені · ${money(s.sum.shipped)}</span></div>
+    <div><b>${s.by.rejected}</b><span>відхилені</span></div>
+    <div><b>${s.clients}</b><span>клієнтів · ${s.today} за добу</span></div>
+    <div><b>${money((s.sum.accepted || 0) + (s.sum.shipped || 0))}</b><span>сума прийнятих і відправлених</span></div>
+  </div>`;
+  const tabs = `<div class="acts" style="margin-bottom:12px">
+    <button class="btn ${view === "people" ? "btn-main" : "btn-ghost"} btn-sm" data-admview="people">Клієнти</button>
+    <button class="btn ${view === "orders" ? "btn-main" : "btn-ghost"} btn-sm" data-admview="orders">Замовлення</button>
+    <button class="btn btn-ghost btn-sm" data-orders>Мій кабінет</button>
+  </div>`;
+  let body;
+  if (view === "people") {
+    const map = new Map();
+    d.orders.forEach(o => {
+      const id = o.user && o.user.id;
+      if (!map.has(id)) map.set(id, { user: o.user || {}, n: 0, sum: 0, last: 0 });
+      const g = map.get(id);
+      g.n += 1;
+      if (o.status !== "rejected") g.sum += o.total;
+      if (o.at > g.last) g.last = o.at;
+    });
+    const people = [...map.values()].sort((a, b) => b.last - a.last);
+    body = people.length ? people.map(p => `<div class="ord"><div class="ord-top"><b>${esc(p.user.name || "Клієнт")}</b><span class="muted">${p.user.username ? "@" + esc(p.user.username) : whenOf(p.last)}</span></div>
+      <div class="ord-top" style="font-size:13px"><span>${p.n} ${plural(p.n, "замовлення", "замовлення", "замовлень")}</span><b>${money(p.sum)}</b></div>
+      <div class="acts"><button class="btn btn-ghost btn-sm" data-aduser="${p.user.id}">Замовлення клієнта</button></div></div>`).join("")
+      : `<div class="empty">Замовлень ще немає.</div>`;
+  } else body = d.orders.length ? d.orders.map((o, i) => adminRow(o, i)).join("") : `<div class="empty">Замовлень ще немає.</div>`;
+  openDlg(dlgHead("Панель", "Хто замовляв, статус і суми") + stats + tabs + body, true);
+}
+function adminRow(o, i) {
+  const u = o.user || {};
+  return `<div class="ord"><div class="ord-top"><b>${esc(o.num)}</b><span class="st">${ST_NAME[o.status] || ""}</span></div>
+    <div class="ord-top" style="font-size:13px"><span>${esc(u.name || "")}${u.username ? " @" + esc(u.username) : ""} · ${whenOf(o.at)}</span><b>${money(o.total)}</b></div>
+    ${o.ttn ? `<div>ТТН: <b>${esc(o.ttn)}</b></div>` : ""}
+    <div class="acts"><button class="btn btn-ghost btn-sm" data-adopen="${i}">Відкрити</button></div></div>`;
+}
+function renderAdminPerson(id) {
+  const rows = (window.__adm.orders || []).map((o, i) => ({ o, i })).filter(x => String(x.o.user && x.o.user.id) === String(id));
+  const u = (rows[0] && rows[0].o.user) || {};
+  openDlg(dlgHead(esc(u.name || "Клієнт"), u.username ? "@" + esc(u.username) : "Замовлення цього клієнта")
+    + rows.map(x => adminRow(x.o, x.i)).join("")
+    + `<button class="btn btn-ghost btn-block" type="button" data-admview="people" style="margin-top:12px">До всіх клієнтів</button>`, true);
+}
+function renderAdminOrder(i) {
+  const o = window.__adm.orders[i];
+  if (!o) return;
+  const u = o.user || {};
+  const acts = [];
+  if (o.status !== "accepted" && o.status !== "shipped") acts.push(`<button class="btn btn-main btn-sm" data-adset="accepted" data-adid="${esc(o.id)}">Прийняти</button>`);
+  if (o.status !== "rejected") acts.push(`<button class="btn btn-ghost btn-sm" data-adset="rejected" data-adid="${esc(o.id)}">Відхилити</button>`);
+  openDlg(dlgHead(esc(o.num), `${esc(u.name || "")}${u.username ? " @" + esc(u.username) : ""} · ${ST_NAME[o.status] || ""}`)
+    + `<pre class="pre" id="adText"></pre>
+    <div class="acts" style="margin-bottom:12px">${acts.join("")}</div>
+    ${o.status === "rejected" ? "" : `<form class="form" id="ttnForm"><div class="field"><label for="fTtn">ТТН Нової Пошти</label><input id="fTtn" name="ttn" inputmode="numeric" value="${esc(o.ttn || "")}" placeholder="14 цифр з накладної"></div><button class="btn btn-main btn-block" type="submit">Надіслати ТТН клієнту</button></form>`}
+    <button class="btn btn-ghost btn-block" type="button" data-admview="orders" style="margin-top:10px">До списку</button>`, true);
+  $("#adText").textContent = o.text || "";
+  const form = $("#ttnForm");
+  if (form) form.addEventListener("submit", e => { e.preventDefault(); adminSet("shipped", o.id, e.target.elements.ttn.value); });
+}
+async function adminSet(status, id, ttn) {
+  const d = await siteCall("/admin", { id, status, ttn: ttn || "" });
+  if (!d || !d.ok) { toast(d && d.error === "ttn" ? "ТТН — це 10–20 цифр" : "Не вдалося оновити"); return; }
+  toast(status === "shipped" ? "ТТН надіслано клієнту" : "Клієнту написали в Telegram");
+  openAdmin("orders");
 }
 function repeatOrder(i, edit, from) {
   const o = store.get("hx2-orders", [])[i];
@@ -2275,7 +2407,21 @@ document.addEventListener("click", e => {
     (window.__parsed || []).filter(r => r.kind === "ok").forEach(r => n += addToCart(r.key, r.n));
     saveCart(); closeAll(); render(); openDrawer(); toast(`Додано ${n} шт`); return;
   }
-  if (t.hasAttribute("data-orders")) { openOrders(); return; }
+  if (t.hasAttribute("data-orders")) { openAccount(); return; }
+  if (t.hasAttribute("data-admin")) { openAdmin("people"); return; }
+  if (d.admview) { renderAdmin(d.admview); return; }
+  if (d.aduser != null) { renderAdminPerson(d.aduser); return; }
+  if (d.adopen != null) { renderAdminOrder(+d.adopen); return; }
+  if (d.adset) { adminSet(d.adset, d.adid); return; }
+  if (d.ordtext != null) {
+    const o = (window.__mine || [])[+d.ordtext];
+    const pre = document.getElementById("mine" + d.ordtext);
+    if (!o || !pre) return;
+    pre.hidden = !pre.hidden;
+    if (!pre.hidden) pre.textContent = o.text || "";
+    t.textContent = pre.hidden ? "Склад замовлення" : "Сховати";
+    return;
+  }
   if (d.repeat != null) { repeatOrder(+d.repeat, t.hasAttribute("data-then-edit"), t); return; }
   if (d.ordcopy != null) { const o = store.get("hx2-orders", [])[+d.ordcopy]; if (o) copyText(o.text); return; }
   if (t.hasAttribute("data-logout")) { setClient(""); closeAll(); toast("Звичайні ціни"); return; }
@@ -2353,7 +2499,7 @@ $("#mixQ").addEventListener("focus", mixSuggest);
 $("#mixQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); const b = $("#mixSugg [data-mixadd]"); if (b) b.click(); } });
 $("#mixIngs").addEventListener("input", e => { if (e.target.dataset.mixpct == null) return; rebalance(+e.target.dataset.mixpct, +e.target.value); saveMix(); renderMix(true); });
 $("#whoBtn").addEventListener("click", openClient);
-$("#ordersBtn").addEventListener("click", openOrders);
+$("#ordersBtn").addEventListener("click", openAccount);
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.ctrlKey && e.target.id === "pasteText") runParse(); });
 $("#pkSort").addEventListener("change", e => { pk.sort = e.target.value; renderPkList(); });
 $("#pkEach").addEventListener("click", () => {
